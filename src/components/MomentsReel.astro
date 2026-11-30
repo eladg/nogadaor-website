@@ -4,6 +4,7 @@
 // נעצרות במעבר עכבר. אצל מי שביקש פחות תנועה הן עומדות, ואפשר לגלול אותן לצדדים.
 // התמונות: נוגה שלחה אותן. המקור ב"חומרים גרפיים לאתר/תמונות מכנסים", והגרסאות באתר ב-src/assets/about/gallery.
 import { Image } from 'astro:assets';
+import MotionToggle from './MotionToggle.astro';
 
 interface Props {
   rows: string[][]; // מספרי התמונות בכל שורה (המספר שבתחילת שם הקובץ)
@@ -43,6 +44,7 @@ const alts: Record<string, string> = {
 const rows = rowNums.map((row) => row.map((n) => ({ src: pic(n), alt: alts[n] ?? 'מהכנסים של נוגה' })));
 ---
 
+<div data-motion>
 {
   rows.map((row, r) => (
     <div class={`reel reel--${r % 2 ? 'b' : 'a'}`} role="region" aria-label="תמונות מהכנסים" tabindex="0">
@@ -60,6 +62,8 @@ const rows = rowNums.map((row) => row.map((n) => ({ src: pic(n), alt: alts[n] ??
     </div>
   ))
 }
+<div class="motion-bar"><MotionToggle label="תמונות הכנסים" /></div>
+</div>
 
 <style>
   .reel {

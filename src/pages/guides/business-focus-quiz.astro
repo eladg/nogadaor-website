@@ -882,8 +882,29 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
     var firstOpen = values().indexOf(null);
     show(firstOpen === -1 ? qs.length - 1 : firstOpen);
 
+    // נגישות: במקלדת החיצים עוברים בין התשובות (ומסמנים אותן), ולכן מעבר בחיצים לא מקפיץ לשאלה הבאה.
+    // ממשיכים ב-Enter, ברווח או בכפתור "הבאה". בלחיצה ובמגע המעבר האוטומטי נשאר.
+    var arrowPick = false;
+    form.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (!t || t.type !== 'radio') return;
+      if (/^Arrow/.test(e.key)) { arrowPick = true; return; }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!t.checked) return;
+        next.click();
+        var cur = qs[idx];
+        if (!form.hidden && cur && !cur.contains(t)) {
+          var f = cur.querySelector('input:checked') || cur.querySelector('input');
+          if (f) f.focus({ preventScroll: true });
+        }
+      }
+    });
+
     form.addEventListener('change', function (e) {
       var t = e.target;
+      var fromArrow = arrowPick;
+      arrowPick = false;
       if (t.type === 'checkbox') {
         // "אף אחת" מבטלת את השאר, וסימון של דרך כלשהי מבטל את "אף אחת"
         var q = t.closest('.qz-q');
@@ -900,6 +921,7 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
       if (t.name === 'q0') applyVariant(); // שאלת הפתיחה קובעת את הנוסח של השאר
       save();
       show(idx);
+      if (fromArrow) return; // בחירה בחיצים: נשארים בשאלה עד Enter / "הבאה"
       // מעבר אוטומטי לשאלה הבאה אחרי בחירה
       setTimeout(function () {
         if (idx < qs.length - 1) {

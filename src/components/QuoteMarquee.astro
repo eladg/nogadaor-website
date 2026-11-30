@@ -7,6 +7,7 @@
 // בטלפון (נוגה, 2026-11-12): בלי תנועה לצדדים. ההמלצות זו מתחת לזו, מתחילים בכמה, וכפתור "לעוד המלצות" מוסיף עוד,
 // כך שרואים שיש הרבה בלי להעמיס את העמוד.
 import type { Review } from '../data/reviews';
+import MotionToggle from './MotionToggle.astro';
 
 // rows={2} (עמוד ההמלצות וקטלוג ההדרכות, נוגה 2026-11-08): שתי שורות שזזות לכיוונים הפוכים, באותו עיצוב בדיוק.
 interface Props {
@@ -18,7 +19,7 @@ const { reviews, rows: rowCount = 1, mobileStart = 3 } = Astro.props;
 const rows = rowCount === 2 ? [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)] : [reviews];
 ---
 
-<div class="qm" data-start={mobileStart}>
+<div class="qm" data-start={mobileStart} data-motion>
   {
     rows.map((row, ri) => (
       <div class:list={['qm__row', { 'qm__row--rev': ri === 1 }]}>
@@ -43,6 +44,8 @@ const rows = rowCount === 2 ? [reviews.filter((_, i) => i % 2 === 0), reviews.fi
       </div>
     ))
   }
+
+  <div class="motion-bar qm__motion"><MotionToggle label="פס ההמלצות" /></div>
 
   <button type="button" class="qm__showmore">לעוד המלצות</button>
 
@@ -184,7 +187,9 @@ const rows = rowCount === 2 ? [reviews.filter((_, i) => i % 2 === 0), reviews.fi
   .qm__more {
     justify-self: start;
     margin-top: 0.4rem;
-    padding: 0;
+    /* לפחות 24 פיקסלים לגובה, כדי שיהיה קל ללחוץ (נגישות) */
+    min-height: 1.6rem;
+    padding: 0.2rem 0;
     border: 0;
     background: none;
     font: inherit;
@@ -261,8 +266,17 @@ const rows = rowCount === 2 ? [reviews.filter((_, i) => i % 2 === 0), reviews.fi
     display: none;
   }
 
+  /* כפתור העצירה: במרכז, כי הקצוות של הפס נמוגים */
+  .qm__motion {
+    justify-content: center;
+    margin-top: -1.5rem;
+  }
+
   /* ---------- טלפון: ההמלצות זו מתחת לזו, בלי תנועה (נוגה, 2026-11-12) ---------- */
   @media (max-width: 40rem) {
+    .qm__motion {
+      display: none;
+    }
     .qm {
       gap: 0.75rem;
       width: min(100% - 2rem, 30rem);

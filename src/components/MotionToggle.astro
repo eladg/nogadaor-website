@@ -1,0 +1,45 @@
+---
+// כפתור עצירה / הפעלה לתוכן שזז בלי סוף (פסים נעים, קרוסלות שרצות לבד).
+// נגישות (WCAG 2.2.2): תוכן שזז יותר מ-5 שניות צריך דרך לעצור אותו, גם בטלפון (שם אין "מעבר עכבר").
+// שימוש: שמים את הכפתור בתוך העטיפה של הפס, ומסמנים את העטיפה ב-data-motion.
+// הטקסט על הכפתור מתחלף בין "עצירה" ל"הפעלה", והוא חלק מהשם שקוראי מסך מקריאים ("עצירה של פס ההמלצות").
+// הכפתור מוסיף לעטיפה את המחלקה is-paused, וכל האנימציות בתוכה נעצרות (global.css).
+// מי שהגדיר "הפחתת תנועה" לא רואה את הכפתור, כי אצלו הפסים ממילא עומדים.
+interface Props {
+  label?: string; // על מה הכפתור שולט, לקוראי מסך (למשל "פס ההמלצות")
+  tone?: 'light' | 'dark'; // light = על רקע בהיר, dark = על רקע כהה
+  class?: string;
+}
+const { label = 'התנועה', tone = 'light', class: cls } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['motion-toggle', `motion-toggle--${tone}`, cls]}
+  data-motion-toggle
+  data-paused="false"
+>
+  <svg class="motion-toggle__pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+    <rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"></rect>
+    <rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"></rect>
+  </svg>
+  <svg class="motion-toggle__play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+    <path d="M12 2.5v11a.6.6 0 0 1-.9.5L3 8.5a.6.6 0 0 1 0-1L11.1 2a.6.6 0 0 1 .9.5Z" fill="currentColor"></path>
+  </svg>
+  <span class="motion-toggle__text">עצירה</span><span class="sr-only"> של {label}</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]').forEach((btn) => {
+    if (btn.dataset.ready) return;
+    btn.dataset.ready = '1';
+    const host = btn.closest<HTMLElement>('[data-motion]');
+    const text = btn.querySelector<HTMLElement>('.motion-toggle__text');
+    btn.addEventListener('click', () => {
+      const paused = btn.dataset.paused !== 'true';
+      btn.dataset.paused = String(paused);
+      host?.classList.toggle('is-paused', paused);
+      if (text) text.textContent = paused ? 'הפעלה' : 'עצירה';
+    });
+  });
+</script>

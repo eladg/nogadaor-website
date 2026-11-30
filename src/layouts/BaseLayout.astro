@@ -103,6 +103,24 @@ const ld = [...schema, breadcrumbSchema(Astro.site, crumbs)].filter(Boolean) as 
     <!-- "אתר רזה" (נוגה, 2026-11-08): בשלב הראשון בלי הרשימה הזו, עד שכל העמודים באוויר. מדליקים ב-src/data/launch.ts -->
     {launch.fullSiteIndex && Astro.url.pathname !== '/' && <SiteIndex />}
     <Footer />
+    <!-- נגישות: קישור שנפתח בלשונית חדשה מודיע על כך לקוראי מסך (אם לא כתוב כבר) -->
+    <script is:inline>
+      (function () {
+        var note = ' (נפתח בלשונית חדשה)';
+        document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+          if (a.getAttribute('aria-hidden') === 'true' || a.getAttribute('tabindex') === '-1') return;
+          if (/נפתח|לשונית חדשה|חלון חדש/.test((a.getAttribute('aria-label') || '') + a.textContent)) return;
+          if (a.hasAttribute('aria-label')) {
+            a.setAttribute('aria-label', a.getAttribute('aria-label') + note);
+            return;
+          }
+          var s = document.createElement('span');
+          s.className = 'sr-only';
+          s.textContent = note;
+          a.appendChild(s);
+        });
+      })();
+    </script>
     <!-- הופעה עדינה של אזורים בגלילה: כל אלמנט עם class="reveal" מופיע כשמגיעים אליו -->
     <script is:inline>
       (function () {

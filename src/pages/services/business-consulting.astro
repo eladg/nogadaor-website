@@ -499,7 +499,8 @@ const crumbs = [
     font-weight: 900;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 2px var(--gold-dark);
+    /* זהב כהה מעט מ-gold-dark, לניגודיות מספקת מול הרקע (נגישות, 2026-11-30) */
+    -webkit-text-stroke: 2px #ad7a30;
     background: var(--mist);
   }
   .rule:nth-child(even) .rule__num {

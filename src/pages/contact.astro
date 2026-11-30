@@ -8,6 +8,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import MotionToggle from '../components/MotionToggle.astro';
 import ReadMore from '../components/ReadMore.astro';
 import { contact, socials } from '../data/contact';
 import { communityIntro, communityPerks, communityPost } from '../data/community';
@@ -53,6 +54,7 @@ const deskStyle = await atmoStyle(deskAtmo, 0.35);
     </div>
     <!-- קרוסלה לרוחב העמוד שזזה לאט (נעצרת במעבר עכבר או במיקוד מקלדת).
          הרשימה מופיעה פעמיים כדי שהתנועה תהיה רציפה; העותק השני מוסתר מקוראי מסך ומהמקלדת. -->
+    <div data-motion>
     <div class="c-marquee">
       <div class="c-marquee__track">
         {
@@ -76,6 +78,8 @@ const deskStyle = await atmoStyle(deskAtmo, 0.35);
           ))
         }
       </div>
+    </div>
+    <div class="motion-bar"><MotionToggle label="רצועת הדרכים להתחבר" /></div>
     </div>
   </section>
 
@@ -564,7 +568,10 @@ const deskStyle = await atmoStyle(deskAtmo, 0.35);
     color: var(--on-dark-soft);
   }
   .c-news__consent input {
-    width: auto;
+    /* גודל שקל ללחוץ עליו (נגישות) */
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
     margin-top: 0.3em;
     accent-color: var(--gold-dark);
   }

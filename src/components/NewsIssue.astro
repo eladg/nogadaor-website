@@ -9,6 +9,7 @@ import { Image } from 'astro:assets';
 import ShareBar from './ShareBar.astro';
 import Star from './Star.astro';
 import Icon from './Icon.astro';
+import MotionToggle from './MotionToggle.astro';
 import ContentCover from './ContentCover.astro';
 import YouTubeEmbed from './YouTubeEmbed.astro';
 import { issues, type Issue, type NogaCard } from '../data/news';
@@ -68,7 +69,7 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
       <a href="#group">להצטרפות <span aria-hidden="true">←</span></a>
     </p>
   </div>
-  <div class="nx-ticker">
+  <div class="nx-ticker" data-motion>
     <span class="nx-ticker__label"><span class="nx-ticker__dot" aria-hidden="true"></span>מבזק</span>
     <div class="nx-ticker__track">
       <ul class="nx-ticker__row" aria-label="כותרות הגיליון">
@@ -78,6 +79,7 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
         {seq.map((x) => <li><a href={`#${x.id}`} tabindex="-1">{x.title}</a></li>)}
       </ul>
     </div>
+    <MotionToggle label="פס הכותרות" tone="dark" class="nx-ticker__toggle" />
   </div>
   <svg class="nx-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 180 6 360 58 560 30 C 760 4 940 52 1140 26 C 1260 10 1360 22 1440 30 L1440 60 L0 60 Z" /></svg>
 </header>
@@ -498,6 +500,11 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
   }
   @keyframes nx-pulse {
     50% { opacity: 0.25; }
+  }
+  .nx-ticker :global(.nx-ticker__toggle) {
+    flex: none;
+    align-self: center;
+    margin-inline: 0.5rem;
   }
   .nx-ticker__track {
     display: flex;

@@ -4,6 +4,7 @@
 // נעצר במעבר עכבר. מי שביקש פחות תנועה רואה את הפריטים עומדים, ויכול לגלול אותם לצדדים.
 // שימוש: <Ribbon label="מקדמים יחד" items={['פרויקטים', 'משימות']} />
 import Star from './Star.astro';
+import MotionToggle from './MotionToggle.astro';
 
 interface Props {
   items: string[];
@@ -13,7 +14,7 @@ interface Props {
 const { items, label, tone = 'gold' } = Astro.props;
 ---
 
-<div class:list={['ribbon', `ribbon--${tone}`]}>
+<div class:list={['ribbon', `ribbon--${tone}`]} data-motion>
   {label && <p class="ribbon__label">{label}</p>}
   <div class="ribbon__viewport">
     <span class="sr-only">{items.join(', ')}</span>
@@ -32,6 +33,7 @@ const { items, label, tone = 'gold' } = Astro.props;
       }
     </div>
   </div>
+  <MotionToggle label="הסרט הנע" tone={tone === 'gold' ? 'light' : 'dark'} class="ribbon__toggle" />
 </div>
 
 <style>
@@ -67,6 +69,10 @@ const { items, label, tone = 'gold' } = Astro.props;
   }
   .ribbon--gold .ribbon__label {
     background: linear-gradient(to left, #f7cf62 75%, transparent);
+  }
+  .ribbon :global(.ribbon__toggle) {
+    flex: none;
+    margin-inline: 0.5rem 1rem;
   }
   .ribbon__viewport {
     flex: 1;
