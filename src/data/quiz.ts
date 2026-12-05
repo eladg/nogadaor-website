@@ -97,7 +97,7 @@ export const quizResources = {
   guideAi: { href: '/guides/ai-recommends-you/', label: 'איך לגרום ל-AI להמליץ על העסק שלך', type: 'מדריך' },
   guideChat: { href: '/guides/manage-the-chat/', label: "לנהל את הצ'אט", type: 'מדריך' },
   guideAutomations: { href: '/guides/first-automations/', label: 'אוטומציות ראשונות לעסק קטן', type: 'מדריך' },
-  guideMoney: { href: '/guides/money-inside-the-business/', label: 'הכסף שכבר נמצא בעסק', type: 'מדריך' },
+  guideMoney: { href: '/guides/money-inside-the-business/', label: 'הכסף שכבר נמצא בעסק שלך', type: 'מדריך' },
   guideNumbers: { href: '/guides/business-numbers/', label: 'המספרים שצריך להכיר בעסק', type: 'מדריך' },
   guideOrganic: { href: '/guides/organic-marketing-leadership/', label: 'השיווק האורגני דורש היום יותר מנהיגות עסקית', type: 'מאמר' },
   guideAudience: { href: '/guides/target-audience/', label: 'בלי קהל יעד ברור, השיווק מדבר לאף אחד', type: 'מדריך' },
