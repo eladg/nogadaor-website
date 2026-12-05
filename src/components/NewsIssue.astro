@@ -13,6 +13,7 @@ import MotionToggle from './MotionToggle.astro';
 import ContentCover from './ContentCover.astro';
 import YouTubeEmbed from './YouTubeEmbed.astro';
 import { issues, type Issue, type NogaCard } from '../data/news';
+import { getCollection } from 'astro:content';
 import { quizAreas } from '../data/quiz';
 import { communityIntro } from '../data/community';
 import { contact } from '../data/contact';
@@ -35,8 +36,14 @@ const promoLink = p?.cta2 ?? p?.cta;
 const [lead, ...rest] = issue.cards;
 const hot = issue.news.find((n) => n.id === issue.highlight);
 const news = issue.news.filter((n) => n !== hot);
+// מדריכים חדשים (נוגה, 2026-12-05): כל המדריכים עם הכריכה, השם והשורה שמתחת לשם, באזור אחד אחרי הידיעה החשובה
+const allGuides = await getCollection('guides');
+const newGuides = (issue.guides ?? [])
+  .map((slug) => allGuides.find((g) => g.id === slug))
+  .filter((g): g is NonNullable<typeof g> => !!g && !g.data.comingSoon);
+const guidesItem = newGuides.length ? [{ id: 'new-guides', title: `${newGuides.length === 6 ? 'שישה' : newGuides.length} מדריכים חדשים במרכז הידע` }] : [];
 // בסוף כל "להמשך קריאה" יש קישור לפריט הבא, לפי סדר הקריאה בעמוד
-const seq = [...(lead ? [lead] : []), ...(hot ? [hot] : []), ...rest, ...news].map((x) => ({ id: x.id, title: x.title }));
+const seq = [...(lead ? [lead] : []), ...(hot ? [hot] : []), ...guidesItem, ...rest, ...news].map((x) => ({ id: x.id, title: x.title }));
 const next = (id: string) => seq[seq.findIndex((x) => x.id === id) + 1];
 // שורות מאוזנות (נוגה: "אין מצב 5 בשורה ו-1 בנפרד"): מספר זוגי של ידיעות = שתי ידיעות ראשיות זו לצד זו,
 // מספר אי-זוגי = ידיעה ראשית אחת לרוחב. השאר תמיד זוגי, בשני טורים
@@ -160,6 +167,31 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
       </article>
     )}
 
+    {newGuides.length > 0 && (
+      <section id="new-guides" class="nx-guides reveal" aria-labelledby="new-guides-t">
+        <span class="nx-guides__glow" aria-hidden="true"></span>
+        <h2 id="new-guides-t" class="nx-guides__title no-grad">{guidesItem[0].title}</h2>
+        <p class="nx-guides__sub">מעשיים, מעמיקים ופתוחים לכולם, בלי הרשמה</p>
+        <ul class="nx-guides__list">
+          {newGuides.map((g) => (
+            <li>
+              <a class="nx-g" href={`/guides/${g.id}/`}>
+                <span class="nx-g__cover">
+                  <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind={g.data.type} fit />
+                </span>
+                <span class="nx-g__body">
+                  <strong class="nx-g__title">{g.data.title}</strong>
+                  {g.data.tagline && <span class="nx-g__line">{g.data.tagline}</span>}
+                  <span class="nx-g__go">לקריאה <span aria-hidden="true">←</span></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="nx-btn nx-btn--gold nx-guides__all" href="/guides/">לכל המדריכים וההרצאות <span aria-hidden="true">←</span></a>
+      </section>
+    )}
+
     <ul class="nx-items">
       {rest.map((c: NogaCard) => (
         <li id={c.id} class="reveal">
@@ -179,7 +211,14 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
                 </div>
               ) : c.video ? (
                 <YouTubeEmbed id={c.video} title={c.title}>
-                  <ContentCover title={c.cover!.title} motif={c.cover!.motif} tone={c.cover!.tone} kind="lecture" ratio="16/9" />
+                  {c.poster ? (
+                    <span class="nx-poster">
+                      <Image src={img(c.poster)} alt="" widths={[480, 800]} sizes="(min-width: 48rem) 45vw, 92vw" />
+                      <span class="nx-play" aria-hidden="true"></span>
+                    </span>
+                  ) : (
+                    <ContentCover title={c.cover!.title} motif={c.cover!.motif} tone={c.cover!.tone} kind="lecture" ratio="16/9" />
+                  )}
                 </YouTubeEmbed>
               ) : c.cover ? (
                 <ContentCover title={c.cover.title} motif={c.cover.motif} tone={c.cover.tone} ratio="16/9" />
@@ -702,6 +741,112 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
   }
   .nx-media--contain :global(img) {
     object-fit: contain;
+  }
+
+  /* מדריכים חדשים: אזור כהה וזוהר, הכריכות הן התמונות (נוגה, 2026-12-05) */
+  .nx-guides {
+    position: relative;
+    overflow: hidden;
+    margin-block: clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.1rem, 4vw, 3rem);
+    border-radius: 32px;
+    background: radial-gradient(120% 90% at 85% 0%, rgb(12 138 168 / 0.45), transparent 60%), linear-gradient(160deg, var(--navy-soft, #13284a), var(--navy));
+    color: var(--white);
+    text-align: center;
+    box-shadow: 0 30px 60px -36px rgb(11 26 51 / 0.8);
+  }
+  .nx-guides__glow {
+    position: absolute;
+    inset: auto -10% -40% auto;
+    width: 60%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgb(252 220 109 / 0.22), transparent 65%);
+    pointer-events: none;
+  }
+  .nx-guides__title {
+    position: relative;
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    color: var(--white);
+  }
+  .nx-guides__sub {
+    position: relative;
+    margin: 0.5rem 0 clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--on-dark-soft, rgb(255 255 255 / 0.8));
+  }
+  .nx-guides__list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.4vw, 1.6rem);
+    text-align: start;
+  }
+  @media (max-width: 62rem) {
+    .nx-guides__list { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 36rem) {
+    .nx-guides__list { grid-template-columns: 1fr; }
+  }
+  .nx-g {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  }
+  .nx-g__cover {
+    display: block;
+    overflow: hidden;
+  }
+  .nx-g__cover > :global(*) {
+    transition: transform 0.6s ease;
+  }
+  .nx-g__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+    padding: 1rem 1.15rem 1.2rem;
+  }
+  .nx-g__title {
+    font-size: 1.12rem;
+    line-height: 1.35;
+    color: var(--gold-light);
+  }
+  .nx-g__line {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .nx-g__go {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .nx-g:focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .nx-g:hover {
+      transform: translateY(-4px);
+      border-color: rgb(252 220 109 / 0.55);
+      background: rgb(255 255 255 / 0.1);
+    }
+    .nx-g:hover .nx-g__cover > :global(*) { transform: scale(1.04); }
+  }
+  .nx-guides__all {
+    position: relative;
+    margin-top: clamp(1.6rem, 4vw, 2.2rem);
   }
   .nx-item {
     display: flex;
