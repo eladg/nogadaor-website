@@ -5,7 +5,7 @@ export const launch = {
   // "כל מה שתמצאו באתר" (SiteIndex) מעל הפוטר, עם הקישורים לכל העמודים
   fullSiteIndex: false,
   // המילה "לפרטים ←" בכרטיסי השירותים (בבית ובעמוד השירותים)
-  servicePagesLive: false,
+  servicePagesLive: true,
   // "שותפים מקצועיים" בעמוד האודות (נוגה, 2026-11-08: כרגע להסתיר)
   aboutPartners: false,
 };
