@@ -79,6 +79,15 @@ const { tone = 'dark', kicker } = Astro.props;
   .band-g__text :global(p) {
     margin: 0 0 0.4em;
   }
+  /* פסקה שנייה בפס: ההסבר שליד המשפט המודגש, באותה תיבה ובטקסט רגיל (נוגה, 2026-12-05) */
+  .band-g__text :global(p + p) {
+    max-width: 46rem;
+    margin: 0.75rem auto 0;
+    font-size: clamp(1rem, 2.2vw, 1.1rem);
+    font-weight: 500;
+    line-height: 1.7;
+    opacity: 0.92;
+  }
   .band-g__text :global(p:last-child) {
     margin-bottom: 0;
   }
