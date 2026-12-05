@@ -1,63 +1,86 @@
 ---
-// "כל מה שתמצאו באתר": תגיות של ביטויים שאנשים מחפשים, ולאן כל אחד מוביל (נוגה, 2026-12-05).
-// רוב התגיות מובילות לשירותים, לשאלון ולקהילה, ולא לתוכן. הרשימה אושרה על ידי נוגה.
+// "כל מה שתמצאו באתר": ביטויים שאנשים מחפשים, בארבעה טורים לפי תחום (נוגה, 2026-12-05).
+// רוב הקישורים מובילים לשירותים, לשאלון ולקהילה, ולא לתוכן. הרשימה והטורים אושרו על ידי נוגה.
+// בלי תמחור ותזרים (נוגה פחות מתעסקת בהם). טורים באורך שונה זה בסדר (נוגה).
 // נוגה (2026-11-08): לא בעמוד הבית, אבל כן בתחתית כל שאר העמודים, מעל הפוטר. מוצג מ-BaseLayout.
 import { contact } from '../data/contact';
 
+type Link = { label: string; href: string; external?: boolean };
 const quiz = '/guides/business-focus-quiz/';
-const tags: { label: string; href: string; external?: boolean }[] = [
-  // שירותים
-  { label: 'ייעוץ עסקי', href: '/services/' },
-  { label: 'ליווי עסקים קטנים', href: '/services/' },
-  { label: 'ייעוץ ארגוני', href: '/services/organizational-consulting/' },
-  { label: 'ייעול תהליכי עבודה', href: '/services/organizational-consulting/' },
-  { label: 'אסטרטגיה עסקית', href: '/services/business-consulting/' },
-  { label: 'אסטרטגיה שיווקית', href: '/services/business-consulting/' },
-  { label: 'שיווק אורגני', href: '/services/business-consulting/' },
-  { label: 'פגישת ייעוץ עסקי', href: '/services/consulting-session/' },
-  { label: 'שיווק דיגיטלי', href: '/services/consulting-session/#digital' },
-  { label: 'בניית קהילה', href: '/services/consulting-session/#community' },
-  { label: 'שיפור רווחיות', href: '/services/financial/' },
-  { label: 'תמחור נכון', href: '/services/financial/' },
-  { label: 'תזרים מזומנים', href: '/services/financial/' },
-  { label: 'בינה מלאכותית לעסקים', href: '/services/ai-automation/' },
-  { label: 'אוטומציות לעסקים', href: '/services/ai-automation/' },
-  { label: 'ChatGPT לעסקים', href: '/services/ai-automation/' },
-  // שאלון
-  { label: 'הגדלת הכנסות', href: quiz },
-  { label: 'אבחון עסקי', href: quiz },
-  { label: 'מיקוד עסקי', href: quiz },
-  // קהילה
-  { label: 'קהילה עסקית', href: contact.whatsappGroup, external: true },
-  { label: 'קבוצת וואטסאפ לבעלי עסקים', href: contact.whatsappGroup, external: true },
-  { label: 'נטוורקינג עסקי', href: contact.whatsappGroup, external: true },
-  // עוד
-  { label: 'יועצת עסקית', href: '/about/' },
-  { label: 'המלצות לקוחות', href: '/testimonials/' },
-  { label: 'הרצאות לעסקים', href: '/trainings/' },
-  { label: 'קידום העסק ב-ChatGPT', href: '/guides/ai-recommends-you/' },
+const group = contact.whatsappGroup;
+
+const columns: { title: string; links: Link[] }[] = [
+  {
+    title: 'ייעוץ עסקי',
+    links: [
+      { label: 'ייעוץ עסקי', href: '/services/' },
+      { label: 'פגישת ייעוץ עסקי', href: '/services/consulting-session/' },
+      { label: 'ליווי עסקים קטנים', href: '/services/' },
+      { label: 'ייעוץ ארגוני', href: '/services/organizational-consulting/' },
+      { label: 'ייעול תהליכי עבודה', href: '/services/organizational-consulting/' },
+      { label: 'שיפור רווחיות', href: '/services/financial/' },
+    ],
+  },
+  {
+    title: 'אסטרטגיה ושיווק',
+    links: [
+      { label: 'אסטרטגיה עסקית', href: '/services/business-consulting/' },
+      { label: 'אסטרטגיה שיווקית', href: '/services/business-consulting/' },
+      { label: 'הגדלת הכנסות', href: quiz },
+      { label: 'שאלון אבחון עסקי', href: quiz },
+      { label: 'מיקוד עסקי', href: quiz },
+      { label: 'שיווק אורגני', href: '/services/business-consulting/' },
+      { label: 'הרצאות לעסקים', href: '/trainings/' },
+    ],
+  },
+  {
+    title: 'AI לעסקים',
+    links: [
+      { label: 'בינה מלאכותית לעסקים', href: '/services/ai-automation/' },
+      { label: 'אוטומציות לעסקים', href: '/services/ai-automation/' },
+      { label: 'ChatGPT לעסקים', href: '/services/ai-automation/' },
+      { label: 'קידום העסק ב-ChatGPT', href: '/guides/ai-recommends-you/' },
+    ],
+  },
+  {
+    title: 'דיגיטל וקהילה',
+    links: [
+      { label: 'שיווק דיגיטלי', href: '/services/consulting-session/#digital' },
+      { label: 'בניית קהילה', href: '/services/consulting-session/#community' },
+      { label: 'קהילה עסקית', href: group, external: true },
+      { label: 'קבוצת וואטסאפ לבעלי עסקים', href: group, external: true },
+      { label: 'נטוורקינג עסקי', href: group, external: true },
+    ],
+  },
 ];
 ---
 
 <section class="site-index" aria-labelledby="site-index-title">
   <div class="container">
     <h2 id="site-index-title" class="site-index__title no-grad">כל מה שתמצאו באתר</h2>
-    <ul class="site-index__tags">
+    <div class="site-index__cols">
       {
-        tags.map((t) => (
-          <li>
-            <a
-              href={t.href}
-              target={t.external ? '_blank' : undefined}
-              rel={t.external ? 'noopener' : undefined}
-              aria-label={t.external ? `${t.label} (נפתח בלשונית חדשה)` : undefined}
-            >
-              {t.label}
-            </a>
-          </li>
+        columns.map((col) => (
+          <div>
+            <h3 class="site-index__col-title">{col.title}</h3>
+            <ul>
+              {col.links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    target={l.external ? '_blank' : undefined}
+                    rel={l.external ? 'noopener' : undefined}
+                    aria-label={l.external ? `${l.label} (נפתח בלשונית חדשה)` : undefined}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))
       }
-    </ul>
+    </div>
   </div>
 </section>
 
@@ -66,39 +89,45 @@ const tags: { label: string; href: string; external?: boolean }[] = [
     background: var(--mist);
     padding-block: 2.5rem 3rem;
     border-top: 1px solid var(--line);
-    text-align: center;
   }
   .site-index__title {
     font-size: 1.35rem;
     font-weight: 900;
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.5rem;
   }
-  .site-index__tags {
+  .site-index__cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem 2rem;
+  }
+  @media (max-width: 52rem) {
+    .site-index__cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .site-index__col-title {
+    margin: 0 0 0.7rem;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--teal-dark);
+  }
+  .site-index ul {
     list-style: none;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
-    max-width: 62rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.55rem;
+    display: grid;
+    gap: 0.45rem;
   }
   .site-index a {
-    display: inline-block;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--white);
     color: #33445c;
     text-decoration: none;
     font-size: 0.95rem;
-    line-height: 1.4;
-    transition: color 0.2s, border-color 0.2s;
+    line-height: 1.45;
   }
   .site-index a:hover,
   .site-index a:focus-visible {
     color: var(--teal-dark);
-    border-color: var(--teal);
+    text-decoration: underline;
   }
   @media print {
     .site-index {
