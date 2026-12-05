@@ -50,6 +50,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 // תמונת שיתוף: הרשתות דורשות כתובת מלאה, ולכן גם היא נכתבת רק כשיש site.
 const ogImage = image && Astro.site ? new URL(image.src, Astro.site).href : undefined;
 const ld = [...schema, breadcrumbSchema(Astro.site, crumbs)].filter(Boolean) as Schema[];
+// עמודים בלי "כל מה שתמצאו באתר" (נוגה, 2026-12-05)
+const noSiteIndex = ['/', '/guides/business-focus-quiz/', '/privacy/', '/terms/', '/accessibility/', '/404/'];
 ---
 
 <!doctype html>
@@ -99,9 +101,9 @@ const ld = [...schema, breadcrumbSchema(Astro.site, crumbs)].filter(Boolean) as 
     <main id="main">
       <slot />
     </main>
-    <!-- "כל מה שתמצאו באתר": בכל העמודים חוץ מעמוד הבית (נוגה, 2026-11-08) -->
+    <!-- "כל מה שתמצאו באתר": בכל העמודים חוץ מעמוד הבית (נוגה, 2026-11-08), השאלון, עמודי המדיניות ועמוד השגיאה (נוגה, 2026-12-05) -->
     <!-- "אתר רזה" (נוגה, 2026-11-08): בשלב הראשון בלי הרשימה הזו, עד שכל העמודים באוויר. מדליקים ב-src/data/launch.ts -->
-    {launch.fullSiteIndex && Astro.url.pathname !== '/' && <SiteIndex />}
+    {launch.fullSiteIndex && !noSiteIndex.includes(Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/') && <SiteIndex />}
     <Footer />
     <!-- נגישות: קישור שנפתח בלשונית חדשה מודיע על כך לקוראי מסך (אם לא כתוב כבר) -->
     <script is:inline>
