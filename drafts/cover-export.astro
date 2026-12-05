@@ -19,6 +19,7 @@ const items: (CoverInput & { kind: 'guide' | 'article' | 'lecture'; duration?: s
     coverTitle: g.data.coverTitle ?? g.data.title,
     motif: g.data.coverMotif,
     star: g.data.coverStar,
+    fit: true, // כמו באתר: במדריכים הכריכה תמיד עם fit (כתב קטן יותר לשם ארוך)
   })),
   ...trainings.map((t) => ({
     group: 'training' as const,
