@@ -1,53 +1,63 @@
 ---
-// "כל מה שתמצאו באתר": רשימה שעונה על הרבה מילות חיפוש, רק ממה שבאמת יש באתר (נוגה, 2026-11-07).
+// "כל מה שתמצאו באתר": תגיות של ביטויים שאנשים מחפשים, ולאן כל אחד מוביל (נוגה, 2026-12-05).
+// רוב התגיות מובילות לשירותים, לשאלון ולקהילה, ולא לתוכן. הרשימה אושרה על ידי נוגה.
 // נוגה (2026-11-08): לא בעמוד הבית, אבל כן בתחתית כל שאר העמודים, מעל הפוטר. מוצג מ-BaseLayout.
-// בלי נקודתיים בטקסטים (נוגה, 2026-11-08).
-import { getCollection } from 'astro:content';
-import { services } from '../data/services';
-import { trainings } from '../data/trainings';
-import { quizName } from '../data/quiz';
+import { contact } from '../data/contact';
 
-const guides = (await getCollection('guides'))
-  .filter((g) => !g.data.comingSoon)
-  .sort((a, b) => (a.data.type === b.data.type ? a.data.order - b.data.order : a.data.type === 'guide' ? -1 : 1));
-
-const columns = [
-  { title: 'שירותים', links: services.map((s) => ({ href: s.href, label: s.title })) },
-  { title: 'הדרכות', links: trainings.map((t) => ({ href: `/trainings/${t.slug}/`, label: t.title })) },
-  { title: 'מדריכים ומאמרים', links: guides.map((g) => ({ href: `/guides/${g.id}/`, label: g.data.title })) },
-  {
-    title: 'עוד באתר',
-    links: [
-      { href: '/guides/business-focus-quiz/', label: quizName },
-      { href: '/about/', label: 'אודות נוגה דיין אור' },
-      { href: '/testimonials/', label: 'המלצות לקוחות' },
-      { href: '/guides/', label: 'הרצאות לצפייה בחינם במרכז הידע' },
-      { href: '/contact/', label: 'צור קשר' },
-      { href: '/contact/', label: 'קהילת "תודעה עסקית מנצחת"' },
-    ],
-  },
+const quiz = '/guides/business-focus-quiz/';
+const tags: { label: string; href: string; external?: boolean }[] = [
+  // שירותים
+  { label: 'ייעוץ עסקי', href: '/services/' },
+  { label: 'ליווי עסקים קטנים', href: '/services/' },
+  { label: 'ייעוץ ארגוני', href: '/services/organizational-consulting/' },
+  { label: 'ייעול תהליכי עבודה', href: '/services/organizational-consulting/' },
+  { label: 'אסטרטגיה עסקית', href: '/services/business-consulting/' },
+  { label: 'אסטרטגיה שיווקית', href: '/services/business-consulting/' },
+  { label: 'שיווק אורגני', href: '/services/business-consulting/' },
+  { label: 'פגישת ייעוץ עסקי', href: '/services/consulting-session/' },
+  { label: 'שיווק דיגיטלי', href: '/services/consulting-session/#digital' },
+  { label: 'בניית קהילה', href: '/services/consulting-session/#community' },
+  { label: 'שיפור רווחיות', href: '/services/financial/' },
+  { label: 'תמחור נכון', href: '/services/financial/' },
+  { label: 'תזרים מזומנים', href: '/services/financial/' },
+  { label: 'בינה מלאכותית לעסקים', href: '/services/ai-automation/' },
+  { label: 'אוטומציות לעסקים', href: '/services/ai-automation/' },
+  { label: 'ChatGPT לעסקים', href: '/services/ai-automation/' },
+  // שאלון
+  { label: 'הגדלת הכנסות', href: quiz },
+  { label: 'אבחון עסקי', href: quiz },
+  { label: 'מיקוד עסקי', href: quiz },
+  // קהילה
+  { label: 'קהילה עסקית', href: contact.whatsappGroup, external: true },
+  { label: 'קבוצת וואטסאפ לבעלי עסקים', href: contact.whatsappGroup, external: true },
+  { label: 'נטוורקינג עסקי', href: contact.whatsappGroup, external: true },
+  // עוד
+  { label: 'יועצת עסקית', href: '/about/' },
+  { label: 'המלצות לקוחות', href: '/testimonials/' },
+  { label: 'הרצאות לעסקים', href: '/trainings/' },
+  { label: 'קידום העסק ב-ChatGPT', href: '/guides/ai-recommends-you/' },
 ];
 ---
 
 <section class="site-index" aria-labelledby="site-index-title">
   <div class="container">
-    <h2 id="site-index-title" class="site-index__title">כל מה שתמצאו באתר</h2>
-    <div class="site-index__cols">
+    <h2 id="site-index-title" class="site-index__title no-grad">כל מה שתמצאו באתר</h2>
+    <ul class="site-index__tags">
       {
-        columns.map((col) => (
-          <div>
-            <h3 class="site-index__col-title">{col.title}</h3>
-            <ul>
-              {col.links.map((l) => (
-                <li>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        tags.map((t) => (
+          <li>
+            <a
+              href={t.href}
+              target={t.external ? '_blank' : undefined}
+              rel={t.external ? 'noopener' : undefined}
+              aria-label={t.external ? `${t.label} (נפתח בלשונית חדשה)` : undefined}
+            >
+              {t.label}
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -56,49 +66,39 @@ const columns = [
     background: var(--mist);
     padding-block: 2.5rem 3rem;
     border-top: 1px solid var(--line);
+    text-align: center;
   }
   .site-index__title {
     font-size: 1.35rem;
     font-weight: 900;
     margin: 0 0 1.25rem;
   }
-  .site-index__cols {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-  }
-  @media (max-width: 52rem) {
-    .site-index__cols {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 30rem) {
-    .site-index__cols {
-      grid-template-columns: 1fr;
-    }
-  }
-  .site-index__col-title {
-    margin: 0 0 0.6rem;
-    font-size: 1.05rem;
-    font-weight: 900;
-    color: var(--teal-dark);
-  }
-  .site-index ul {
+  .site-index__tags {
     list-style: none;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
-    display: grid;
-    gap: 0.4rem;
+    max-width: 62rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
   }
   .site-index a {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
     color: #33445c;
     text-decoration: none;
     font-size: 0.95rem;
-    line-height: 1.45;
+    line-height: 1.4;
+    transition: color 0.2s, border-color 0.2s;
   }
-  .site-index a:hover {
+  .site-index a:hover,
+  .site-index a:focus-visible {
     color: var(--teal-dark);
-    text-decoration: underline;
+    border-color: var(--teal);
   }
   @media print {
     .site-index {
