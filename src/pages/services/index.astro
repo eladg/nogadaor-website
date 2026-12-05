@@ -11,6 +11,8 @@ import Ribbon from '../../components/Ribbon.astro';
 import Timeline from '../../components/Timeline.astro';
 import Icon from '../../components/Icon.astro';
 import Star from '../../components/Star.astro';
+import Faq from '../../components/Faq.astro';
+import { mentoringFaq } from '../../data/faq';
 import { services, areas, steps } from '../../data/services';
 import { advances } from '../../data/advances';
 import { launch } from '../../data/launch';
@@ -133,6 +135,13 @@ const meetingBg = await getImage({ src: meeting, width: 1400, format: 'webp' });
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <!-- שאלות ותשובות על הליווי (נוגה, 2026-12-05), אותו נוסח כמו בבית (src/data/faq.ts) -->
+  <section class="section s-faq">
+    <div class="container">
+      <Faq items={mentoringFaq} center soft />
     </div>
   </section>
 

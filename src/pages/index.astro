@@ -21,6 +21,8 @@ import { homeReviews } from '../data/reviews';
 import { ways } from '../data/principles';
 import ContentCover from '../components/ContentCover.astro';
 import Star from '../components/Star.astro';
+import Faq from '../components/Faq.astro';
+import { mentoringFaq } from '../data/faq';
 import { quizAreas } from '../data/quiz';
 import { atmoStyle } from '../utils/atmo';
 // תמונת הפתיח: התמונה החלופית שנוגה הכינה (2026-11-08, בלי השקעים), עם מסך המקרן מוכהה לכחול כהה.
@@ -291,6 +293,13 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
       </ul>
       <!-- הזמנה עדינה להדרכות לארגונים, בשורה אחת ולא עוד אזור (הצעה שלי) -->
       <p class="h-guides__trainings reveal">מחפשים הרצאה או סדנה לצוות או לארגון?{' '}<a href="/trainings/">לקטלוג ההדרכות ←</a></p>
+    </div>
+  </section>
+
+  <!-- שאלות ותשובות על הליווי (נוגה, 2026-12-05), ממש לפני הסיום עם כפתור הוואטסאפ. אותו נוסח כמו בעמוד השירותים -->
+  <section class="section h-faq">
+    <div class="container">
+      <Faq items={mentoringFaq} center soft />
     </div>
   </section>
 

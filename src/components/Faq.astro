@@ -4,8 +4,12 @@
 interface Props {
   items: { q: string; a: string }[];
   title?: string;
+  /** כותרת ורשימה ממורכזות (בבית ובעמוד השירותים) */
+  center?: boolean;
+  /** פריטים בתכלת, לאזור לבן (בלי ריבועים לבנים על לבן) */
+  soft?: boolean;
 }
-const { items, title = 'שאלות נפוצות' } = Astro.props;
+const { items, title = 'שאלות נפוצות', center = false, soft = false } = Astro.props;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -14,7 +18,7 @@ const schema = {
 };
 ---
 
-<div class="faq">
+<div class:list={['faq', { 'faq--center': center, 'faq--soft': soft }]}>
   <h2 class="faq__title">{title}</h2>
   <div class="faq__list">
     {
@@ -91,6 +95,15 @@ const schema = {
     padding: 0 1.25rem 1.15rem;
     line-height: 1.7;
     color: #33445c;
+  }
+  .faq--center .faq__title {
+    text-align: center;
+  }
+  .faq--center .faq__list {
+    margin-inline: auto;
+  }
+  .faq--soft .faq__item {
+    background: var(--mist);
   }
   @media (prefers-reduced-motion: reduce) {
     .faq__plus::before,
