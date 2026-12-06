@@ -16,6 +16,6 @@
 //   generate_lead    – השארת פרטים בשער התוצאה של השאלון
 //   הורדת קבצים (למשל שאלון ה-Word) ולחיצות על קישורים חיצוניים נמדדות לבד ב-GA4 (Enhanced measurement).
 export const analytics = {
-  gaId: '',
+  gaId: 'G-3YBER2J1Z5',
   searchConsole: '',
 };
