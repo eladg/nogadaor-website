@@ -97,7 +97,7 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
     {issue.opening && (
       <div class="nx-open reveal">
         <div class="nx-open__text">
-          {issue.opening.paras.map((t, i) => <p class:list={[i === 0 && 'nx-open__first']}>{t}</p>)}
+          {issue.opening.paras.map((t, i) => <p class:list={[i === 0 && 'nx-open__first']}>{t.split('*').map((s, j) => (j % 2 ? <strong>{s}</strong> : s))}</p>)}
         </div>
         <aside class="nx-open__offer" aria-labelledby="open-offer-t">
           <Star size={18} />
