@@ -35,7 +35,8 @@ const promoLink = p?.cta2 ?? p?.cta;
 // ברצף אחד בלי כותרות שמפרידות ביניהם
 const [lead, ...rest] = issue.cards;
 const hot = issue.news.find((n) => n.id === issue.highlight);
-const news = issue.news.filter((n) => n !== hot);
+const trio = (issue.trio ?? []).map((id) => issue.news.find((n) => n.id === id)).filter((n): n is NonNullable<typeof n> => !!n);
+const news = issue.news.filter((n) => n !== hot && !trio.includes(n));
 // מדריכים חדשים (נוגה, 2026-12-05): כל המדריכים עם הכריכה, השם והשורה שמתחת לשם, באזור אחד אחרי ההודעות ולפני השאלון
 const allGuides = await getCollection('guides');
 const newGuides = (issue.guides ?? [])
@@ -43,7 +44,7 @@ const newGuides = (issue.guides ?? [])
   .filter((g): g is NonNullable<typeof g> => !!g && !g.data.comingSoon);
 const guidesItem = newGuides.length ? [{ id: 'new-guides', title: `${newGuides.length === 6 ? 'שישה' : newGuides.length} מדריכים חדשים במרכז הידע` }] : [];
 // בסוף כל "להמשך קריאה" יש קישור לפריט הבא, לפי סדר הקריאה בעמוד
-const seq = [...(lead ? [lead] : []), ...(hot ? [hot] : []), ...rest, ...guidesItem, ...news].map((x) => ({ id: x.id, title: x.title }));
+const seq = [...(lead ? [lead] : []), ...(hot ? [hot] : []), ...rest, ...guidesItem, ...trio, ...news].map((x) => ({ id: x.id, title: x.title }));
 const next = (id: string) => seq[seq.findIndex((x) => x.id === id) + 1];
 // שורות מאוזנות (נוגה: "אין מצב 5 בשורה ו-1 בנפרד"): מספר זוגי של ידיעות = שתי ידיעות ראשיות זו לצד זו,
 // מספר אי-זוגי = ידיעה ראשית אחת לרוחב. השאר תמיד זוגי, בשני טורים
@@ -314,6 +315,44 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
 <!-- שאר החדשות, אחרי השאלון (נוגה, 26.11: השאלון מעל הכתבות) -->
 <section class="section nx-feed nx-feed--news" aria-label="חדשות החודש">
   <div class="container">
+    {trio.length > 0 && (
+      <ul class="nx-trio">
+        {trio.map((n) => (
+          <li id={n.id} class="nx-trio__item reveal">
+            <div class:list={['nx-trio__media', n.art && `nx-media--${n.art}`]}>
+              {n.art === 'sba' ? (
+                <div class="nx-sba" aria-hidden="true">
+                  <span class="nx-sba__glow"></span>
+                  <span class="nx-sba__s nx-sba__s--1">✦</span>
+                  <span class="nx-sba__s nx-sba__s--2">✧</span>
+                  <span class="nx-sba__kicker">הקלטות שבוע היזמות 2026</span>
+                  <span class="nx-sba__big">הדרכות <b>AI</b></span>
+                  <span class="nx-sba__free">חינם!</span>
+                </div>
+              ) : (
+                <ContentCover title=" " motif={n.motif} tone={n.tone} ratio="16/9" />
+              )}
+              {n.badge && <span class="nx-n__badge">{n.badge}</span>}
+            </div>
+            <p class="nx-n__tag">{n.tag}</p>
+            <h2 class="nx-n__title no-grad">{n.title}</h2>
+            <p class="nx-n__teaser">{n.teaser}</p>
+            <details class="nx-more">
+              <summary><span class="nx-more__open">להמשך קריאה</span><span class="nx-more__close">סגירה</span></summary>
+              <p>{n.text}</p>
+              {n.bullets && <ul class="nx-n__list">{n.bullets.map((b) => <li>{b}</li>)}</ul>}
+              {n.after && <p>{n.after}</p>}
+              <p class="nx-n__src">
+                <span>מקור</span>
+                {n.sources.map((s) => (
+                  <a href={s.url} target="_blank" rel="noopener">{s.label}<span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+                ))}
+              </p>
+            </details>
+          </li>
+        ))}
+      </ul>
+    )}
     <ul id="news" class="nx-list">
       {news.map((n, i) => (
         <li id={n.id} class:list={['nx-n reveal', i < topCount && 'nx-n--top', i < topCount && topCount === 2 && 'nx-n--pair']}>
@@ -1188,6 +1227,57 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
       grid-template-columns: 6.5rem minmax(0, 1fr);
       gap: 0.9rem;
     }
+  }
+  /* שלוש ידיעות קצרות בשורה אחת (נוגה, 2026-12-06) */
+  .nx-trio {
+    list-style: none;
+    margin: 0 0 clamp(2.5rem, 6vw, 3.5rem);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.2rem, 3vw, 2rem);
+  }
+  @media (max-width: 56rem) {
+    .nx-trio { grid-template-columns: 1fr; max-width: 34rem; margin-inline: auto; }
+  }
+  .nx-trio__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+    border-radius: 20px;
+    background: var(--navy);
+    box-shadow: 0 18px 30px -24px rgb(11 26 51 / 0.6);
+  }
+  .nx-trio__media :global(.cc) {
+    border-radius: 0;
+    height: 100%;
+  }
+  .nx-trio__media :global(.cc__text) {
+    display: none;
+  }
+  .nx-trio__media :global(.cc__obj) {
+    left: 50%;
+    width: 42%;
+    translate: -50% -50%;
+  }
+  .nx-trio__media .nx-sba__big {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+  }
+  .nx-trio__media .nx-sba__kicker {
+    font-size: 0.78rem;
+    padding-inline: 0.7rem;
+    white-space: nowrap;
+  }
+  .nx-trio__media .nx-sba__free {
+    top: 0.5rem;
+    inset-inline-start: 0.5rem;
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 0.85rem;
+  }
+  .nx-trio__media .nx-sba {
+    padding-top: 1.2rem;
   }
   .nx-n__media {
     position: relative;

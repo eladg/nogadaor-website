@@ -46,6 +46,7 @@ export type NewsItem = {
   bullets?: string[]; // אם זו רשימה, בבולטים (נוגה: לא לקצר מילים, לכתוב עם מילות קישור)
   after?: string; // פסקה אחרי הבולטים
   sources: { label: string; url: string }[];
+  art?: 'sba'; // ויזואל בצבעי הסוכנות לעסקים קטנים, במקום החפץ
 };
 
 // מבצע מיוחד, בראש העמוד מיד אחרי הפתיח (למשל בלאק פריידיי)
@@ -71,6 +72,7 @@ export type Issue = {
   // פתיח של הגיליון: פסקה מהפוסט של נוגה והצעת ליווי (נוגה, 2026-12-06)
   opening?: { paras: string[] /* *מילים* = מודגש */; offer: { title: string; text: string; cta: Link } };
   cards: NogaCard[];
+  trio?: string[]; // שלוש ידיעות קצרות בשורה אחת, בראש אזור החדשות (נוגה, 2026-12-06: כל זכות לצד ההדרכות של הסוכנות ולצד המכרזים)
   guides?: string[]; // מדריכים חדשים במרכז הידע (slug), אזור משלהם עם הכריכות (נוגה, 2026-12-05: "כל המדריכים החדשים, לא רק לינק")
   news: NewsItem[];
 };
@@ -145,6 +147,7 @@ export const issues: Issue[] = [
       },
     ],
     // נפתחו לקהל ב-2026-12-05
+    trio: ['year-end', 'sba-ai', 'tenders'],
     guides: ['money-inside-the-business', 'business-launch', 'winning-business-mindset', 'target-audience', 'business-leadership-marketing', 'market-your-way'],
     news: [
       {
@@ -206,6 +209,7 @@ export const issues: Issue[] = [
         id: 'sba-ai',
         tag: 'חינם',
         motif: 'ai',
+        art: 'sba',
         title: 'הדרכות AI חינם מהסוכנות לעסקים קטנים',
         teaser: 'ההקלטות משבוע היזמות 2026, שהוקדש לסוכני AI שעובדים לצד בעלי העסק, מחכות באתר הסוכנות.',
         text: 'באתר הסוכנות לעסקים קטנים ובינוניים אפשר לצפות בהקלטות של ההדרכות משבוע היזמות, ולהירשם לוובינרים הקרובים.',
