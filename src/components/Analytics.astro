@@ -1,0 +1,184 @@
+---
+// Google Analytics עם באנר הסכמה (src/data/analytics.ts).
+// כלום לא נטען מגוגל לפני "אישור". הבחירה נשמרת בדפדפן (localStorage), ואפשר לשנות אותה
+// מכפתור בעמוד מדיניות הפרטיות (כל אלמנט עם data-cookie-settings).
+// בכל מקרה מוגדרת window.trackEvent(name, params), כדי שהעמודים יוכלו לדווח על פעולות בלי לבדוק אם יש הסכמה.
+import { analytics } from '../data/analytics';
+const id = analytics.gaId;
+---
+
+{
+  id ? (
+    <>
+      <div class="consent" data-consent hidden role="region" aria-label="הסכמה למדידה באתר">
+        <p class="consent__text">
+          האתר מודד בעזרת Google Analytics אילו עמודים ותכנים מועילים, כדי לשפר אותם. המדידה משתמשת בעוגיות ומופעלת רק
+          באישור שלך.{' '}
+          <a href="/privacy/#cookies">מדיניות פרטיות</a>
+        </p>
+        <div class="consent__btns">
+          <button class="consent__btn consent__btn--yes" type="button" data-consent-yes>
+            אישור
+          </button>
+          <button class="consent__btn" type="button" data-consent-no>
+            בלי עוגיות
+          </button>
+        </div>
+      </div>
+      <script is:inline define:vars={{ id }}>
+        (function () {
+          var KEY = 'analytics-consent';
+          var loaded = false;
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          function load() {
+            if (loaded) return;
+            loaded = true;
+            window.gtag = gtag;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+            document.head.appendChild(s);
+            gtag('js', new Date());
+            gtag('config', id);
+          }
+          window.trackEvent = function (name, params) {
+            if (loaded) gtag('event', name, params || {});
+          };
+
+          var get = function () {
+            try {
+              return localStorage.getItem(KEY);
+            } catch (e) {
+              return null;
+            }
+          };
+          var set = function (v) {
+            try {
+              localStorage.setItem(KEY, v);
+            } catch (e) {}
+          };
+          var banner = document.querySelector('[data-consent]');
+          var show = function () {
+            banner.hidden = false;
+          };
+          var hide = function () {
+            banner.hidden = true;
+          };
+
+          var choice = get();
+          if (choice === 'granted') load();
+          else if (choice !== 'denied') show();
+
+          banner.querySelector('[data-consent-yes]').addEventListener('click', function () {
+            set('granted');
+            hide();
+            load();
+          });
+          banner.querySelector('[data-consent-no]').addEventListener('click', function () {
+            var was = get() === 'granted';
+            set('denied');
+            hide();
+            if (was) {
+              // ביטול הסכמה: מוחקים את העוגיות של Analytics וטוענים מחדש בלי המדידה
+              document.cookie.split(';').forEach(function (c) {
+                var name = c.split('=')[0].trim();
+                if (/^_ga/.test(name)) {
+                  var host = location.hostname.replace(/^www\./, '');
+                  ['', '; domain=.' + host, '; domain=' + location.hostname].forEach(function (d) {
+                    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+                  });
+                }
+              });
+              location.reload();
+            }
+          });
+          // כפתור "שינוי הבחירה" (בעמוד מדיניות הפרטיות)
+          document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+            b.hidden = false;
+            b.addEventListener('click', show);
+          });
+
+          // לחיצה על כל קישור לוואטסאפ באתר
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a) return;
+            var href = a.getAttribute('href');
+            if (!/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)/.test(href)) return;
+            window.trackEvent('whatsapp_click', {
+              link_type: /chat\.whatsapp\.com/.test(href) ? 'group' : 'chat',
+              link_text: (a.textContent || '').replace('(נפתח בלשונית חדשה)', '').trim().slice(0, 80),
+            });
+          });
+        })();
+      </script>
+    </>
+  ) : (
+    <script is:inline>
+      window.trackEvent = function () {};
+    </script>
+  )
+}
+
+<style>
+  .consent {
+    position: fixed;
+    inset-inline: 1rem;
+    bottom: 1rem;
+    z-index: 1000;
+    max-width: 44rem;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    padding: 1rem 1.2rem;
+    background: var(--navy);
+    color: var(--on-dark, #fff);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2.5rem rgb(11 26 51 / 0.35);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .consent__text {
+    flex: 1 1 20rem;
+    margin: 0;
+  }
+  .consent__text a {
+    color: var(--gold-light);
+  }
+  .consent__btns {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .consent__btn {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .consent__btn--yes {
+    background: var(--gold-gradient, var(--gold-light));
+    border-color: transparent;
+    color: var(--navy);
+  }
+  .consent__btn:focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 2px;
+  }
+  @media print {
+    .consent {
+      display: none !important;
+    }
+  }
+</style>

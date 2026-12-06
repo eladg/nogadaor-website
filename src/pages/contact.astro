@@ -253,6 +253,7 @@ const deskStyle = await atmoStyle(deskAtmo, 0.35);
           status.textContent = messages.ok;
           status.dataset.state = 'ok';
           form.reset();
+          if (window.trackEvent) window.trackEvent('newsletter_signup');
         })
         .catch(showError)
         .finally(function () {

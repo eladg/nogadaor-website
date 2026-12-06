@@ -743,6 +743,7 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
         completeSent = send({ type: 'complete', id: id, answers: row });
         try { localStorage.setItem(KEY + '-sent', id); } catch (e) {}
       }
+      if (window.trackEvent) window.trackEvent('quiz_complete');
       if (isOpen()) reveal();
       else showGate();
     }
@@ -837,6 +838,7 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
       gateErr.hidden = true;
       gateBtn.disabled = true;
       gateBtn.textContent = 'פותחים את התוצאה...';
+      if (window.trackEvent) window.trackEvent('generate_lead', { form: 'quiz' });
       var done = false;
       var open = function () {
         if (done) return;
