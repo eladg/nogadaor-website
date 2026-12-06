@@ -94,6 +94,22 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
 <!-- כל התוכן ברצף אחד, בלי כותרות שמפרידות (נוגה, 26.11). ההקלטה במרכז, ואחריה הידיעה החשובה -->
 <section class="section nx-feed" aria-label={`המבזק החודשי, ${issue.month}`}>
   <div class="container">
+    {issue.opening && (
+      <div class="nx-open reveal">
+        <div class="nx-open__text">
+          {issue.opening.paras.map((t, i) => <p class:list={[i === 0 && 'nx-open__first']}>{t}</p>)}
+        </div>
+        <aside class="nx-open__offer" aria-labelledby="open-offer-t">
+          <Star size={18} />
+          <h2 id="open-offer-t" class="nx-open__title no-grad">{issue.opening.offer.title}</h2>
+          <p>{issue.opening.offer.text}</p>
+          <a class="nx-btn nx-btn--gold" href={issue.opening.offer.cta.href} target={issue.opening.offer.cta.external ? '_blank' : undefined} rel={issue.opening.offer.cta.external ? 'noopener' : undefined}>
+            {issue.opening.offer.cta.label}{issue.opening.offer.cta.external && <span class="sr-only"> (נפתח בוואטסאפ)</span>}
+          </a>
+        </aside>
+      </div>
+    )}
+
     {lead && (
       <article id={lead.id} class="nx-lead reveal" aria-labelledby={`${lead.id}-t`}>
         <div class="nx-media nx-media--lead">
@@ -732,6 +748,46 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
   /* ---------- הודעות קהילה: תמונה וטקסט ישר על הרקע ---------- */
   .nx-feed {
     background: var(--mist);
+  }
+
+  /* פתיח הגיליון: הטקסט בצד אחד, הצעת הליווי בכרטיס כהה בצד השני (נוגה, 2026-12-06) */
+  .nx-open {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  @media (max-width: 52rem) {
+    .nx-open { grid-template-columns: 1fr; }
+  }
+  .nx-open__text p {
+    margin: 0 0 1rem;
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: var(--navy);
+  }
+  .nx-open__text p:last-child { margin-bottom: 0; }
+  .nx-open__first {
+    font-size: clamp(1.15rem, 2.2vw, 1.3rem) !important;
+  }
+  .nx-open__offer {
+    position: relative;
+    padding: clamp(1.5rem, 3.5vw, 2.2rem);
+    border-radius: 26px;
+    background: radial-gradient(90% 80% at 100% 0%, rgb(12 138 168 / 0.45), transparent 65%), var(--navy);
+    color: var(--white);
+    box-shadow: 0 26px 44px -30px rgb(11 26 51 / 0.7);
+  }
+  .nx-open__title {
+    margin: 0.5rem 0 0.6rem;
+    font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+    color: var(--gold-light);
+  }
+  .nx-open__offer p {
+    margin: 0 0 1.3rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.9);
   }
   .nx-media {
     position: relative;
