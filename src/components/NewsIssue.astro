@@ -36,14 +36,14 @@ const promoLink = p?.cta2 ?? p?.cta;
 const [lead, ...rest] = issue.cards;
 const hot = issue.news.find((n) => n.id === issue.highlight);
 const news = issue.news.filter((n) => n !== hot);
-// מדריכים חדשים (נוגה, 2026-12-05): כל המדריכים עם הכריכה, השם והשורה שמתחת לשם, באזור אחד אחרי הידיעה החשובה
+// מדריכים חדשים (נוגה, 2026-12-05): כל המדריכים עם הכריכה, השם והשורה שמתחת לשם, באזור אחד אחרי ההודעות ולפני השאלון
 const allGuides = await getCollection('guides');
 const newGuides = (issue.guides ?? [])
   .map((slug) => allGuides.find((g) => g.id === slug))
   .filter((g): g is NonNullable<typeof g> => !!g && !g.data.comingSoon);
 const guidesItem = newGuides.length ? [{ id: 'new-guides', title: `${newGuides.length === 6 ? 'שישה' : newGuides.length} מדריכים חדשים במרכז הידע` }] : [];
 // בסוף כל "להמשך קריאה" יש קישור לפריט הבא, לפי סדר הקריאה בעמוד
-const seq = [...(lead ? [lead] : []), ...(hot ? [hot] : []), ...guidesItem, ...rest, ...news].map((x) => ({ id: x.id, title: x.title }));
+const seq = [...(lead ? [lead] : []), ...(hot ? [hot] : []), ...rest, ...guidesItem, ...news].map((x) => ({ id: x.id, title: x.title }));
 const next = (id: string) => seq[seq.findIndex((x) => x.id === id) + 1];
 // שורות מאוזנות (נוגה: "אין מצב 5 בשורה ו-1 בנפרד"): מספר זוגי של ידיעות = שתי ידיעות ראשיות זו לצד זו,
 // מספר אי-זוגי = ידיעה ראשית אחת לרוחב. השאר תמיד זוגי, בשני טורים
@@ -167,31 +167,6 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
       </article>
     )}
 
-    {newGuides.length > 0 && (
-      <section id="new-guides" class="nx-guides reveal" aria-labelledby="new-guides-t">
-        <span class="nx-guides__glow" aria-hidden="true"></span>
-        <h2 id="new-guides-t" class="nx-guides__title no-grad">{guidesItem[0].title}</h2>
-        <p class="nx-guides__sub">מעשיים, מעמיקים ופתוחים לכולם, בלי הרשמה</p>
-        <ul class="nx-guides__list">
-          {newGuides.map((g) => (
-            <li>
-              <a class="nx-g" href={`/guides/${g.id}/`}>
-                <span class="nx-g__cover">
-                  <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind={g.data.type} fit />
-                </span>
-                <span class="nx-g__body">
-                  <strong class="nx-g__title">{g.data.title}</strong>
-                  {g.data.tagline && <span class="nx-g__line">{g.data.tagline}</span>}
-                  <span class="nx-g__go">לקריאה <span aria-hidden="true">←</span></span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a class="nx-btn nx-btn--gold nx-guides__all" href="/guides/">לכל המדריכים וההרצאות <span aria-hidden="true">←</span></a>
-      </section>
-    )}
-
     <ul class="nx-items">
       {rest.map((c: NogaCard) => (
         <li id={c.id} class="reveal">
@@ -230,11 +205,25 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
               {c.meta && <p class="nx-meta">{c.meta}{c.time && <> · <span dir="ltr">{c.time}</span></>}</p>}
               <h2 id={`${c.id}-t`} class="nx-item__title no-grad">{c.title}</h2>
               <p class="nx-item__text">{c.text}</p>
-              {(c.more || c.sessions) && (
+              {/* מפגשים עם קישור הרשמה לכל אחד מוצגים גלויים, כל מפגש עם כפתור משלו (נוגה, 2026-12-06) */}
+              {c.sessions?.some((s) => s.href) && (
+                <ul class="nx-ses nx-ses--open">
+                  {c.sessions.map((s) => (
+                    <li>
+                      <strong>{s.date} · יום {s.day} · <span dir="ltr">{s.time}</span></strong>
+                      <span>{s.areas}</span>
+                      {s.href && (
+                        <a class="nx-ses__go" href={s.href} target="_blank" rel="noopener">להרשמה <span aria-hidden="true">←</span><span class="sr-only"> למפגש של {s.date} (נפתח בלשונית חדשה)</span></a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {(c.more || (c.sessions && !c.sessions.some((s) => s.href))) && (
                 <details class="nx-more">
                   <summary><span class="nx-more__open">להמשך קריאה</span><span class="nx-more__close">סגירה</span></summary>
                   {c.more?.map((t) => <p>{t}</p>)}
-                  {c.sessions && (
+                  {c.sessions && !c.sessions.some((s) => s.href) && (
                     <ul class="nx-ses">
                       {c.sessions.map((s) => (
                         <li>
@@ -258,6 +247,31 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
         </li>
       ))}
     </ul>
+
+    {newGuides.length > 0 && (
+      <section id="new-guides" class="nx-guides reveal" aria-labelledby="new-guides-t">
+        <span class="nx-guides__glow" aria-hidden="true"></span>
+        <h2 id="new-guides-t" class="nx-guides__title no-grad">{guidesItem[0].title}</h2>
+        <p class="nx-guides__sub">מעשיים, מעמיקים ופתוחים לכולם, בלי הרשמה</p>
+        <ul class="nx-guides__list">
+          {newGuides.map((g) => (
+            <li>
+              <a class="nx-g" href={`/guides/${g.id}/`}>
+                <span class="nx-g__cover">
+                  <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind={g.data.type} fit />
+                </span>
+                <span class="nx-g__body">
+                  <strong class="nx-g__title">{g.data.title}</strong>
+                  {g.data.tagline && <span class="nx-g__line">{g.data.tagline}</span>}
+                  <span class="nx-g__go">לקריאה <span aria-hidden="true">←</span></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="nx-btn nx-btn--gold nx-guides__all" href="/guides/">לכל המדריכים וההרצאות <span aria-hidden="true">←</span></a>
+      </section>
+    )}
 
   </div>
 </section>
@@ -944,6 +958,39 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
   .nx-ses strong {
     font-weight: 600;
     color: var(--navy);
+  }
+  .nx-ses--open {
+    align-self: stretch;
+    margin-block: 0.4rem 1rem;
+  }
+  .nx-ses--open li {
+    grid-template-columns: 1fr auto;
+    column-gap: 0.8rem;
+    align-items: center;
+    background: var(--mist);
+  }
+  .nx-ses--open li > strong,
+  .nx-ses--open li > span {
+    grid-column: 1;
+  }
+  .nx-ses__go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nx-ses__go:focus-visible {
+    outline: 3px solid var(--gold-dark);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .nx-ses__go:hover { background: var(--teal-dark); }
   }
 
   /* ---------- השאלון ---------- */
