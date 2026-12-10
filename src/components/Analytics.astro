@@ -107,8 +107,11 @@ const id = analytics.gaId;
             if (!a) return;
             var href = a.getAttribute('href');
             if (!/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)/.test(href)) return;
-            window.trackEvent('whatsapp_click', {
-              link_type: /chat\.whatsapp\.com/.test(href) ? 'group' : 'chat',
+            // פנייה לנוגה = whatsapp_click. הצטרפות לקבוצת הקהילה נספרת בנפרד (נוגה, 2026-12-10),
+            // כדי שהדוח השבועי יראה רק פניות.
+            var isGroup = /chat\.whatsapp\.com/.test(href);
+            window.trackEvent(isGroup ? 'whatsapp_group_click' : 'whatsapp_click', {
+              link_type: isGroup ? 'group' : 'chat',
               link_text: (a.textContent || '').replace('(נפתח בלשונית חדשה)', '').trim().slice(0, 80),
             });
           });

@@ -43,7 +43,7 @@ const links: NavLink[] = [
 // עדכון (נוגה, 2026-11-13, אחרי השיחה עם המעצבת): הכפתור הקבוע הוא "לשיחת היכרות" (וואטסאפ), במקום "לפגישת ייעוץ".
 // פגישת הייעוץ נשארת ראשונה ובולטת בתת-תפריט השירותים.
 import { contact } from '../data/contact';
-const cta = { href: contact.whatsapp, label: 'לשיחת היכרות' };
+const cta = { href: contact.whatsappSite, label: 'לשיחת היכרות' };
 
 const isCurrent = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath.startsWith(href);

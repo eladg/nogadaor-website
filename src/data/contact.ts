@@ -4,6 +4,9 @@
 
 export const contact = {
   whatsapp: 'https://wa.me/972542472729',
+  // כפתורים כלליים (כותרת, בית, פוטר, אודות ועוד) נפתחים עם הודעה מוכנה, כדי שנוגה תדע שהפנייה הגיעה מהאתר
+  // (נוגה, 2026-12-10). כפתורים של שירות / הדרכה / מדריך מוסיפים הודעה משלהם ל-whatsapp.
+  whatsappSite: 'https://wa.me/972542472729?text=' + encodeURIComponent('היי נוגה, הגעתי מהאתר ואשמח לשיחת היכרות'),
   phoneDisplay: '054-2472729',
   phoneHref: 'tel:+972542472729',
   email: 'nogadaor@gmail.com',

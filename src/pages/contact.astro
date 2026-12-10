@@ -21,7 +21,7 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
 // הקרוסלה "כל הדרכים להתחבר" (נוגה, 2026-11-05): הוואטסאפ שלה, הקהילה והרשתות.
 // הטלפון והאימייל מופיעים ליד טופס הפנייה.
 const ways = [
-  { name: 'וואטסאפ', icon: 'whatsapp', handle: 'לשיחה איתי', href: contact.whatsapp, ltr: false },
+  { name: 'וואטסאפ', icon: 'whatsapp', handle: 'לשיחה איתי', href: contact.whatsappSite, ltr: false },
   { name: 'הקהילה', icon: 'users', handle: 'תודעה עסקית מנצחת', href: contact.whatsappGroup, ltr: false },
   ...socials.map((s) => ({ ...s, ltr: !/[א-ת]/.test(s.handle) })),
 ] as const;
@@ -206,7 +206,7 @@ const deskStyle = await atmoStyle(deskAtmo, 0.35);
 </BaseLayout>
 
 <!-- שליחת ההרשמה לפונקציה /api/contact, שיוצרת איש קשר בסמוב. המפתח שמור רק בשרת (Netlify). -->
-<script is:inline define:vars={{ whatsapp: contact.whatsapp }}>
+<script is:inline define:vars={{ whatsapp: contact.whatsappSite }}>
   var messages = {
     ok: 'תודה, ההרשמה התקבלה.',
     error: 'משהו השתבש בשליחה. אפשר לנסות שוב, או לכתוב ישירות ',

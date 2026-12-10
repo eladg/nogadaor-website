@@ -7,7 +7,7 @@ import { contact, socials } from '../data/contact';
 const year = new Date().getFullYear();
 
 const channels = [
-  { name: 'וואטסאפ', icon: 'whatsapp', href: contact.whatsapp, external: true },
+  { name: 'וואטסאפ', icon: 'whatsapp', href: contact.whatsappSite, external: true },
   { name: 'טלפון', icon: 'phone', href: contact.phoneHref, external: false },
   { name: 'אימייל', icon: 'mail', href: `mailto:${contact.email}`, external: false },
   ...socials.map((s) => ({ name: s.name, icon: s.icon, href: s.href, external: true })),
