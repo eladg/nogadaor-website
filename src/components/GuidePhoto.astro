@@ -1,0 +1,14 @@
+---
+// תמונת התוכן ממרכז הידע (src/utils/guidePhotos.ts). decorative: כשהשם כתוב ליד והתמונה בתוך אותו קישור
+import { Image } from 'astro:assets';
+import { guidePhoto } from '../utils/guidePhotos';
+interface Props { id: string; sizes?: string; eager?: boolean; decorative?: boolean }
+const { id, sizes = '(min-width: 62rem) 24rem, (min-width: 36rem) 46vw, 92vw', eager = false, decorative = false } = Astro.props;
+const p = guidePhoto(id);
+---
+
+<Image class="guide-photo" src={p.img} alt={decorative ? '' : p.alt} widths={[400, 700, 1000]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+
+<style>
+  .guide-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.75rem; }
+</style>

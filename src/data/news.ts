@@ -63,6 +63,9 @@ export type Promo = {
 
 export type Issue = {
   slug: string;
+  // גיליון מיוחד בעיצוב מגזין (סוף השנה, נוגה, 2026-12-30). התוכן ב-src/components/magazine/YearEnd2027.astro
+  magazine?: boolean;
+  share?: { src: string; alt: string; width: number; height: number };
   number: number;
   date: string; // YYYY-MM-DD (תאריך העדכון האחרון)
   month: string; // למשל 'נובמבר 2026'
@@ -78,6 +81,17 @@ export type Issue = {
 };
 
 export const issues: Issue[] = [
+  {
+    slug: '2027-01',
+    number: 3,
+    date: '2026-12-30',
+    month: 'ינואר 2027',
+    magazine: true,
+    share: { src: '/images/share-news-2027-01.jpg', alt: 'המבזק החגיגי, 2027 נכנסת', width: 1200, height: 630 },
+    headline: 'גיליון חגיגי לכבוד 2027. כמה כסף 2026 השאירה על הרצפה, חמש מגמות לשנה החדשה, שש שנים של עסקים שנפתחו ונסגרו, ה-AI של רשות המסים, M2M BOOST, ייעוץ במימון מלא למילואימניקים ומכרזים לעסקים קטנים',
+    cards: [],
+    news: [],
+  },
   {
     slug: '2026-12',
     number: 2,

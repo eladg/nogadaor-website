@@ -6,7 +6,7 @@
 // הן עדיין מוגדרות ב-trainingCategories עם soon: true, ואפשר להחזיר אותן כשיהיה תוכן.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LightHero from '../../components/LightHero.astro';
-import ContentCover from '../../components/ContentCover.astro';
+import GuidePhoto from '../../components/GuidePhoto.astro';
 import ConferenceVideo from '../../components/ConferenceVideo.astro';
 import QuoteMarquee from '../../components/QuoteMarquee.astro';
 import { lectureReviews } from '../../data/reviews';
@@ -72,7 +72,7 @@ const orderHref = (title: string) => `${contact.whatsapp}?text=${encodeURICompon
         {allTrainings.map((t, i) => (
           <li class="tcard reveal" data-topic={t.category} style={`transition-delay: ${(i % 3) * 0.08}s`}>
             <a class="tcard__cover" href={`/trainings/${t.slug}/`} tabindex="-1" aria-hidden="true">
-              <ContentCover title={t.coverTitle} motif={t.coverMotif} fit />
+              <GuidePhoto id={`training-${t.slug}`} decorative />
             </a>
             <h3 class="tcard__title">
               <a href={`/trainings/${t.slug}/`}>{t.title}</a>
@@ -217,8 +217,8 @@ const orderHref = (title: string) => `${contact.whatsapp}?text=${encodeURICompon
     margin: 0;
     padding: 0;
     display: grid;
-    /* במחשב 4 בשורה (8 טורים, כל כרטיס על 2), כדי ש-7 הדרכות יתחלקו לשורות מאוזנות 4+3 (נוגה: תמיד שורות מאוזנות) */
-    grid-template-columns: repeat(8, 1fr);
+    /* במחשב 3 בשורה (6 טורים, כל כרטיס על 2), כדי ש-6 הדרכות יתחלקו 3+3 (נוגה: תמיד שורות מאוזנות) */
+    grid-template-columns: repeat(6, 1fr);
     /* יותר מרווח בין ההדרכות (נוגה, 2026-11-08) */
     gap: 0 2.25rem;
   }
@@ -236,14 +236,11 @@ const orderHref = (title: string) => `${contact.whatsapp}?text=${encodeURICompon
   }
   /* שורה אחרונה לא מלאה: ממורכזת (בכל רוחב לפי מספר הטורים שלו) */
   @media (min-width: 62.01rem) {
-    .tcard:nth-child(4n + 1 of :not([hidden])):nth-last-child(3 of :not([hidden])) {
+    .tcard:nth-child(3n + 1 of :not([hidden])):nth-last-child(2 of :not([hidden])) {
       grid-column: 2 / span 2;
     }
-    .tcard:nth-child(4n + 1 of :not([hidden])):nth-last-child(2 of :not([hidden])) {
+    .tcard:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
       grid-column: 3 / span 2;
-    }
-    .tcard:nth-child(4n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
-      grid-column: 4 / span 2;
     }
   }
   @media (max-width: 62rem) {
@@ -267,12 +264,6 @@ const orderHref = (title: string) => `${contact.whatsapp}?text=${encodeURICompon
   }
   .tcard__cover {
     display: block;
-    transition: transform 0.3s ease;
-  }
-  @media (hover: hover) {
-    .tcard:hover .tcard__cover {
-      transform: translateY(-4px);
-    }
   }
   .tcard__title {
     align-self: start;
@@ -359,10 +350,5 @@ const orderHref = (title: string) => `${contact.whatsapp}?text=${encodeURICompon
   }
   .trainings-cta a:not(.btn) {
     color: var(--gold-light);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tcard__cover {
-      transition: none;
-    }
   }
 </style>

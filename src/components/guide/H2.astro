@@ -1,0 +1,8 @@
+---
+// כותרת שמתחילה במספר ("1. שם") מוצגת עם מספר זהב לידה (עיצוב "אור יום", 2026-12-30)
+const { id } = Astro.props;
+const html = await Astro.slots.render('default');
+const m = html.match(/^\s*(\d+)\.\s*([\s\S]*)$/);
+---
+
+<h2 id={id}>{m ? <><i class="h2-n">{m[1]}<span class="sr-only">.</span></i> <Fragment set:html={m[2]} /></> : <Fragment set:html={html} />}</h2>

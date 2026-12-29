@@ -20,3 +20,15 @@
   from = "/news/2026-11-17/*"
   to = "/news/2026-11/"
   status = 301
+
+# המדריך "איך לגרום ל-AI להמליץ" מוסתר (נוגה, 2026-12-30). הקובץ שמור אצל נוגה, מחוץ לריפו הציבורי. 302 ולא 301, למקרה שיחזור
+[[redirects]]
+  from = "/guides/ai-recommends-you/*"
+  to = "/guides/"
+  status = 302
+
+# ההדרכה "המלצות מפה לאוזן מאנשים ו-AI" ירדה (נוגה, 2026-12-30), כי M2M BOOST מבוסס עליה
+[[redirects]]
+  from = "/trainings/people-and-ai-recommend-you/*"
+  to = "/trainings/"
+  status = 302

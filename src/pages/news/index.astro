@@ -3,6 +3,7 @@
 // הגיליונות הקודמים ברשימה בסוף העמוד, ולכל גיליון יש גם כתובת קבועה /news/<slug>/
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsIssue from '../../components/NewsIssue.astro';
+import YearEnd2027 from '../../components/magazine/YearEnd2027.astro';
 import { issues } from '../../data/news';
 
 const latest = issues[0];
@@ -11,10 +12,11 @@ const latest = issues[0];
 <BaseLayout
   title="המבזק החודשי"
   description={`המבזק החודשי של נוגה דיין אור. ${latest.headline}`}
+  image={latest.share}
   crumbs={[
     { name: 'בית', path: '/' },
     { name: 'המבזק החודשי', path: '/news/' },
   ]}
 >
-  <NewsIssue issue={latest} />
+  {latest.magazine ? <YearEnd2027 issue={latest} /> : <NewsIssue issue={latest} />}
 </BaseLayout>

@@ -94,11 +94,10 @@ export const quizSessionLink: QuizLink = { href: '/services/consulting-session/'
 // מדריכים, מאמרים, הדרכות והרצאות באתר. מדריך שמסומן "בקרוב" מוצג כקובייה בלי קישור, עם התג "בקרוב" (נוגה:
 // "גם אם יש מדריכים מוסתרים, תפנה אליהם"). מדריך שלא קיים בכלל באתר לא מוצג
 export const quizResources = {
-  guideAi: { href: '/guides/ai-recommends-you/', label: 'איך לגרום ל-AI להמליץ על העסק שלך', type: 'מדריך' },
   guideChat: { href: '/guides/manage-the-chat/', label: "לנהל את הצ'אט", type: 'מדריך' },
   guideAutomations: { href: '/guides/first-automations/', label: 'אוטומציות ראשונות לעסק קטן', type: 'מדריך' },
   guideMoney: { href: '/guides/money-inside-the-business/', label: 'הגדלת הכנסות מתוך המשאבים הקיימים', type: 'מדריך' },
-  guideNumbers: { href: '/guides/business-numbers/', label: 'המספרים שצריך להכיר בעסק', type: 'מדריך' },
+  guidePerformance: { href: '/guides/business-performance-2026/', label: 'כמה כסף 2026 השאירה לכם על הרצפה?', type: 'מאמר' },
   guideOrganic: { href: '/guides/organic-marketing-leadership/', label: 'השיווק האורגני דורש היום יותר מנהיגות עסקית', type: 'מאמר' },
   guideAudience: { href: '/guides/target-audience/', label: 'בלי קהל יעד ברור, השיווק מדבר לאף אחד', type: 'מדריך' },
   guideDiff: { href: '/guides/finding-differentiation/', label: 'בידול עסקי', type: 'מדריך' },
@@ -111,7 +110,6 @@ export const quizResources = {
   vidRecommend: { href: '/guides/#lecture-rj9kPzdhUQ4', label: 'להיות עסק שקל להמליץ עליו', type: 'הרצאה' },
   vidVisibility: { href: '/guides/#lecture-QANXfOW_s-Q', label: 'נראות עסקית מקצועית', type: 'הרצאה' },
   trCommunity: { href: '/trainings/whatsapp-business-community/', label: 'הובלת קהילה עסקית בוואטסאפ', type: 'הדרכה' },
-  trRecommend: { href: '/trainings/people-and-ai-recommend-you/', label: 'המלצות מפה לאוזן מאנשים ו-AI', type: 'הדרכה' },
   trChat: { href: '/trainings/managing-the-chat/', label: "לנהל את הצ'אט", type: 'הדרכה' },
   trLeadership: { href: '/trainings/business-leadership/', label: 'מנהיגות עסקית כבסיס לשיווק מנצח', type: 'הדרכה' },
   trNetworking: { href: '/trainings/networking/', label: 'נטוורקינג שמייצר הזדמנויות עסקיות', type: 'הדרכה' },
@@ -137,7 +135,7 @@ export const quizAreas: QuizArea[] = [
     icon: 'search',
     grow: 'ייתכן שלקוחות שמחפשים פתרונות בדיוק כמו אלה שהעסק מציע לא מצליחים להגיע אליו. נוכחות עקבית ברשתות, המלצות בכל מקום שבו מחפשים, תיאור אחיד ותוכן בפורמטים שהקהל אוהב לצרוך, כמו סרטונים ושיחות, מגדילים את החשיפה ואת האמון, ומביאים יותר פניות.',
     keep: 'מהתשובות עולה שהנראות הדיגיטלית של העסק חזקה ועקבית, וככל הנראה משדרת מקצועיות ואמינות לכל מי שנתקל בה. נוכחות עקבית ברשת היא הישג משמעותי, ועם זאת, היא רק קצה הקרחון השיווקי.',
-    link: { href: '/guides/ai-recommends-you/', label: 'למדריך איך לגרום ל-AI להמליץ על העסק שלך' },
+    link: { href: '/services/consulting-session/#digital', label: 'לפגישה על נוכחות שיווקית בדיגיטל' },
   },
   {
     // נוגה (2026-11-13): "ניהול לקוחות" (היה "יוזמה והנעת לקוחות"). המזהה נשאר initiative
@@ -237,7 +235,7 @@ export const quizQuestions: QuizQuestion[] = [
     topic: 'המלצות כתובות ברשת',
     insight: 'לבקש המלצות זה אולי לא נעים, אבל המלצות הן לא בשביל האגו. הן בשביל הלקוחות הבאים, שבודקים היום חוות דעת לפני כל החלטה. גם הכמות משנה, 6, 60 או 600 המלצות נראות אחרת לגמרי, לאנשים וגם לבינה המלאכותית, שנשענת עליהן כשהיא בוחרת על מי להמליץ. וחשובה לא פחות האיכות. המלצה שמתארת בפירוט איך העסק עזר, מה היה האתגר ומה השתנה בעקבות העבודה, משכנעת הרבה יותר.',
     service: 'strategy',
-    res: ['guideAi', 'vidRecommend', 'trRecommend'],
+    res: ['vidRecommend', 'vidVisibility'],
     impact: 2,
   },
   {
@@ -315,7 +313,7 @@ export const quizQuestions: QuizQuestion[] = [
     topic: 'הופעה בחיפוש בגוגל',
     insight: 'לקוח שמחפש בגוגל את מה שהעסק מציע כבר נמצא בשלב ההחלטה, ונשאר לו רק לבחור ממי לקנות. פרופיל עסק מלא ומעודכן, עם תיאור, תמונות והמלצות, ונוכחות דיגיטלית עקבית, קובעים אם הוא יגיע לעסק שלך או למתחרים. פגישת ייעוץ על נוכחות שיווקית בדיגיטל בוחנת איך העסק נראה ברשת, ומה הצעדים שיגדילו את החשיפה שלו.',
     service: 'sessionDigital',
-    res: ['guideAi', 'vidVisibility'],
+    res: ['vidVisibility'],
     impact: 2,
   },
   {
@@ -384,7 +382,7 @@ export const quizQuestions: QuizQuestion[] = [
     topic: 'תיאור אחיד בכל מקום',
     insight: 'כלי הבינה המלאכותית בונים את ההבנה שלהם על העסק מכל מה שכתוב עליו ברשת. כשהתיאור שונה בכל מקום, קשה להם להבין מה העסק מציע, למי הוא מתאים ומתי להמליץ עליו. ניסוח אחד ברור ועקבי, באתר, ברשתות, בגוגל ובוואטסאפ העסקי, מחזק את הזהות של העסק ומגדיל את הסיכוי שימליצו עליו.',
     service: 'strategy',
-    res: ['guideAi', 'trRecommend', 'guideDiff'],
+    res: ['guideDiff', 'vidRecommend'],
     impact: 1,
   },
   {
@@ -507,7 +505,7 @@ export const quizQuestions: QuizQuestion[] = [
     topic: 'הופעה בהמלצות של AI',
     insight: 'יותר ויותר לקוחות שואלים כלי בינה מלאכותית איזה עסק לבחור, במקום לחפש בגוגל. ההמלצות שלהם נשענות על מה שכתוב על העסק ברשת, המלצות, תוכן מקצועי ותיאור ברור ועקבי. עסק שלא בנה את הנוכחות הזו לא יופיע בתשובות, גם אם הוא המומחה הטוב ביותר בתחום.',
     service: 'strategy',
-    res: ['guideAi', 'trRecommend', 'vidRecommend'],
+    res: ['vidRecommend', 'vidVisibility'],
     impact: 1,
   },
   {
@@ -561,7 +559,7 @@ export const quizQuestions: QuizQuestion[] = [
     topic: 'סטטיסטיקות השיווק',
     insight: 'בלי נתונים, החלטות שיווקיות מתקבלות לפי תחושה. כשיודעים כמה פניות הגיעו, מאילו ערוצים וכמה מהן נסגרו, ברור במה כדאי להשקיע, ואפשר לחזק את מה שכבר עובד חזק. טבלה פשוטה שמתעדכנת פעם בחודש מספיקה כדי להתחיל.',
     service: 'strategy',
-    res: ['guideNumbers'],
+    res: ['guidePerformance'],
     impact: 2,
   },
   {
@@ -605,7 +603,7 @@ export const quizQuestions: QuizQuestion[] = [
     topic: 'שליטה פיננסית בהוצאות',
     insight: 'שליטה פיננסית בהוצאות הקבועות והמשתנות היא חלק מניהול עסק בריא. מנויים, תוכנות, עמלות וספקים נוטים להצטבר בשקט, ומעבר חודשי מסודר עליהם מגלה הוצאות שכבר לא נחוצות, או שאפשר לקבל בתנאים טובים יותר. כל שקל שנחסך נשאר ברווח.',
     service: 'financial',
-    res: ['guideNumbers'],
+    res: ['guidePerformance'],
     impact: 1,
   },
 ];

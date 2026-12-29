@@ -11,6 +11,7 @@ import Star from './Star.astro';
 import Icon from './Icon.astro';
 import MotionToggle from './MotionToggle.astro';
 import ContentCover from './ContentCover.astro';
+import GuidePhoto from './GuidePhoto.astro';
 import YouTubeEmbed from './YouTubeEmbed.astro';
 import { issues, type Issue, type NogaCard } from '../data/news';
 import { getCollection } from 'astro:content';
@@ -275,7 +276,7 @@ const topCount = news.length % 2 === 0 ? 2 : 1;
             <li>
               <a class="nx-g" href={`/guides/${g.id}/`}>
                 <span class="nx-g__cover">
-                  <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind={g.data.type} fit />
+                  <GuidePhoto id={g.id} decorative />
                 </span>
                 <span class="nx-g__body">
                   <strong class="nx-g__title">{g.data.title}</strong>

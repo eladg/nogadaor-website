@@ -33,6 +33,10 @@ const guides = defineCollection({
     download: z.object({ href: z.string(), label: z.string() }).optional(),
     // comingSoon: מדריך שנוגה רוצה ועוד אין לו תוכן (2026-11-07). מופיע בעמוד המדריכים עם תג "בקרוב", בלי קישור ובלי עמוד משלו.
     comingSoon: z.boolean().default(false),
+    // קריאה לפעולה משלו בסוף העמוד, מאמר המשך (pair) ומקורות. כולם אופציונליים (מאמרי 2027, נוגה, 2026-12-30)
+    cta: z.object({ title: z.string(), text: z.string() }).optional(),
+    pair: z.object({ slug: z.string(), text: z.string() }).optional(),
+    sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
   }),
 });
 

@@ -13,8 +13,7 @@ import Star from '../../components/Star.astro';
 import { quizName, quizAreas, quizQuestions, quizLevels, quizYear, quizCheers, quizStrongFrom, quizPoints, quizServices, quizResources, quizProfile, quizSessionLink } from '../../data/quiz';
 import type { QuizLink } from '../../data/quiz';
 import { contact } from '../../data/contact';
-import ContentCover from '../../components/ContentCover.astro';
-import type { CoverMotif } from '../../components/ContentCover.astro';
+import { guideShare } from '../../utils/guidePhotos';
 
 import { getCollection } from 'astro:content';
 // מדריכים: מדריך פתוח מקבל קישור. מדריך "בקרוב" מוצג כקובייה בלי קישור, עם התג "בקרוב" (נוגה, 2026-11-13).
@@ -24,38 +23,15 @@ const openGuides = new Set(allGuides.filter((g) => !g.data.comingSoon).map((g) =
 const soonGuides = new Set(allGuides.filter((g) => g.data.comingSoon).map((g) => `/guides/${g.id}/`));
 const isGuidePage = (href: string) => /^\/guides\/[^#/]+\/$/.test(href);
 const liveLink = (link?: { href: string; label: string }) => !!link && (!isGuidePage(link.href) || openGuides.has(link.href));
-// הכריכה המקורית של כל מדריך, מאמר, הרצאה והדרכה (public/images/covers), לקוביות הצבעוניות בסוף התוצאה
-// (נוגה, 2026-11-13). לשירותים אין כריכה, והם מקבלים אריח צבעוני עם אייקון
-import fs from 'node:fs';
-import path from 'node:path';
-const coverFile = (name: string) =>
-  fs.existsSync(path.join(process.cwd(), 'public/images/covers', `${name}.jpg`)) ? `/images/covers/${name}.jpg` : null;
-const coverFor = (href: string) => {
-  const lec = href.match(/^\/guides\/#lecture-(.+)$/);
-  if (lec) return coverFile(`lecture-${lec[1]}`);
-  const guide = href.match(/^\/guides\/([^#/]+)\/$/);
-  if (guide) return coverFile(`guide-${guide[1]}`) ?? coverFile(`article-${guide[1]}`);
-  const tr = href.match(/^\/trainings\/([^/]+)\/$/);
-  if (tr) return coverFile(`training-${tr[1]}`);
-  return null;
+// לכל קובייה בסוף התוצאה תמונה (נוגה, 2026-11-13), מאותו סגנון ומאותו מקור של מרכז הידע (src/utils/guidePhotos.ts, 2026-12-30)
+const photoKey = (href: string) => {
+  if (href === '/services/consulting-session/#digital') return 'service-digital';
+  const lecture = href.match(/^\/guides\/#lecture-(.+)$/);
+  if (lecture) return `lecture-${lecture[1]}`;
+  const [, group, slug] = href.match(/^\/(guides|trainings|services)\/([^#/]+)\/$/) ?? [];
+  return group === 'guides' ? slug : `${group === 'trainings' ? 'training' : 'service'}-${slug}`;
 };
-const asCube = (l: QuizLink) => ({ ...l, soon: soonGuides.has(l.href), img: coverFor(l.href) });
-// לכל קובייה תמונה (נוגה, 2026-11-13: "צריך שלהכל יהיה תמונות"). למי שאין קובץ כריכה (שירותים, ומדריך חדש שעוד לא יוצא)
-// מציירים את הכריכה באותו סגנון של כל הכריכות באתר. מדריך: הכותרת והחפץ מה-frontmatter שלו. שירות: הכותרת והחפץ כאן.
-const serviceCovers: Record<string, { title: string; motif: CoverMotif }> = {
-  '/services/business-consulting/': { title: 'אסטרטגיה|*ושיווק*', motif: 'target' },
-  '/services/financial/': { title: 'ליווי|*פיננסי*', motif: 'growth' },
-  '/services/ai-automation/': { title: 'ייעול תהליכים|*עם AI*', motif: 'ai' },
-  '/services/organizational-consulting/': { title: 'ייעוץ|*ארגוני*', motif: 'compass' },
-  '/services/consulting-session/': { title: 'פגישת|*ייעוץ*', motif: 'chat' },
-  '/services/consulting-session/#digital': { title: 'נוכחות שיווקית|*בדיגיטל*', motif: 'screen' },
-};
-const drawnCovers = new Map<string, { title: string; motif: CoverMotif; star?: 'start' | 'end' | false }>();
-for (const [href, c] of Object.entries(serviceCovers)) drawnCovers.set(href, c);
-for (const g of allGuides) {
-  const href = `/guides/${g.id}/`;
-  if (!coverFor(href) && g.data.coverMotif) drawnCovers.set(href, { title: g.data.coverTitle ?? g.data.title, motif: g.data.coverMotif as CoverMotif, star: g.data.coverStar });
-}
+const asCube = (l: QuizLink) => ({ ...l, soon: soonGuides.has(l.href), img: guideShare(photoKey(l.href)).src });
 // המסך הראשון הוא שאלת הפתיחה ("מי עובד בעסק?"): נספרת במספור, לא בציון.
 // בשאלה שיש לה נוסח לעסק עם עובדים (team.text או team.options) מוצגים שני נוסחים, ו-JavaScript מציג את המתאים
 const screens = [
@@ -91,7 +67,7 @@ const config = {
   strongFrom: quizStrongFrom,
   teamFrom: quizProfile.teamFrom,
   // הקוביות בסוף התוצאה כשלא עלו נושאים לשיפור
-  generalRes: [...resLinks(['vidGrow', 'vidStrategy', 'guideAi']), asCube(quizServices.strategy)],
+  generalRes: [...resLinks(['vidGrow', 'vidStrategy', 'guideDiff']), asCube(quizServices.strategy)],
   // מקום 0 הוא שאלת הפתיחה. בשאלה עם נוסח לעסק עם עובדים, team מחזיק רק את מה שמשתנה
   questions: [
     { profile: true, options: quizProfile.options },
@@ -403,11 +379,6 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
         {/* תבניות שה-JavaScript משכפל: הכוכב, ואייקון לכל תחום ולאריח שירות */}
         <template data-tpl-star><Star size={24} /></template>
         {quizAreas.map((a) => <template data-tpl-icon={a.id}><Icon name={a.icon as 'target'} size={20} /></template>)}
-        <template data-tpl-icon="service"><Icon name="rocket" size={30} /></template>
-        <template data-tpl-icon="guide"><Icon name="list" size={30} /></template>
-        {[...drawnCovers].map(([href, c]) => (
-          <template data-cover={href}><ContentCover title={c.title} motif={c.motif} star={c.star} kind="guide" fit /></template>
-        ))}
       </div>
     </div>
   </section>
@@ -570,24 +541,15 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
     function levelIdx(p) { return p >= 70 ? 2 : p >= 40 ? 1 : 0; }
     // קובייה: הכריכה המקורית (או אריח צבעוני לשירות), סוג התוכן ושם. מדריך "בקרוב" בלי קישור
     function cube(r) {
-      var hasCover = r.img || document.querySelector('template[data-cover="' + r.href + '"]');
-      var li = el('li', 'qz-cube' + (r.soon ? ' qz-cube--soon' : '') + (hasCover ? '' : ' qz-cube--tile'));
+      var li = el('li', 'qz-cube' + (r.soon ? ' qz-cube--soon' : ''));
       var box = el(r.soon ? 'div' : 'a', 'qz-cube__in');
       if (!r.soon) box.href = r.href;
       var media = el('span', 'qz-cube__media');
-      var drawn = !r.img && document.querySelector('template[data-cover="' + r.href + '"]');
-      if (drawn) {
-        media.appendChild(drawn.content.firstElementChild.cloneNode(true));
-      } else if (r.img) {
-        var img = document.createElement('img');
-        img.src = r.img;
-        img.alt = '';
-        img.loading = 'lazy';
-        media.appendChild(img);
-      } else {
-        // מדריך בלי קובץ כריכה (עוד לא יוצא) מקבל אייקון רשימה, ושירות אייקון רקטה
-        media.appendChild(tpl('[data-tpl-icon="' + (r.type === 'מדריך' || r.type === 'מאמר' ? 'guide' : 'service') + '"]'));
-      }
+      var img = document.createElement('img');
+      img.src = r.img;
+      img.alt = '';
+      img.loading = 'lazy';
+      media.appendChild(img);
       if (r.soon) media.appendChild(el('span', 'qz-cube__soon', 'בקרוב'));
       box.appendChild(media);
       var body = el('span', 'qz-cube__body');
@@ -2173,18 +2135,6 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
     object-fit: cover;
   }
   /* בלי כריכה (שירות, או מדריך בלי קובץ): אריח כחול כהה עם אייקון בזהב, לא אריח צהוב */
-  .qz-cubes :global(.qz-cube--tile .qz-cube__media) {
-    display: grid;
-    place-items: center;
-    color: var(--gold-light);
-    background:
-      radial-gradient(8rem 5rem at 80% 10%, rgb(12 138 168 / 0.45), transparent 70%),
-      var(--navy);
-  }
-  .qz-cubes :global(.qz-cube--tile .qz-cube__media svg) {
-    width: 26px;
-    height: 26px;
-  }
   .qz-cubes :global(.qz-cube__body) {
     display: flex;
     flex-direction: column;
@@ -2241,10 +2191,6 @@ import heroImg from '../../assets/consulting/cover-office-2026-11-13.webp';
     color: var(--teal-dark);
   }
   /* כריכה מצוירת בתוך הקובייה */
-  .qz-cubes :global(.qz-cube__media .cc) {
-    height: 100%;
-    border-radius: 0;
-  }
   .qz-actions__session {
     display: inline-flex;
     align-items: center;

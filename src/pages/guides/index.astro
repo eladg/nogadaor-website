@@ -1,26 +1,24 @@
 ---
 // עמוד "מרכז הידע" (לשעבר "מדריכים והרצאות", נוגה 2026-11-07): חלק 1 מדריכים ומאמרים יחד, חלק 2 הדרכות מהיוטיוב (נוגה, 2026-11-07).
 // כרגע הכל פתוח לצפייה (בלי הורדה ובלי איסוף אימייל).
-// עיצוב (נוגה, 2026-11-13): רשת ישרה ומאווררת כמו בקטלוג ההדרכות, פתיח בהיר, ובכריכה אותו שם כמו בכותרת (בלי שם קצר נפרד).
-// עיצוב קודם (נוגה, 2026-11-06): כריכות בסגנון "חפץ זכוכית זוהר" (src/components/ContentCover.astro), בלי לוגו ובלי מספור.
-// לכל סוג תוכן פריסה משלו באותה שפה: מדריכים בפריסה מדורגת (האמצעי נמוך יותר, מושך לגלול), שאלון בכרטיס רחב,
-// הרצאות בפס כהה, ומאמרים ברשימה עם כריכה בצד. מתחת לכל כריכה: סוג התוכן וזמן הקריאה. הכרטיסים מופיעים בהדרגה בגלילה.
+// עיצוב "אור יום" (נוגה, 2026-12-30): תמונה אמיתית שמתארת כל מסר, כחול עמוק אחיד, טקסט רק על רקע חלק, כותרות רגועות,
+// ושום דבר לא זז ולא מתחלף. התמונות והסדר: src/utils/guidePhotos.ts. ההרצאות נשארות עם הכריכות שלהן.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import LightHero from '../../components/LightHero.astro';
+import GuidePhoto from '../../components/GuidePhoto.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
-import ContentCover from '../../components/ContentCover.astro';
 import Icon from '../../components/Icon.astro';
 import { readingMinutes } from '../../utils/readingTime';
 import { lectures, minutesOf } from '../../data/lectures';
-import desk from '../../assets/atmosphere/light-desk.webp';
+import { byHubOrder } from '../../utils/guidePhotos';
 
-const all = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
-// קודם המדריכים ואחריהם המאמרים, ובכל קבוצה הפתוחים קודם וה"בקרוב" אחריהם (נוגה, 2026-11-12)
-const live = (type: string) => all.filter((g) => g.data.type === type && !g.data.comingSoon);
-const soon = (type: string) => all.filter((g) => g.data.type === type && g.data.comingSoon);
-const items = [...live('guide'), ...live('article'), ...soon('guide'), ...soon('article')];
+// הפתוחים קודם וה"בקרוב" אחריהם (נוגה, 2026-11-12)
+const all = (await getCollection('guides')).sort((a, b) => Number(!!a.data.comingSoon) - Number(!!b.data.comingSoon) || byHubOrder(a, b));
+const [lead, ...items] = all;
+// בלי משפט משנה: המשפט האחרון של התיאור
+const blurb = (g: (typeof all)[number]) => g.data.tagline ?? g.data.description.split(/(?<=[.?!])\s+/).at(-1);
+const kind = (g: (typeof all)[number]) => `${g.data.type === 'article' ? 'מאמר' : 'מדריך'}, ${readingMinutes(g.body)} דקות קריאה`;
 ---
 
 <BaseLayout
@@ -28,43 +26,34 @@ const items = [...live('guide'), ...live('article'), ...soon('guide'), ...soon('
   description="מרכז הידע של נוגה דיין אור: מדריכים, מאמרים והרצאות לצפייה בחינם לבעלי עסקים."
 >
   <!-- בלי משפט פתיחה (נוגה, 2026-11-07: "לא צריך משפט פתיחה") -->
-  <!-- פתיח בהיר כמו בקטלוג ההדרכות (נוגה, 2026-11-13: "דומה להדרכות, יותר ישר, יותר מאוורר") -->
-  <LightHero image={desk} title="מרכז הידע" />
-
-  <!-- חלק 1: מדריכים ומאמרים יחד (נוגה, 2026-11-07: "שהמאמר לא יהיה לבד"). קודם המדריכים, אחריהם המאמרים.
-       לכל כרטיס סוג משלו מתחת לכריכה (מדריך = רשימה, מאמר = ספר פתוח). -->
-  <section class="section">
+  <header class="hub-lead">
     <div class="container">
-      <h2>מדריכים ומאמרים</h2>
-      <!-- הוחלט (2026-11-05): בשלב ראשון הכל פתוח, בלי איסוף אימיילים. לא לבנות שער אימייל עד שנוגה תבקש. -->
-      <ul class="shelf">
-        {
-          items.map((g, i) => {
-            const isArticle = g.data.type === 'article';
-            const soon = g.data.comingSoon;
-            return (
-              <li class:list={['item reveal', { 'item--soon': soon }]} style={`transition-delay: ${(i % 3) * 0.08}s`}>
-                {soon ? (
-                  <div class="item__cover">
-                    <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind={g.data.type} fit />
-                    <span class="soon-badge">בקרוב</span>
-                  </div>
-                ) : (
-                  <a class="item__cover" href={`/guides/${g.id}/`} tabindex="-1" aria-hidden="true">
-                    <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind={g.data.type} fit />
-                  </a>
-                )}
-                <p class="meta">
-                  <Icon name={isArticle ? 'book-open' : 'list'} size={16} /> <span>{isArticle ? 'מאמר' : 'מדריך'}</span> · {soon ? 'בכתיבה' : `${readingMinutes(g.body)} דק' קריאה`}
-                </p>
-                <h3 class="item__title">
-                  {soon ? g.data.title : <a href={`/guides/${g.id}/`}>{g.data.title}</a>}
-                </h3>
-                {g.data.tagline && <p class="item__sub">{g.data.tagline}</p>}
-              </li>
-            );
-          })
-        }
+      <h1>מרכז הידע</h1>
+      <a class="hub-lead__a" href={`/guides/${lead.id}/`}>
+        <div>
+          <h2>{lead.data.title}</h2>
+          <p>{blurb(lead)}</p>
+          <span class="hub-meta">{kind(lead)}</span>
+        </div>
+        <GuidePhoto id={lead.id} eager sizes="(min-width: 56rem) 30rem, 92vw" />
+      </a>
+    </div>
+  </header>
+
+  <!-- חלק 1: מדריכים ומאמרים יחד (נוגה, 2026-11-07: "שהמאמר לא יהיה לבד") -->
+  <!-- הוחלט (2026-11-05): בשלב ראשון הכל פתוח, בלי איסוף אימיילים. לא לבנות שער אימייל עד שנוגה תבקש. -->
+  <section class="section" aria-labelledby="shelf-t">
+    <div class="container">
+      <h2 id="shelf-t" class="sr-only">מדריכים ומאמרים</h2>
+      <ul class="hub-grid">
+        {items.map((g) => (
+          <li>
+            <GuidePhoto id={g.id} />
+            <h3>{g.data.comingSoon ? g.data.title : <a href={`/guides/${g.id}/`}>{g.data.title}</a>}</h3>
+            <p>{blurb(g)}</p>
+            {g.data.comingSoon ? <span class="hub-soon">בקרוב</span> : <span class="hub-meta">{kind(g)}</span>}
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -78,17 +67,21 @@ const items = [...live('guide'), ...live('article'), ...soon('guide'), ...soon('
       <h2>הרצאות לצפייה <span class="hl--mark">בחינם</span></h2>
       <p class="intro">הרצאות מלאות, לצפייה כאן באתר.</p>
       <!-- ההרצאות שנוגה בחרה (src/data/lectures.ts): 6 = 3 בשורה במחשב, 2 בטאבלט, 1 בנייד.
-           כל כרטיס הוא קופסה כהה אחת (כריכה, סוג ומשך, שם, הסבר), ותופס 4 שורות ברשת (subgrid),
+           כל הרצאה באותו עיצוב של המאמרים (תמונה, סוג ומשך, שם, הסבר), ותופס 4 שורות ברשת (subgrid),
            כך שהשמות וההסברים מתחילים באותו גובה בכל שורה.
-           צבעים: שם ההרצאה בזהב כדי שיבלוט, ההסבר בלבן רך. בלי ציטוטים (נוגה, 2026-11-08: היו רק בשתי הרצאות). -->
+           בלי ציטוטים (נוגה, 2026-11-08: היו רק בשתי הרצאות). -->
       <ul class="lecture-grid">
         {
-          lectures.map((l, i) => (
-            <li class="lecture reveal" id={`lecture-${l.id}`} style={`transition-delay: ${(i % 3) * 0.1}s`}>
+          lectures.map((l) => (
+            <li class="lecture" id={`lecture-${l.id}`}>
               <YouTubeEmbed id={l.id} title={l.title}>
-                <ContentCover title={l.coverTitle} motif={l.motif} kind="lecture" duration={l.duration} ratio="16/9" size="wide" />
+                <span class="lv">
+                  <GuidePhoto id={`lecture-${l.id}`} decorative />
+                  <i class="lv__play" aria-hidden="true"></i>
+                  <span class="lv__time" dir="ltr">{l.duration}</span>
+                </span>
               </YouTubeEmbed>
-              <p class="meta meta--dark lecture__meta">
+              <p class="hub-meta lecture__meta">
                 <Icon name="mic" size={16} /> <span>הרצאה</span> · {minutesOf(l.duration)} דק' צפייה
               </p>
               <h3 class="lecture__title">{l.title}</h3>
@@ -116,113 +109,31 @@ const items = [...live('guide'), ...live('article'), ...soon('guide'), ...soon('
     margin-bottom: 1.75rem;
   }
 
-  /* שורת סוג וזמן קריאה, מתחת לכל כריכה */
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin: 0.85rem 0 0.2rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #4a5b73;
-  }
-  .meta span {
-    color: var(--teal-dark);
-    font-weight: 800;
-  }
-  .meta :global(svg) {
-    color: var(--teal-dark);
-  }
-  .meta--dark,
-  .meta--dark :global(svg) {
-    color: var(--on-dark-soft);
-  }
-  .meta--dark span {
-    color: var(--white);
-  }
-
-  /* מדריכים ומאמרים: רשת ישרה ומאווררת כמו בקטלוג ההדרכות (נוגה, 2026-11-13). 3 בשורה במחשב, 2 בטאבלט, 1 בנייד.
-     כל כרטיס תופס 4 שורות משותפות (subgrid), כך שהכריכות, הסוג, השמות וההסברים מתחילים באותו גובה בכל שורה. */
-  .shelf {
-    list-style: none;
-    margin: 2rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 2.5rem;
-  }
-  @media (max-width: 62rem) {
-    .shelf {
-      grid-template-columns: repeat(2, 1fr);
-      column-gap: 2rem;
-    }
-  }
-  @media (max-width: 36rem) {
-    .shelf {
-      grid-template-columns: 1fr;
-    }
-  }
-  .item {
-    position: relative;
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    margin: 0 0 3.5rem;
-  }
-  .item__cover {
-    display: block;
-    transition: transform 0.3s ease;
-  }
-  @media (hover: hover) {
-    .item:hover .item__cover {
-      transform: translateY(-4px);
-    }
-  }
-  /* מדריך שעוד בכתיבה: בלי קישור, עם תג "בקרוב" */
-  .item--soon .item__cover {
-    position: relative;
-  }
-  .item--soon:hover .item__cover {
-    transform: none;
-  }
-  .soon-badge {
-    position: absolute;
-    top: 0.75rem;
-    inset-inline-start: 0.75rem;
-    padding: 0.2rem 0.75rem;
-    border-radius: 999px;
-    background: var(--gold-gradient);
-    color: var(--navy);
-    font-size: 0.85rem;
-    font-weight: 800;
-  }
-  .item__title {
-    align-self: start;
-    margin: 0 0 0.4rem;
-    font-size: 1.15rem;
-    font-weight: 900;
-    line-height: 1.35;
-  }
-  .item__title a {
-    color: var(--navy);
-    text-decoration: none;
-  }
+  .hub-lead { padding-block: clamp(1.8rem, 3.5vw, 2.8rem) clamp(2.2rem, 4vw, 3.2rem); background: var(--navy); color: #fff; }
+  .hub-lead h1 { margin: 0; font-size: clamp(1.9rem, 2.8vw, 2.4rem); font-weight: 800; line-height: 1.2; color: #fff; }
+  .hub-lead__a { display: flex; flex-direction: column-reverse; gap: 1.2rem; margin-top: 1.4rem; color: inherit; text-decoration: none; }
+  .hub-lead h2 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.3; color: #fff; text-wrap: balance; }
+  .hub-lead p { max-width: 34rem; margin: 0.8rem 0 1rem; font-size: 1.15rem; color: #dbe5f1; }
+  .hub-meta { display: flex; align-items: center; gap: 0.35rem; font-size: 0.95rem; font-weight: 500; color: var(--teal-dark); }
+  .hub-lead .hub-meta { color: var(--gold-light); }
+  .hub-grid { display: grid; gap: 2.4rem 2rem; margin: 0; padding: 0; list-style: none; }
+  .hub-grid li { position: relative; margin: 0; }
+  .hub-grid h3 { margin: 1rem 0 0.35rem; font-size: 1.3rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  .hub-grid h3 a { color: var(--navy); text-decoration: none; }
   /* כל הכרטיס לחיץ, דרך הקישור שבכותרת */
-  .item__title a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-  .item__title a:hover {
-    color: var(--teal-dark);
-  }
-  .item__sub {
-    align-self: start;
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: #33445c;
+  .hub-grid h3 a::after { content: ''; position: absolute; inset: 0; }
+  .hub-grid h3 a:hover, .hub-lead__a:hover h2 { text-decoration: underline; text-decoration-color: var(--gold-dark); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .hub-grid p { margin: 0 0 0.5rem; line-height: 1.6; color: #44546b; }
+  .hub-soon { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 0.5rem; background: #e6eef6; font-size: 0.95rem; font-weight: 500; }
+  /* 11 תכנים בשורות מלאות: בשני טורים הראשון לכל הרוחב, ובשלושה טורים שני הראשונים גדולים יותר */
+  @media (min-width: 40rem) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; } }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .hub-grid li:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
+  @media (min-width: 56rem) { .hub-lead__a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; } }
+  @media (min-width: 64rem) {
+    .hub-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .hub-grid li { grid-column: span 2; }
+    .hub-grid li:first-child:nth-last-child(3n + 2),
+    .hub-grid li:first-child:nth-last-child(3n + 2) + li { grid-column: span 3; }
   }
 
   /* הרצאות: אזור בהיר, כל הרצאה בכרטיס כהה סגור */
@@ -252,58 +163,16 @@ const items = [...live('guide'), ...live('article'), ...soon('guide'), ...soon('
     grid-template-rows: subgrid;
     row-gap: 0;
     align-content: start;
-    overflow: hidden;
-    border-radius: 22px;
-    background: linear-gradient(165deg, #0f2d50, var(--navy) 45%);
-    border: 1px solid rgb(12 138 168 / 0.25);
-    box-shadow: 0 22px 40px -28px rgb(7 17 31 / 0.55);
-    /* כולל את ההופעה בגלילה (.reveal), כדי לא לדרוס אותה */
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
-      translate 0.25s ease,
-      box-shadow 0.25s ease,
-      border-color 0.25s ease;
   }
-  @media (hover: hover) {
-    .lecture:hover,
-    .lecture:focus-within {
-      translate: 0 -4px;
-    }
-  }
-  .lecture:hover,
-  .lecture:focus-within {
-    border-color: rgb(252 220 109 / 0.55);
-    box-shadow: 0 28px 48px -28px rgb(7 17 31 / 0.7);
-  }
-  /* הכריכה צמודה לראש הכרטיס, בלי פינות עגולות משלה למטה */
-  .lecture :global(.yt-embed) {
-    border-radius: 0;
-  }
-  .lecture__meta,
-  .lecture__title,
-  .lecture__short {
-    padding-inline: 1.4rem;
-  }
-  .lecture .lecture__meta {
-    margin: 0;
-    padding-block: 1.1rem 0.45rem;
-  }
-  .lecture__title {
-    margin: 0 0 0.5rem;
-    font-size: 1.2rem;
-    font-weight: 800;
-    line-height: 1.35;
-    color: var(--gold-light);
-    text-wrap: balance;
-  }
-  .lecture__short {
-    margin: 0;
-    padding-bottom: 1.5rem;
-    font-size: 0.97rem;
-    line-height: 1.6;
-    color: var(--on-dark-soft);
-  }
+  .lecture :global(.yt-embed) { aspect-ratio: 3 / 2; border-radius: 0.75rem; }
+  .lv { position: relative; display: block; }
+  .lv :global(.guide-photo) { height: 100%; border-radius: 0; }
+  .lv__play { position: absolute; inset: 0; margin: auto; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px #fff; }
+  .lv__play::after { content: ''; position: absolute; inset: 0; margin: auto; width: 1.1rem; height: 1.3rem; background: var(--gold-light); clip-path: polygon(0 0, 100% 50%, 0 100%); translate: 0.12rem 0; }
+  .lv__time { position: absolute; bottom: 0.7rem; right: 0.7rem; padding: 0.05rem 0.55rem; border-radius: 0.4rem; background: var(--navy); color: #fff; font-size: 0.9rem; font-weight: 600; }
+  .lecture__meta { margin: 0.9rem 0 0.2rem; }
+  .lecture__title { margin: 0 0 0.35rem; font-size: 1.3rem; font-weight: 700; line-height: 1.35; color: var(--navy); text-wrap: balance; }
+  .lecture__short { margin: 0; line-height: 1.6; color: #44546b; }
   .trainings-link {
     margin: 2rem 0 0;
   }
@@ -311,14 +180,4 @@ const items = [...live('guide'), ...live('article'), ...soon('guide'), ...soon('
     text-align: center;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .item__cover,
-    .lecture {
-      transition: none;
-    }
-    .lecture:hover,
-    .lecture:focus-within {
-      translate: none;
-    }
-  }
 </style>

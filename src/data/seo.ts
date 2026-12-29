@@ -53,9 +53,13 @@ export const seo: Record<string, { title?: string; description: string }> = {
     description:
       'שאלון אבחון חינמי למיקוד עסקי. תמונת מצב של אסטרטגיה, יעדים עסקיים, נראות שיווקית וניהול לקוחות, ועצות להגדלת הכנסות וצמיחה עסקית לפי התשובות.',
   },
-  '/guides/ai-recommends-you/': {
-    description:
-      'קידום במנועי חיפוש AI ו-SEO לעסקים קטנים. מה לסדר באתר, בגוגל ביזנס, בהמלצות לקוחות ובשיווק ברשתות חברתיות, עם פרומפטים לבדיקה עצמית.',
+  '/guides/business-performance-2026/': {
+    title: 'כמה כסף 2026 השאירה על הרצפה? סיכום שנה עסקית',
+    description: '12 מדדים לניתוח הכנסות, רווחיות, שיווק ומכירות בשנת 2026 ולבניית תוכנית צמיחה עסקית ממוקדת לשנת 2027.',
+  },
+  '/guides/business-trends-2027/': {
+    title: '5 מגמות עסקיות והיערכות לשנת 2027',
+    description: 'חמש מגמות עסקיות לקראת 2027 והשפעתן על התחרות, הבינה המלאכותית, השיווק, המכירות והזדמנויות הצמיחה של עסקים.',
   },
   '/guides/manage-the-chat/': {
     description:
@@ -89,10 +93,6 @@ export const seo: Record<string, { title?: string; description: string }> = {
   '/trainings/networking/': {
     description:
       'נטוורקינג שמייצר הזדמנויות עסקיות. איך ניגשים למפגש, מה לא עושים, ואיך מציגים את העסק בצורה שזוכרים. הרצאה או סדנה לעסקים.',
-  },
-  '/trainings/people-and-ai-recommend-you/': {
-    description:
-      'המלצות מפה לאוזן מאנשים ומכלי AI. איך מנהלים המלצות לקוחות באופן יזום, מסר ובידול, ונראות דיגיטלית לעסק. הרצאה או סדנה לעסקים.',
   },
   '/trainings/whatsapp-business-community/': {
     description:

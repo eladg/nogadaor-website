@@ -8,7 +8,9 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import ContentCover from '../../components/ContentCover.astro';
+import GuidePhoto from '../../components/GuidePhoto.astro';
+import H2 from '../../components/guide/H2.astro';
+import { byHubOrder, guideShare } from '../../utils/guidePhotos';
 import Star from '../../components/Star.astro';
 import { readingMinutes } from '../../utils/readingTime';
 import ShareBar from '../../components/ShareBar.astro';
@@ -27,6 +29,7 @@ import Ranking from '../../components/guide/Ranking.astro';
 import Takeaways from '../../components/guide/Takeaways.astro';
 import Part from '../../components/guide/Part.astro';
 import Says from '../../components/guide/Says.astro';
+import Metrics from '../../components/guide/Metrics.astro';
 import { contact } from '../../data/contact';
 import nogaPhoto from '../../assets/contact/noga-bench.jpg';
 import { atmoStyle } from '../../utils/atmo';
@@ -59,20 +62,20 @@ const publishedText = d.published?.toLocaleDateString('he-IL', { day: 'numeric',
 const waText = encodeURIComponent(`היי נוגה, קראתי את ה${typeLabel} "${d.title}" ואשמח לשמוע עוד`);
 
 const related = all
-  .filter((g) => g.id !== guide.id && g.data.type === 'guide')
-  .sort((a, b) => a.data.order - b.data.order)
+  .filter((g) => g.id !== guide.id && g.id !== d.pair?.slug)
+  .sort(byHubOrder)
   .slice(0, 3);
 
 const description = d.description;
-const components = { Callout, Cards, Card, Steps, Step, Compare, Panel, CopyBox, Checklist, Band, Iceberg, Ranking, Takeaways, Part, Says };
+const pair = d.pair && all.find((g) => g.id === d.pair!.slug);
+const components = { Callout, Cards, Card, Steps, Step, Compare, Panel, CopyBox, Checklist, Band, Iceberg, Ranking, Takeaways, Part, Says, Metrics, h2: H2 };
 const gainIcons = ['target', 'bulb', 'rocket', 'chart'] as const;
 
 // נתונים מובנים: מאמר שנוגה כתבה, ושביל ניווט (src/utils/schema.ts)
 import { articleSchema } from '../../utils/schema';
-import { coverImage } from '../../utils/coverImages';
 const path = `/guides/${guide.id}/`;
-// הכריכה כקובץ תמונה: תמונת השיתוף של העמוד ותמונת המאמר בגוגל
-const cover = coverImage({ group: d.type, slug: guide.id, pageTitle: d.title, coverTitle: d.coverTitle ?? d.title, motif: d.coverMotif, star: d.coverStar });
+// תמונת התוכן: גם תמונת השיתוף של העמוד ותמונת המאמר בגוגל
+const cover = guideShare(guide.id);
 const schema = [articleSchema(Astro.site, { title: d.title, description, path, published: d.published, keywords: d.keywords, image: cover.src })];
 const crumbs = [
   { name: 'בית', path: '/' },
@@ -97,7 +100,7 @@ const crumbs = [
         <p class="g-crumbs"><a href="/guides/">מרכז הידע</a> <span aria-hidden="true">/</span> {typeLabel}</p>
         <h1 class="g-hero__title">{d.title}</h1>
         {d.tagline && <p class="g-hero__tagline">{d.tagline}</p>}
-        <p class="g-hero__lead">{description}</p>
+        {description !== d.tagline && <p class="g-hero__lead">{description}</p>}
         <ul class="g-meta">
           <li><Icon name="clock" size={16} /> {minutes} דקות קריאה</li>
           <li><Icon name={typeIcon} size={16} /> {typeLabel}{!isArticle && ' חינמי'}</li>
@@ -113,7 +116,7 @@ const crumbs = [
         <ShareBar title={d.title} download={d.download} tone="dark" />
       </div>
       <div class="g-hero__cover">
-        <ContentCover title={d.coverTitle ?? d.title} motif={d.coverMotif} star={d.coverStar} kind={d.type} fit />
+        <GuidePhoto id={guide.id} eager sizes="(min-width: 56rem) 30rem, 92vw" />
       </div>
     </div>
   </header>
@@ -158,7 +161,7 @@ const crumbs = [
                 <ol>
                   {part.map((h) => (
                     <li>
-                      <a href={`#${h.slug}`}>{h.text}</a>
+                      <a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, "")}</a>
                     </li>
                   ))}
                 </ol>
@@ -169,6 +172,19 @@ const crumbs = [
       }
       <article class:list={['prose', { 'prose--numbered': !isArticle }]}>
         <Content components={components} />
+
+        {pair && (
+          <a class="g-pair" href={`/guides/${pair.id}/`}>
+            <span class="g-pair__cover">
+              <GuidePhoto id={pair.id} decorative sizes="(min-width: 40rem) 14rem, 88vw" />
+            </span>
+            <span class="g-pair__body">
+              <span>{d.pair!.text}</span>
+              <strong>{pair.data.title}</strong>
+              <span class="g-pair__go">להמשך קריאה <span aria-hidden="true">←</span></span>
+            </span>
+          </a>
+        )}
 
         <div class="g-endbar">
           <p>אהבתם? שתפו, הדפיסו או שמרו לעצמכם:</p>
@@ -191,10 +207,21 @@ const crumbs = [
           <div>
             <p class="g-author__name">נוגה דיין אור</p>
             <p class="g-author__role">יועצת עסקית וארגונית להגדלת הכנסות ושיפור רווחיות</p>
-            <p class="g-author__facts">MBA במנהל עסקים · ליווי 450 עסקים · 20 שנה בהנהלה של בנק גדול · 4 שנות ייעוץ מטעם משרד הכלכלה (ציון 9.4)</p>
-            <a class="g-author__link" href="/about/">עוד עליי</a>
+            <p class="g-author__facts">MBA במנהל עסקים · ליווי מעל 450 עסקים · 20 שנה בהנהלה של בנק גדול · 4 שנות ייעוץ מטעם משרד הכלכלה (ציון 9.4)</p>
+            <a class="g-author__link" href="/about/">עוד עליי</a>{d.cta && <>{' '}· <a class="g-author__link" href="/services/business-consulting/">לייעוץ העסקי</a></>}
           </div>
         </aside>
+
+        {d.sources.length > 0 && (
+          <details class="g-sources">
+            <summary>מקורות לקריאה נוספת</summary>
+            <ul>
+              {d.sources.map((s) => (
+                <li><a href={s.url} target="_blank" rel="noopener">{s.label}<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+              ))}
+            </ul>
+          </details>
+        )}
       </article>
     </div>
   </div>
@@ -202,12 +229,12 @@ const crumbs = [
   <!-- 4. קריאה לפעולה -->
   <section class="g-cta atmo atmo--full" style={roadStyle}>
     <div class="container g-cta__inner">
-      <h2 class="g-cta__title"><Star size={30} class="g-cta__star" /> רוצים לדבר <span class="hl">על זה?</span></h2>
+      <h2 class="g-cta__title"><Star size={30} class="g-cta__star" /> {d.cta ? d.cta.title : <>רוצים לדבר <span class="hl">על זה?</span></>}</h2>
       <!-- הנוסח מתוך המדריכים של נוגה ("מוזמנים לפגישת זום קצרה...") -->
-      <p class="g-cta__text">מוזמנים לפגישת זום קצרה, לשדרוג השיווק של העסק שלכם, לגמרי במתנה.</p>
+      <p class="g-cta__text">{d.cta ? d.cta.text : 'מוזמנים לפגישת זום קצרה, לשדרוג השיווק של העסק שלכם, לגמרי במתנה.'}</p>
       <div class="g-cta__actions">
         <a class="btn g-cta__btn" href={`${contact.whatsapp}?text=${waText}`} target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={20} /> לשיחה בוואטסאפ<span class="sr-only"> (נפתח בלשונית חדשה)</span>
+          <Icon name="whatsapp" size={20} /> {d.cta ? 'לתיאום פגישת ייעוץ עסקי' : 'לשיחה בוואטסאפ'}<span class="sr-only"> (נפתח בלשונית חדשה)</span>
         </a>
         <a class="g-cta__ghost" href={contact.whatsappGroup} target="_blank" rel="noopener">
           <Icon name="users" size={20} /> לקהילת "תודעה עסקית מנצחת"<span class="sr-only"> (נפתח בלשונית חדשה)</span>
@@ -222,19 +249,19 @@ const crumbs = [
       <section class="section section--mist" aria-labelledby="more-title">
         <div class="container">
           <h2 id="more-title" class="g-more__title">
-            עוד <span class="hl--mark">מדריכים</span>
+            עוד במרכז הידע
           </h2>
           <ul class="g-more">
             {related.map((g) => (
               <li class="g-more__item">
                 <div class="g-more__cover">
-                  <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind={g.data.type} fit />
+                  <GuidePhoto id={g.id} decorative />
                 </div>
                 <div class="g-more__text">
                   <h3>
                     <a href={`/guides/${g.id}/`}>{g.data.title}</a>
                   </h3>
-                  <p>{g.data.description}</p>
+                  <p>{g.data.tagline ?? g.data.description}</p>
                 </div>
               </li>
             ))}
@@ -249,26 +276,59 @@ const crumbs = [
 </BaseLayout>
 
 <style>
+  /* מאמר ההמשך: כריכה קטנה, משפט מעבר ושם */
+  .g-pair {
+    display: grid;
+    gap: 1.25rem;
+    align-items: center;
+    margin: 2.5rem 0;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: var(--mist);
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .g-pair__body {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .g-pair strong {
+    font-size: 1.35rem;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .g-pair__go {
+    font-weight: 800;
+    color: var(--teal-dark);
+  }
+  @media (hover: hover) {
+    .g-pair:hover {
+      border-color: var(--teal);
+    }
+  }
+  @media (min-width: 40rem) {
+    .g-pair {
+      grid-template-columns: 14rem 1fr;
+    }
+  }
+  .g-sources {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .g-sources summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
   /* ---------- פתיח ---------- */
   .g-hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 5.5rem);
+    padding-block: clamp(1.8rem, 3.5vw, 2.8rem) clamp(2.2rem, 4vw, 3.2rem);
     color: var(--on-dark);
-    background:
-      radial-gradient(40rem 26rem at 100% 0, rgb(12 138 168 / 0.45), transparent 70%),
-      radial-gradient(30rem 22rem at 0 100%, rgb(209 154 74 / 0.28), transparent 72%),
-      linear-gradient(160deg, var(--navy-deep), var(--navy) 55%, #10345a);
+    background: var(--navy);
   }
-  /* רשת נקודות עדינה ברקע, כמו בעיצוב המדריכים */
-  .g-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgb(255 255 255 / 0.12) 1.5px, transparent 1.6px);
-    background-size: 26px 26px;
-    -webkit-mask-image: radial-gradient(circle at 20% 40%, #000, transparent 65%);
-    mask-image: radial-gradient(circle at 20% 40%, #000, transparent 65%);
+  .g-hero__text :global(.sharebar) {
+    margin-top: 0.75rem;
   }
   .g-hero__grid {
     position: relative;
@@ -278,8 +338,8 @@ const crumbs = [
   }
   @media (min-width: 56rem) {
     .g-hero__grid {
-      grid-template-columns: 1.25fr 1fr;
-      gap: 3.5rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      gap: clamp(1.5rem, 4vw, 4rem);
     }
   }
   .g-crumbs {
@@ -292,20 +352,17 @@ const crumbs = [
   }
   .g-hero__title {
     margin: 0 0 0.6rem;
-    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
-    font-weight: 900;
+    font-size: clamp(1.9rem, 2.9vw, 2.5rem);
+    font-weight: 800;
     line-height: 1.15;
     color: var(--white);
     text-wrap: balance;
   }
   .g-hero__tagline {
     margin: 0 0 0.9rem;
-    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-    font-weight: 800;
-    background: var(--gold-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+    font-weight: 700;
+    color: var(--gold-light);
   }
   .g-hero__lead {
     max-width: 36rem;
@@ -374,9 +431,7 @@ const crumbs = [
 
   /* ---------- מה תקבלו ---------- */
   .g-gains {
-    position: relative;
-    z-index: 1;
-    margin-top: -2.5rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
   }
   .g-gains__list {
     list-style: none;
@@ -393,9 +448,7 @@ const crumbs = [
     margin: 0;
     padding: 1rem 1.1rem;
     border-radius: 1.1rem;
-    background: var(--white);
-    border: 1px solid var(--line);
-    box-shadow: 0 22px 40px -30px rgb(11 26 51 / 0.55);
+    background: #e6eef6;
     font-weight: 700;
     line-height: 1.45;
   }
@@ -415,30 +468,18 @@ const crumbs = [
   }
 
   /* ---------- גוף ---------- */
+  /* טור קריאה אחד וממורכז, ותוכן העניינים בראשו */
   .g-body__grid {
     display: grid;
-    gap: 2rem;
-  }
-  @media (min-width: 64rem) {
-    .g-body__grid {
-      grid-template-columns: 15rem minmax(0, 46rem);
-      justify-content: center;
-      gap: 4rem;
-    }
+    grid-template-columns: minmax(0, 46rem);
+    justify-content: center;
+    gap: 2.75rem;
   }
   .g-toc {
-    align-self: start;
-    padding: 1.1rem 1.2rem;
-    border-radius: 1.1rem;
-    background: var(--mist);
-    border: 1px solid var(--line);
-    font-size: 0.95rem;
-  }
-  @media (min-width: 64rem) {
-    .g-toc {
-      position: sticky;
-      top: 6rem;
-    }
+    padding: 1.5rem 1.7rem;
+    border-radius: 0.75rem;
+    background: #e6eef6;
+    font-size: 1.02rem;
   }
   .g-toc__title {
     margin: 0 0 0.5rem;
@@ -484,47 +525,42 @@ const crumbs = [
   .prose :global(h2) {
     scroll-margin-top: 6rem;
     margin: 2.75rem 0 1rem;
-    font-size: clamp(1.55rem, 3.6vw, 2rem);
-    font-weight: 900;
+    font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+    font-weight: 800;
     line-height: 1.25;
     color: var(--navy);
   }
   .prose > :global(h2:first-child) {
     margin-top: 0;
   }
-  /* במדריכים: כל כותרת מקבלת מספר בעיגול, ומתחלפת בין כחול לזהב */
+  .prose :global(.h2-n) {
+    margin-inline-end: 0.35em;
+    font-style: normal;
+    color: #b07a2a;
+    -webkit-text-fill-color: #b07a2a;
+  }
+  /* במדריכים: מספר זהב ליד כל כותרת */
   .prose--numbered {
     counter-reset: g-h2;
   }
   .prose--numbered :global(h2) {
     counter-increment: g-h2;
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.75rem;
   }
   .prose--numbered :global(h2)::before {
-    content: counter(g-h2, decimal-leading-zero);
+    content: counter(g-h2);
     flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 0.9rem;
-    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-    color: var(--white);
-    font-size: 1rem;
-    font-weight: 900;
+    color: #b07a2a;
+    -webkit-text-fill-color: #b07a2a;
   }
   /* מדריך בשני חלקים: אחרי <Part> הכותרות נספרות מחדש, במונה נפרד */
   .prose--numbered :global(.part-g ~ h2) {
     counter-increment: g-h2b;
   }
   .prose--numbered :global(.part-g ~ h2)::before {
-    content: counter(g-h2b, decimal-leading-zero);
-  }
-  .prose--numbered :global(h2:nth-of-type(even))::before {
-    background: var(--gold-gradient);
-    color: var(--navy);
+    content: counter(g-h2b);
   }
   .prose :global(h3) {
     margin: 1.9rem 0 0.6rem;

@@ -19,7 +19,7 @@ import { contact } from '../data/contact';
 import { services, situations, steps } from '../data/services';
 import { homeReviews } from '../data/reviews';
 import { ways } from '../data/principles';
-import ContentCover from '../components/ContentCover.astro';
+import GuidePhoto from '../components/GuidePhoto.astro';
 import Star from '../components/Star.astro';
 import Faq from '../components/Faq.astro';
 import { mentoringFaq } from '../data/faq';
@@ -276,14 +276,14 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
               {g.data.comingSoon ? (
                 <div class="guide-card__inner">
                   <span class="guide-card__cover">
-                    <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind="guide" fit />
+                    <GuidePhoto id={g.id} decorative />
                     <span class="guide-card__soon">בקרוב</span>
                   </span>
                   <span class="guide-card__title">{g.data.title}</span>
                 </div>
               ) : (
                 <a href={`/guides/${g.id}/`}>
-                  <ContentCover title={g.data.coverTitle ?? g.data.title} motif={g.data.coverMotif} star={g.data.coverStar} kind="guide" fit />
+                  <GuidePhoto id={g.id} decorative />
                   <span class="guide-card__title">{g.data.title}</span>
                 </a>
               )}
@@ -1033,14 +1033,6 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
     display: block;
     color: var(--navy);
     text-decoration: none;
-  }
-  .guide-card :global(.cc) {
-    transition: transform 0.3s ease;
-  }
-  @media (hover: hover) {
-    .guide-card a:hover :global(.cc) {
-      transform: translateY(-4px);
-    }
   }
   /* מדריך "בקרוב": בלי קישור, עם תג זהב על הכריכה (נוגה, 2026-11-12) */
   .guide-card__inner {

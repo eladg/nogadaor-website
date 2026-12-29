@@ -3,6 +3,7 @@
 // הנתונים ב-src/data/news.ts. הגיליון החדש מוצג גם ישירות ב-/news/ (נוגה: בלי "עמוד שמוביל לעמוד").
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsIssue from '../../components/NewsIssue.astro';
+import YearEnd2027 from '../../components/magazine/YearEnd2027.astro';
 import { issues, type Issue } from '../../data/news';
 
 export function getStaticPaths() {
@@ -15,6 +16,7 @@ const { issue } = Astro.props as { issue: Issue };
 <BaseLayout
   title={`המבזק החודשי, ${issue.month}`}
   description={`המבזק החודשי של נוגה דיין אור, ${issue.month}. ${issue.headline}`}
+  image={issue.share}
   crumbs={[
     { name: 'בית', path: '/' },
     { name: 'המבזק החודשי', path: '/news/' },
@@ -22,5 +24,5 @@ const { issue } = Astro.props as { issue: Issue };
   ]}
   ogType="article"
 >
-  <NewsIssue issue={issue} />
+  {issue.magazine ? <YearEnd2027 issue={issue} /> : <NewsIssue issue={issue} />}
 </BaseLayout>

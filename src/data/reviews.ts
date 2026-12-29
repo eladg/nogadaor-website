@@ -222,7 +222,6 @@ export const lectureReviews: (Review & { training?: string })[] = [
     name: 'נעמי פסטרנק',
     source: 'BIZMAKEBIZ',
     stars: 5,
-    training: 'people-and-ai-recommend-you',
     text: `נוגה העבירה הרצאה "להיות עסק שקל להמליץ עליו" בגובה עיניים, מובנת ביותר ומעניקה טיפים קלים ליישום ומובילה לתובנות בעידן הנוכחי.
 מתחברת מאד למושג "שיווק מפה לאוזן" 😍
 ממליצה בחום ותודה רבה לך 🙏`,
@@ -251,7 +250,6 @@ export const lectureReviews: (Review & { training?: string })[] = [
     name: 'שרית זיו',
     source: 'BIZMAKEBIZ',
     stars: 5,
-    training: 'people-and-ai-recommend-you',
     text: `השתתפתי בהרצאה של נוגה: "איך לגרום לאנשים ול-AI להמליץ על העסק שלך?" היה מעניין ומלמד.`,
   },
   {
