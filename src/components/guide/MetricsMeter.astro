@@ -1,0 +1,35 @@
+---
+// המונה שמעל המדדים: "בדקתם X מתוך 12". מתעדכן מהסימון באריחים (Metrics). בלי JavaScript הוא לא מוצג.
+interface Props { total: number }
+const { total } = Astro.props;
+---
+
+<div class="mm" data-meter hidden>
+  <p class="mm__line"><span aria-live="polite">סימנתם <strong data-count>0</strong> מתוך {total}</span><span>לחצו על מדד כשסיימתם לבדוק אותו</span></p>
+  <div class="mm__bar" aria-hidden="true"><i></i></div>
+</div>
+
+<script>
+  const meter = document.querySelector<HTMLElement>('[data-meter]');
+  if (meter) {
+    const boxes = [...document.querySelectorAll<HTMLInputElement>('input[data-metric]')];
+    const sync = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      meter.querySelector('[data-count]')!.textContent = String(n);
+      meter.querySelector<HTMLElement>('i')!.style.width = `${(n / boxes.length) * 100}%`;
+    };
+    boxes.forEach((b) => b.addEventListener('change', sync));
+    meter.hidden = false;
+    sync();
+  }
+</script>
+
+<style>
+  .mm { margin: 0 0 2.5rem; }
+  .mm[hidden] { display: none; }
+  :global(.prose) .mm__line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.5rem; margin: 0 0 0.5rem; }
+  .mm__bar { height: 0.6rem; border-radius: 999px; background: #e6eef6; overflow: hidden; }
+  .mm__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--gold-gradient); transition: width 0.4s ease; }
+  @media (prefers-reduced-motion: reduce) { .mm__bar i { transition: none; } }
+  @media print { .mm { display: none; } }
+</style>

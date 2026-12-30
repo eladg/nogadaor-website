@@ -1,0 +1,61 @@
+---
+// מגמה אחת במאמר (נוגה, 2026-12-30): תמונה, הטקסט לצידה, ומתחת לתמונה "ההיערכות העסקית" על הכחול של האתר.
+// בתוך ה-mdx: <Trend photo="trend-1-knowledge"> כותרת ## וטקסט, ואז <Fragment slot="action">...</Fragment> </Trend>
+// box: כותרת אחרת לתיבה הכחולה. בלי הטקסט שלה התיבה לא מוצגת.
+// התמונה והתיאור שלה: src/utils/guidePhotos.ts. בטלפון הסדר: תמונה, טקסט, היערכות.
+import GuidePhoto from '../GuidePhoto.astro';
+interface Props { photo: string; box?: string }
+const { photo, box = 'ההיערכות העסקית' } = Astro.props;
+---
+
+<section class="trend">
+  <div class="trend__pic"><GuidePhoto id={photo} sizes="(min-width: 56rem) 34rem, 92vw" /></div>
+  <div class="trend__text"><slot /></div>
+  {Astro.slots.has('action') && (
+    <div class="trend__act">
+      <p class="trend__act-title">{box}</p>
+      <slot name="action" />
+    </div>
+  )}
+</section>
+
+<style>
+  .trend {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
+    border-top: 1px solid var(--line);
+  }
+  .trend .trend__text :global(h2),
+  .trend .trend__text :global(h3) { margin-top: 0; }
+  .trend .trend__text :global(h3) { font-size: clamp(1.3rem, 2.1vw, 1.6rem); text-wrap: balance; }
+  .trend__text > :global(:last-child) { margin-bottom: 0; }
+  .trend__act {
+    padding: 1.4rem 1.6rem;
+    border-radius: 0.75rem;
+    color: var(--on-dark);
+    background: radial-gradient(16rem 9rem at 100% 0, rgb(12 138 168 / 0.35), transparent 70%), linear-gradient(170deg, var(--navy-soft), var(--navy) 70%);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .trend__act :global(p) { margin: 0; }
+  .trend__act .trend__act-title { margin-bottom: 0.4rem; font-size: 1.2rem; font-weight: 800; color: var(--gold-light); }
+  .trend .trend__act :global(a),
+  .trend .trend__act :global(strong) { color: var(--white); }
+  @media (min-width: 56rem) {
+    .trend {
+      grid-template: 'pic text' auto 'act text' 1fr / minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+    .trend__pic { grid-area: pic; }
+    /* הטקסט באמצע הגובה של התמונה והתיבה, בלי חלל ריק מתחתיו */
+    .trend__text { grid-area: text; align-self: center; }
+    .trend__act { grid-area: act; }
+    .trend:nth-of-type(even) { grid-template: 'text pic' auto 'text act' 1fr / minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media print {
+    .trend__act { color: #000; background: none; border: 1px solid #999; }
+    .trend__act .trend__act-title, .trend .trend__act :global(a) { color: #000; }
+  }
+</style>

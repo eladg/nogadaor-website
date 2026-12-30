@@ -97,7 +97,7 @@ export const quizResources = {
   guideChat: { href: '/guides/manage-the-chat/', label: "לנהל את הצ'אט", type: 'מדריך' },
   guideAutomations: { href: '/guides/first-automations/', label: 'אוטומציות ראשונות לעסק קטן', type: 'מדריך' },
   guideMoney: { href: '/guides/money-inside-the-business/', label: 'הגדלת הכנסות מתוך המשאבים הקיימים', type: 'מדריך' },
-  guidePerformance: { href: '/guides/business-performance-2026/', label: 'כמה כסף 2026 השאירה לכם על הרצפה?', type: 'מאמר' },
+  guidePerformance: { href: '/guides/business-performance-2026/', label: '12 מדדים לבדיקה לפני שמכינים תוכנית עבודה לשנה הבאה', type: 'מאמר' },
   guideOrganic: { href: '/guides/organic-marketing-leadership/', label: 'השיווק האורגני דורש היום יותר מנהיגות עסקית', type: 'מאמר' },
   guideAudience: { href: '/guides/target-audience/', label: 'בלי קהל יעד ברור, השיווק מדבר לאף אחד', type: 'מדריך' },
   guideDiff: { href: '/guides/finding-differentiation/', label: 'בידול עסקי', type: 'מדריך' },

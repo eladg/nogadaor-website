@@ -1,0 +1,103 @@
+---
+// כרטיסיות מתהפכות בשורה אחת, כמו השירותים בעמוד הבית (נוגה, 2026-12-30). כל כרטיסייה מקפיצה לחלק שלה במאמר,
+// ובמאמר כזה הן מחליפות את תוכן העניינים. הנתונים: cards בראש קובץ המאמר.
+// טלפון וטאבלט: רשימה קומפקטית, אייקון לצד הכותרת, בלי היפוך (כמו בבית, מוצג רק הצד הקדמי).
+import Icon from '../Icon.astro';
+interface Props { items: { title: string; text: string; icon: string; href: string }[]; label: string }
+const { items, label } = Astro.props;
+---
+
+<nav class="tc" aria-label={label}>
+  <ul class="tc__list" style={`--n:${items.length}`}>
+    {items.map((c) => (
+      <li>
+        <a href={c.href}>
+          <span class="tc__in">
+            <span class="tc__face tc__front">
+              <span class="tc__icon"><Icon name={c.icon as 'chart'} size={38} /></span>
+              <span class="tc__title">{c.title}</span>
+              <span class="tc__down" aria-hidden="true">↓</span>
+            </span>
+            <span class="tc__face tc__back" aria-hidden="true">
+              <span>{c.text}</span>
+              <span class="tc__more">לקריאה ↓</span>
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .tc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .tc li { position: relative; margin: 0; }
+  .tc a { display: block; height: 100%; border-radius: 1.25rem; color: inherit; text-decoration: none; }
+  .tc a:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
+  .tc__in { display: block; height: 100%; }
+  .tc__front {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 1rem;
+    color: var(--white);
+    background: radial-gradient(14rem 9rem at 100% 0, rgb(12 138 168 / 0.35), transparent 70%), linear-gradient(170deg, var(--navy-soft), var(--navy) 70%);
+  }
+  .tc__icon { flex: none; display: block; color: var(--gold-light); }
+  .tc__icon :global(svg) { display: block; }
+  .tc__title { flex: 1; font-size: 1.15rem; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+  .tc__down { color: var(--gold-light); font-weight: 800; }
+  .tc__back { display: none; }
+
+  @media (min-width: 56rem) {
+    .tc__list { --gap: 1.1rem; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
+    /* קו זהב דק בין הכרטיסיות, כמו בבית */
+    .tc li:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      inset-inline-end: calc(-1 * var(--gap));
+      width: var(--gap);
+      height: 2px;
+      background: var(--gold-dark);
+    }
+    .tc__in { position: relative; min-height: 13.5rem; }
+    .tc__front {
+      flex-direction: column;
+      height: 100%;
+      min-height: 13.5rem;
+      gap: 0.8rem;
+      padding: 1.6rem 0.9rem 1.1rem;
+      border-radius: 1.25rem;
+      text-align: center;
+      box-shadow: 0 16px 32px -24px rgb(11 26 51 / 0.7);
+    }
+    .tc__title { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+  }
+  @media (min-width: 56rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tc a { perspective: 1200px; }
+    .tc__in { transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .tc__face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .tc__back {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 1.1rem 0.9rem;
+      border-radius: 1.25rem;
+      transform: rotateY(180deg);
+      text-align: center;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--white);
+      background: linear-gradient(160deg, var(--teal-dark), #04475a);
+    }
+    .tc__more { font-weight: 800; text-decoration: underline; text-underline-offset: 0.2em; }
+    .tc a:hover .tc__in, .tc a:focus-visible .tc__in { transform: rotateY(180deg); }
+  }
+  @media print { .tc { display: none; } }
+</style>

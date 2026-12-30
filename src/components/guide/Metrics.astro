@@ -1,50 +1,113 @@
 ---
-// רשימת מדדים ממוספרת בתוך מאמר (נוגה, 2026-12-30). start: המספר הראשון, כדי שהמספור ימשיך בין הקבוצות.
+// קבוצת מדדים כאריחים צבעוניים עם תמונה (נוגה, 2026-12-30: "עיצוב קליל ומגניב ולא ככה רשימה").
+// לחיצה על אריח מסמנת שהמדד נבדק, והמונה (MetricsMeter) מתעדכן. הסימון לא נשמר בשום מקום.
+// start: המספר הראשון בקבוצה. לכל אריח מזהה m-<מספר>, כדי שאפשר יהיה לקשר אליו מתוך הטקסט.
+// פריסה במחשב לפי הכמות: 5 (תמונה ו-2, ואז 3), 3 (תמונה בצד השני ו-1, ואז 2), 4 (תמונה גבוהה ולצידה 2 על 2).
+import Icon from '../Icon.astro';
+import GuidePhoto from '../GuidePhoto.astro';
 interface Props {
-  items: string[];
+  items: { t: string; d: string; icon: string }[];
+  photo: string;
   start?: number;
 }
-const { items, start = 1 } = Astro.props;
+const { items, photo, start = 1 } = Astro.props;
 ---
 
-<ol class="metrics" start={start}>
-  {items.map((t, i) => <li><span class="metrics__n" aria-hidden="true">{start + i}</span><span>{t}</span></li>)}
-</ol>
+<div class={`mx mx--${items.length}`}>
+  <div class="mx__pic"><GuidePhoto id={photo} sizes="(min-width: 56rem) 34rem, 92vw" /></div>
+  <ol class="mx__list" start={start}>
+    {items.map((m, i) => (
+      <li id={`m-${start + i}`}>
+        <label class="mx__tile">
+          <input type="checkbox" data-metric />
+          <span class="mx__top">
+            <span class="mx__n" aria-hidden="true">{start + i}</span>
+            <span class="mx__icon"><Icon name={m.icon as 'chart'} size={30} /></span>
+          </span>
+          <span class="mx__t">{m.t}</span>
+          <span class="mx__d">{m.d}</span>
+          <span class="mx__check" aria-hidden="true"></span>
+        </label>
+      </li>
+    ))}
+  </ol>
+</div>
 
 <style>
-  .metrics {
-    list-style: none;
-    margin: 1.25rem 0 2.5rem;
-    padding: 0.4rem 1.25rem;
-    border: 1px solid var(--line);
-    border-inline-start: 5px solid var(--teal);
-    border-radius: 1.25rem;
-    background: linear-gradient(200deg, var(--white) 55%, rgb(12 138 168 / 0.08));
-    box-shadow: 0 18px 36px -30px rgb(11 26 51 / 0.5);
+  .mx { display: grid; gap: 0.9rem; margin: 1.25rem 0 clamp(2.5rem, 5vw, 4rem); }
+  :global(.prose) .mx .mx__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  :global(.prose) .mx li { margin: 0; scroll-margin-top: 7rem; border-radius: 0.9rem; }
+  :global(.prose) .mx li:target { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
+  .mx__tile {
+    --ink: var(--navy);
+    --num: var(--teal-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.1rem 1.25rem 3.1rem;
+    border-radius: 0.9rem;
+    background: #e6eef6;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .metrics li {
-    display: grid;
-    grid-template-columns: 2.6rem 1fr;
-    gap: 1rem;
-    align-items: center;
-    margin: 0;
-    padding: 0.95rem 0;
-    font-size: 1.08rem;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--navy);
+  /* שלושה צבעים מתחלפים: כחול עמוק, תכלת, טורקיז עמוק */
+  .mx li:nth-child(3n + 1) .mx__tile {
+    --ink: var(--white);
+    --num: var(--gold-light);
+    background: radial-gradient(14rem 9rem at 100% 0, rgb(12 138 168 / 0.35), transparent 70%), linear-gradient(170deg, var(--navy-soft), var(--navy) 70%);
   }
-  .metrics li + li {
-    border-top: 1px solid var(--line);
+  .mx li:nth-child(3n) .mx__tile {
+    --ink: var(--white);
+    --num: var(--gold-light);
+    background: linear-gradient(160deg, var(--teal-dark), #04475a);
   }
-  .metrics__n {
+  .mx input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .mx__tile:has(input:focus-visible) { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
+  .mx__top { display: flex; align-items: center; justify-content: space-between; color: var(--num); }
+  .mx__n { font-size: 2.9rem; font-weight: 900; line-height: 1; }
+  .mx__t { margin-top: 0.6rem; font-size: 1.25rem; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+  .mx__d { margin-top: 0.35rem; font-size: 1rem; line-height: 1.5; }
+  .mx__check { position: absolute; bottom: 1rem; inset-inline-start: 1.25rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 700; }
+  .mx__check::before {
+    content: '';
     display: grid;
     place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 0.85rem;
-    background: var(--gold-gradient);
-    font-size: 1.15rem;
-    font-weight: 900;
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 2px solid var(--num);
+    border-radius: 50%;
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+  .mx__check::after { content: 'לבדוק'; }
+  .mx input:checked ~ .mx__check::before { content: '✓'; border-color: var(--gold-light); background: var(--gold-light); color: var(--navy); }
+  .mx input:checked ~ .mx__check::after { content: 'בדקתי'; }
+  .mx__pic :global(.guide-photo) { border-radius: 0.9rem; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .mx__tile:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -22px rgb(11 26 51 / 0.8); }
+  }
+  @media (min-width: 36rem) {
+    :global(.prose) .mx .mx__list { grid-template-columns: 1fr 1fr; }
+    .mx--5 li:last-child, .mx--3 li:first-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 56rem) {
+    .mx { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.1rem; }
+    :global(.prose) .mx .mx__list { display: contents; }
+    :global(.prose) .mx li { grid-column: span 3; }
+    /* התמונה ממלאת את גובה השורה ולא קובעת אותו, כדי שלא יישארו אריחים גבוהים וריקים */
+    .mx__pic { position: relative; grid-column: 1 / span 6; grid-row: 1; min-height: 17rem; }
+    .mx__pic :global(.guide-photo) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .mx--5 li:nth-child(-n + 2) .mx__t, .mx--3 li:first-child .mx__t { font-size: 1.5rem; }
+    .mx--5 li:nth-child(-n + 2) .mx__d, .mx--3 li:first-child .mx__d { font-size: 1.12rem; }
+    :global(.prose) .mx--5 li:nth-child(n + 3) { grid-column: span 4; }
+    .mx--3 .mx__pic { grid-column: 7 / span 6; }
+    :global(.prose) .mx--3 li { grid-column: span 6; }
+    .mx--4 .mx__pic { grid-row: 1 / span 2; }
+  }
+  @media print {
+    :global(.prose) .mx .mx__tile { --ink: #000; --num: #000; background: none; border: 1px solid #999; break-inside: avoid; }
   }
 </style>

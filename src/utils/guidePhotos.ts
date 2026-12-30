@@ -41,13 +41,28 @@ const others: Record<string, string> = {
   'service-digital': 'חנות אחת מוארת ברחוב של חנויות סגורות, ואדם עוצר להסתכל',
   'service-financial': 'ידיים מסדרות מטבעות בערימות עולות ליד מחשבון',
 };
+// תמונות בתוך המאמרים, אחת לכל חלק (בלי קובץ שיתוף)
+const inside: Record<string, string> = {
+  'trend-1-knowledge': 'ידיים מנוסות מתירות סבך של חבל כחול ומחלצות ממנו קו זהב ישר',
+  'trend-2-ai-recommends': 'לקוחה עם טלפון ביד מגיעה לדלת של עסק קטן, ובעלת העסק מקבלת אותה בחיוך',
+  'trend-3-efficiency': 'רוכבת על אופניים חשמליים עולה בקלות בעלייה, ומאחוריה רוכב מתאמץ על אופניים ישנים',
+  'trend-4-relationships': 'אנשי עסקים צוחקים ומדברים פנים אל פנים סביב שולחן',
+  'metrics-1-income': 'ידיים ממיינות מטבעות זהב לצנצנות זכוכית, בכל אחת כמות אחרת',
+  'metrics-2-marketing': 'השקיה של שורת עציצים, ורק אחד מהם פורח',
+  'metrics-3-sales': 'העברת מקל זהב מיד ליד במרוץ שליחים',
+  'metrics-4-low-fruit': 'יד קוטפת לימון מהענף הנמוך של העץ',
+  'metrics-5-leaking-bucket': 'מים נשפכים לדלי מלא חורים ודולפים ממנו החוצה',
+  'metrics-6-team': 'עובדת בצוות משלימה את החלק האחרון בפאזל, והמנהל מאחור מתלהב',
+  'metrics-7-developer': 'אדם מניח בניין זהב במרכז דגם של שכונה',
+  'trend-5-informed-customer': 'לקוח מניח על השולחן תיקייה עמוסה בחומר מול אשת מכירות מופתעת',
+};
 // הדרכה באותו נושא של מדריך מקבלת את התמונה שלו
 const same: Record<string, string> = {
   'training-managing-the-chat': 'manage-the-chat',
   'training-business-leadership': 'business-leadership-marketing',
 };
 const altOf = (id: string) => {
-  const alt = alts[id] ?? others[id];
+  const alt = alts[id] ?? others[id] ?? inside[id];
   if (!alt) throw new Error(`חסר תיאור תמונה ל-"${id}" (src/utils/guidePhotos.ts)`);
   return alt;
 };

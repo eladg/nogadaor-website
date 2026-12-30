@@ -30,6 +30,9 @@ import Takeaways from '../../components/guide/Takeaways.astro';
 import Part from '../../components/guide/Part.astro';
 import Says from '../../components/guide/Says.astro';
 import Metrics from '../../components/guide/Metrics.astro';
+import MetricsMeter from '../../components/guide/MetricsMeter.astro';
+import Trend from '../../components/guide/Trend.astro';
+import TrendCards from '../../components/guide/TrendCards.astro';
 import { contact } from '../../data/contact';
 import nogaPhoto from '../../assets/contact/noga-bench.jpg';
 import { atmoStyle } from '../../utils/atmo';
@@ -68,7 +71,14 @@ const related = all
 
 const description = d.description;
 const pair = d.pair && all.find((g) => g.id === d.pair!.slug);
-const components = { Callout, Cards, Card, Steps, Step, Compare, Panel, CopyBox, Checklist, Band, Iceberg, Ranking, Takeaways, Part, Says, Metrics, h2: H2 };
+const components = { Callout, Cards, Card, Steps, Step, Compare, Panel, CopyBox, Checklist, Band, Iceberg, Ranking, Takeaways, Part, Says, Metrics, MetricsMeter, Trend, h2: H2 };
+// מאמר עם כרטיסיות: כל כרטיסייה מובילה לכותרת הממוספרת שלה, והגוף רחב עם תמונה לכל חלק
+const numbered = toc.filter((h) => /^\d+\./.test(h.text));
+const cards = d.cards.map((c, i) => {
+  const h = c.at ? headings.find((x) => x.text === c.at) : numbered[i];
+  if (!h) throw new Error(`${guide.id}: אין כותרת לכרטיסייה "${c.title}"`);
+  return { ...c, href: `#${h.slug}` };
+});
 const gainIcons = ['target', 'bulb', 'rocket', 'chart'] as const;
 
 // נתונים מובנים: מאמר שנוגה כתבה, ושביל ניווט (src/utils/schema.ts)
@@ -100,7 +110,7 @@ const crumbs = [
         <p class="g-crumbs"><a href="/guides/">מרכז הידע</a> <span aria-hidden="true">/</span> {typeLabel}</p>
         <h1 class="g-hero__title">{d.title}</h1>
         {d.tagline && <p class="g-hero__tagline">{d.tagline}</p>}
-        {description !== d.tagline && <p class="g-hero__lead">{description}</p>}
+        {description !== d.tagline && !cards.length && <p class="g-hero__lead">{description}</p>}
         <ul class="g-meta">
           <li><Icon name="clock" size={16} /> {minutes} דקות קריאה</li>
           <li><Icon name={typeIcon} size={16} /> {typeLabel}{!isArticle && ' חינמי'}</li>
@@ -145,10 +155,11 @@ const crumbs = [
   }
 
   <!-- 3. תוכן העניינים והתוכן -->
+  {cards.length > 0 && <div class="container g-cards"><TrendCards items={cards} label="קיצורי דרך במאמר" /></div>}
   <div class="section g-body">
-    <div class="container g-body__grid">
+    <div class:list={['container', 'g-body__grid', { 'g-body__grid--wide': cards.length }]}>
       {
-        toc.length > 2 && (
+        toc.length > 2 && !cards.length && (
           <nav class="g-toc" aria-label="תוכן העניינים">
             <p class="g-toc__title">ב{typeLabel}:</p>
             {tocParts.map((part, i) => (
@@ -475,6 +486,24 @@ const crumbs = [
     justify-content: center;
     gap: 2.75rem;
   }
+  /* מאמר עם כרטיסיות: רק אזורי המגמות לרוחב, וכל השאר בטור הקריאה */
+  .g-body__grid--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g-body__grid--wide .prose > :global(:not(.trend, .mx, .mm, h2:has(+ .mm), h3:has(+ .mx))) {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+  .g-body__grid--wide .prose > :global(.trend + h2) {
+    margin-top: 0;
+    padding-top: 1rem;
+  }
+  .g-body__grid--wide .prose > :global(h3:has(+ .mx)) {
+    font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+  }
+  .g-cards {
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
   .g-toc {
     padding: 1.5rem 1.7rem;
     border-radius: 0.75rem;
@@ -563,6 +592,7 @@ const crumbs = [
     content: counter(g-h2b);
   }
   .prose :global(h3) {
+    scroll-margin-top: 6rem;
     margin: 1.9rem 0 0.6rem;
     font-size: 1.25rem;
     font-weight: 900;
@@ -633,7 +663,7 @@ const crumbs = [
     color: var(--teal-dark);
   }
 
-  .g-tags {
+  .prose .g-tags {
     list-style: none;
     margin: 2.5rem 0 0;
     padding: 0;
