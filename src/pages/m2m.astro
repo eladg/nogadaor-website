@@ -1,0 +1,489 @@
+---
+// דף הנחיתה של התוכנית M2M BOOST (נוגה, 2026-12-30). הטקסטים: src/data/m2m.ts. בתפריט: ראשון מתחת לשירותים.
+// תמיד "תוכנית" ולא "קורס". בלי עיצוב ריבועים, בלי גלים, ובלי הרבה מילים.
+// לא מופיע בגוגל (noindex) ולא במפת האתר (astro.config.mjs), עד שנוגה תחליט אחרת.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Star from '../components/Star.astro';
+import Faq from '../components/Faq.astro';
+import { contact } from '../data/contact';
+import { payUrl, chats, dream, learn, messages, path, sessions, kit, results, fit, faq } from '../data/m2m';
+import OpenAI from '../assets/m2m/logos/openai.svg';
+import Claude from '../assets/m2m/logos/claude-color.svg';
+import Gemini from '../assets/m2m/logos/gemini-color.svg';
+import Grok from '../assets/m2m/logos/grok.svg';
+import Perplexity from '../assets/m2m/logos/perplexity-color.svg';
+import Copilot from '../assets/m2m/logos/copilot-color.svg';
+import hero from '../assets/m2m/hero-owners-2026-12-30.webp';
+import noga from '../assets/hero/noga-cover-2026-11-13.webp';
+import magnet from '../assets/m2m/magnet-cut.webp';
+import ball from '../assets/m2m/gold-ball.webp';
+
+const logos = [OpenAI, Claude, Gemini, Grok, Perplexity, Copilot];
+// הכדורים שנמשכים למגנט. x ו-y באחוזים מתמונת המגנט (764×556), והקטבים נמצאים ב-66,90 וב-88,86
+const balls = [[8, 122, 1], [24, 112, 0.7], [33, 131, 1.1], [46, 119, 0.8], [57, 134, 1], [70, 117, 0.75], [79, 129, 1.15], [93, 113, 0.8], [98, 132, 0.95], [16, 137, 0.8], [87, 139, 0.7], [44, 141, 0.75]]
+  .map(([x, y, s], i) => { const [px, py] = i % 2 ? [88, 88] : [66, 92]; return { stay: i % 3 === 0, css: `left:${x}%;top:${y}%;--s:${s};--dx:${px - x}cqw;--dy:${((py - y) * 556) / 764}cqw;--d:${(i * 0.17).toFixed(2)}s` }; });
+const description = "M2M BOOST, סמכות שיווקית בעידן ה־AI. תוכנית מעשית בזום לבעלי ובעלות עסקים. 5 מפגשים חיים, מתחילים ב־13 בינואר.";
+const rich = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+---
+
+<BaseLayout title="M2M BOOST, סמכות שיווקית בעידן ה־AI" description={description} noindex image={{ src: '/images/share-m2m-boost-2026-12-30.jpg', alt: 'M2M BOOST, סמכות שיווקית בעידן ה־AI', width: 1200, height: 630 }}>
+  <section class="hero">
+    <Image class="hero__img" src={hero} alt="בעלת עסק ובעל עסק מאושרים מול טלפון, ומסביבו בועות של הודעות חדשות" widths={[640, 1024, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="container hero__in">
+      <div class="hero__text">
+        <h1 class="no-grad">להיות העסק <span>שהצ'ט אוהב להמליץ עליו</span></h1>
+        <p class="hero__lead">חמישה מפגשים חיים בזום שמכינים את העסק שלכם לשנה של המלצות</p>
+        <ul class="chats" aria-label="הצ'טים שהלקוחות שלכם מתייעצים איתם">
+          {logos.map((Logo, i) => <li><span><Logo width={30} height={30} aria-hidden="true" /></span><bdi>{chats[i]}</bdi></li>)}
+        </ul>
+        <a class="btn btn--big" href="#signup">כן, אני רוצה להצטרף</a>
+        <p class="hero__name"><bdi>M2M BOOST</bdi>, סמכות שיווקית בעידן ה־AI. מתחילים ב־13 בינואר</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dream" aria-label="מה בעלי עסקים רוצים">
+    <div class="container dream__in">
+      <div class="dream__phone"><video muted playsinline preload="metadata" data-play-once width="864" height="1080" aria-label="הדמיה של שיחה. לקוחה חדשה כותבת, קיבלתי עליך המלצה מהצ'ט"><source src="/video/m2m-message-2026-12.mp4#t=0.1" type="video/mp4" /></video></div>
+      <ul>
+        {dream.map((d) => <li class="reveal"><h2 class="no-grad">{d.title}</h2><p>{d.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="grow" aria-labelledby="grow">
+    <div class="container">
+      <h2 id="grow" class="no-grad">רשמתם שאתם רוצים לגדול השנה <span>ב־30 אחוז?</span></h2>
+      <p class="grow__yes">זאת בדיוק הדרך לעשות את זה</p>
+      <ul class="learn">
+        {learn.map((l) => <li class="reveal"><span><Icon name={l.icon} size={30} /></span><h3>{l.title}</h3><p>{l.text}</p></li>)}
+      </ul>
+      <p class="mid"><a class="btn btn--big" href="#signup">גם אני רוצה לגדול</a></p>
+    </div>
+  </section>
+
+  <section class="section voices" aria-labelledby="msgs">
+    <div class="container">
+      <h2 id="msgs" class="h mid">הודעות מהחודש האחרון</h2>
+      <ul class="msgs">
+        {messages.map((m) => (
+          <li class="reveal">
+            {m.ask && <p class="msgs__ask">{m.ask}</p>}
+            <blockquote><p set:html={rich(m.text)} /></blockquote>
+          </li>
+        ))}
+      </ul>
+      <p class="mid cta"><a class="btn btn--big" href="#signup">גם אני רוצה</a></p>
+    </div>
+  </section>
+
+  <section class="shift wave" data-live aria-labelledby="shift">
+    <div class="container">
+      <h2 id="shift" class="h no-grad">הדרך שבה קונים ומוכרים משתנה</h2>
+      <div class="path">
+        <svg class="path__line" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="pl" x1="1" x2="0"><stop offset="0" stop-color="#5fd3ea" /><stop offset="1" stop-color="#fcdc6d" /></linearGradient></defs>
+          <path d="M1100 104C1000 104 1000 44 900 44S800 104 700 104S600 44 500 44S400 104 300 104S200 44 100 44" fill="none" stroke="url(#pl)" stroke-width="2" vector-effect="non-scaling-stroke" />
+        </svg>
+        <ol>
+          {path.map((p, i) => <li style={`--i:${i}`}><span><Icon name={p.icon} size={i === 5 ? 38 : 30} /></span><div><h3>{p.title}</h3><p>{p.text}</p></div></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" data-live aria-labelledby="result">
+    <div class="stage" aria-hidden="true">
+      <Image class="stage__magnet" src={magnet} alt="" widths={[420, 764]} sizes="(min-width: 60rem) 46vw, 88vw" />
+      {balls.map((b) => <img class:list={['ball', { 'ball--stay': b.stay }]} src={ball.src} alt="" width="44" height="44" loading="lazy" style={b.css} />)}
+    </div>
+    <div class="container result__in">
+      <div>
+        <h2 id="result" class="h">והתוצאה</h2>
+        <ul>{results.map((x) => <li><span><Icon name="check" size={22} /></span>{x}</li>)}</ul>
+        <p class="cta"><a class="btn btn--big" href="#signup">בא לי המלצה מהצ'ט</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="together" aria-labelledby="together">
+    <div class="container">
+      <h2 id="together" class="h mid">כאן עושים הכול ביחד</h2>
+      <p class="big mid">זו לא תוכנית תאורטית שנשארת במחברת. פותחים מחשבים, עובדים על העסק שלכם, ואני איתכם בכל שלב. תתפלאו לגלות כמה אתם מסוגלים.</p>
+    </div>
+    <ol class="trip">
+      {sessions.map((s, i) => (
+        <li class="reveal">
+          <div class="pic" aria-hidden="true">
+            {i === 0 && <div class="v-chat"><p>על מי אתה ממליץ?</p><p>על העסק הזה <span>★★★★★</span></p></div>}
+            {i === 1 && <div class="v-match"><span>הלקוח שאתם רוצים</span><span>מה שמיוחד בכם</span><i><Icon name="heart" size={26} /></i></div>}
+            {i === 2 && <div class="v-text"><s>מגוון שירותים ברמה גבוהה</s><b>סוף סוף מישהו שמבין מה אני צריך</b><i /><i /></div>}
+            {i === 3 && <div class="v-radar"><i /><span>אתר</span><span>גוגל</span><span>אינדקסים</span><b>אתם</b></div>}
+            {i === 4 && <div class="v-flyer"><Image src={hero} alt="" width={360} /><b>זה בדיוק מה שחיפשתי</b><span>רוצה פרטים</span></div>}
+          </div>
+          <span class="trip__n" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="gifts" aria-labelledby="gifts">
+    <div class="container">
+      <h2 id="gifts" class="h mid">ובין המפגשים אתם לא לבד</h2>
+      <ul class="orbs">{kit.map((k) => <li><span><Icon name={k.icon} size={34} /></span>{k.title}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="meet" aria-labelledby="meet">
+    <div class="container">
+      <div class="meet__pic">
+        <Image src={noga} alt="נוגה דיין אור מחייכת" widths={[900, 1672]} sizes="50rem" />
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="100 אחוז אחריות לשביעות רצון">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcdc6d" /><stop offset="1" stop-color="#d19a4a" /></linearGradient></defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="url(#sg)" stroke-width="3" /><circle cx="100" cy="100" r="87" fill="none" stroke="url(#sg)" stroke-width="1.5" />
+        <g text-anchor="middle" fill="#fff" font-weight="800"><text x="100" y="94" font-size="50" font-weight="900" fill="#fcdc6d" direction="ltr">100%</text><text x="100" y="124" font-size="25" font-weight="600">אחריות</text><text x="100" y="150" font-size="22" font-weight="600">לשביעות רצון</text></g>
+      </svg>
+      </div>
+      <div>
+        <h2 id="meet" class="no-grad"><span>נעים להכיר</span>{' '}נוגה דיין אור</h2>
+        <p class="meet__sub">יועצת עסקית וארגונית, חברת לשכת היועצים העסקיים, מנחת סדנאות וכנסים</p>
+        <p>בעלת MBA ולמעלה מ־20 שנות ניסיון באסטרטגיה, ניהול ופיתוח עסקי. ליוותה יותר מ־450 עסקים. מתמחה בהגדלת הכנסות ושיפור רווחיות באמצעות זיהוי הזדמנויות צמיחה, מיצוי משאבים קיימים, שיפור מערכי השיווק, המכירות ותהליכי העבודה. מחברת בין האסטרטגיה העסקית לבניית סמכות מקצועית, בידול ויצירת הזדמנויות עסקיות חדשות.</p>
+        <p>להישאר נאמנים לעצמנו, להצליח בדרך המיוחדת שלנו, ולגדול תוך כדי תנועה.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-title">
+    <div class="container">
+      <h2 id="join-title" class="h">הגיע הזמן שלקוחות ימצאו אתכם, יבחרו בכם וימליצו עליכם</h2>
+      <div class="worth">
+        <p>כמה שווה לכם</p>
+        <ul><li>עין מקצועית שבודקת את השיווק שלכם</li><li>מישהי שמבינה לקוחות באמת, ויודעת איך לגרום לצ'ט לעבוד אצלכם</li><li>ידע שנשאר לכל החיים</li><li>ולפעמים מספיק לקוח אחד שהגיע מהצ'ט כדי להחזיר את ההשקעה</li></ul>
+      </div>
+      <p class="step">שווי התוכן והליווי <b>3,500 ₪</b></p>
+      <p class="step step--2"><span>מחזור ראשון, בהשקה מיוחדת</span> <b>1,500 ₪</b> <small>+ מע״מ</small></p>
+      <div data-until="2027-01-05T23:59:59+02:00">
+        <p class="fast">ולמהירי ההחלטה, מחיר מיוחד</p>
+        <p class="best"><b>1,350 ₪</b> <span>+ מע״מ בלבד</span></p>
+        <p class="best__pays">3 תשלומים של 450 ₪ + מע״מ</p>
+        <p class="join__date">בהרשמה עד <b>5.1.27</b></p>
+        <p class="count" hidden><span><b data-d></b>ימים</span><span><b data-h></b>שעות</span><span><b data-m></b>דקות</span></p>
+      </div>
+      <a class="btn btn--big" href="#signup">אני רוצה את מחיר ההשקה</a>
+      <p class="join__few">מספר המקומות מוגבל</p>
+      <p class="join__small">מתחילים ב־13.1.2027, ימי רביעי 9:00 עד 11:30 בזום</p>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="container">
+      <h2 class="h mid">התוכנית הזו בשבילכם אם</h2>
+      <ul class="fit">{fit.map((f) => <li><Star size={22} /><span>{f}</span></li>)}</ul>
+      <Faq items={faq} title="רגע לפני שמצטרפים" center />
+    </div>
+  </section>
+
+  <section class="hero signup" id="signup" aria-labelledby="signup-title">
+    <Image class="hero__img" src={hero} alt="" widths={[640, 1100, 1672]} sizes="100vw" />
+    <div class="container hero__in">
+      <div class="hero__text">
+        <h2 id="signup-title" class="no-grad">בא לי שהצ'ט <span>ימליץ גם עליי</span></h2>
+        <form data-signup data-wa={contact.whatsapp}>
+          <label>שם מלא<input name="name" autocomplete="name" required /></label>
+          <label>טלפון<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+          <label>מה העסק שלכם?<input name="biz" autocomplete="organization" required /></label>
+          <button class="btn btn--big" type="submit">שמרו לי מקום</button>
+          <p>בשלב הבא: תשלום מאובטח</p>
+        </form>
+        <div class="pay" data-pay hidden>
+          <p class="pay__hi" tabindex="-1"><b data-hi></b> נשאר רק לשלם, והמקום שלכם</p>
+          <p><span data-price>1,350</span> ₪ + מע״מ, עד 3 תשלומים בכרטיס אשראי</p>
+          <a class="btn btn--big" href={payUrl} target="_blank" rel="noopener">לתשלום מאובטח</a>
+          <p><a class="pay__wa" data-wa-link href={contact.whatsapp} target="_blank" rel="noopener">יש לי שאלה לפני התשלום</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLVideoElement>('[data-play-once]').forEach((v) => {
+    v.addEventListener('ended', () => { v.controls = true; v.currentTime = 8; }, { once: true });
+    if (calm) { v.controls = true; return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); v.play().catch(() => (v.controls = true)); } }, { threshold: 0.5 });
+    io.observe(v);
+  });
+  // התרשים וקו הצמיחה "נדלקים" פעם אחת כשמגיעים אליהם. בלי JavaScript או עם פחות תנועה הכול גלוי מההתחלה
+  if (!calm) document.querySelectorAll('[data-live]').forEach((el) => {
+    el.classList.add('wait');
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); el.classList.replace('wait', 'on'); } }, { threshold: 0.3 });
+    io.observe(el);
+  });
+  // ספירה לאחור אמיתית עד 5.1.27. אחרי התאריך מוצג המחיר הרגיל לבד
+  const deal = document.querySelector<HTMLElement>('[data-until]');
+  if (deal) {
+    const tick = () => {
+      const left = Date.parse(deal.dataset.until!) - Date.now();
+      if (left <= 0) {
+        deal.hidden = true;
+        return;
+      }
+      const min = Math.floor(left / 60000);
+      const set = (k: string, v: number) => (deal.querySelector(`[data-${k}]`)!.textContent = String(v));
+      set('d', Math.floor(min / 1440));
+      set('h', Math.floor(min / 60) % 24);
+      set('m', min % 60);
+      deal.querySelector<HTMLElement>('.count')!.hidden = false;
+      setTimeout(tick, 20000);
+    };
+    tick();
+  }
+  // טופס הרישום, ואחריו תשלום ב-Grow (payUrl). אותו קישור גם אחרי 5.1.27: נוגה מורידה שם את ההנחה, והמחיר כאן מתחלף ל-1,500
+  const form = document.querySelector<HTMLFormElement>('[data-signup]');
+  const pay = document.querySelector<HTMLElement>('[data-pay]');
+  const until = document.querySelector<HTMLElement>('[data-until]')?.dataset.until ?? '';
+  if (form && pay) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (k: string) => String(new FormData(form).get(k) ?? '').trim();
+      const wa = (start: string) =>
+        form.dataset.wa + '?text=' + encodeURIComponent(`${start}\nשם: ${v('name')}\nטלפון: ${v('phone')}\nהעסק: ${v('biz')}`);
+      if (Date.now() >= Date.parse(until)) pay.querySelector('[data-price]')!.textContent = '1,500';
+      pay.querySelector('[data-hi]')!.textContent = v('name').split(/\s+/)[0] + ',';
+      pay.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = wa('היי נוגה, יש לי שאלה לפני שאני נרשמ/ת ל-M2M BOOST');
+      form.hidden = true;
+      pay.hidden = false;
+      pay.querySelector<HTMLElement>('.pay__hi')!.focus({ preventScroll: true });
+      document.querySelector('#signup')!.scrollIntoView();
+    });
+  }
+</script>
+
+<style>
+  .h { margin: 0 0 0.9rem; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 900; line-height: 1.18; text-wrap: balance; }
+  .mid { text-align: center; margin-inline: auto; }
+  .big { max-width: 44rem; font-size: clamp(1.13rem, 1.9vw, 1.32rem); line-height: 1.55; text-wrap: pretty; }
+  .btn--big { font-size: 1.2rem; padding: 0.85em 2.1em; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  h3 { margin: 0; line-height: 1.35; text-wrap: balance; }
+  figure { margin: 0; }
+  #join { scroll-margin-top: var(--header-h); }
+
+  /* קימור עדין, רק באזור "הדרך שבה קונים ומוכרים משתנה". שאר האזורים ישרים (נוגה, 2026-12-30) */
+  .wave { --w: clamp(0.5rem, 1.2vw, 1.25rem); --t: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0Q50 20 100 0V10H0Z'/%3E%3C/svg%3E"); --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0Q50 20 100 0Z'/%3E%3C/svg%3E"); position: relative; z-index: 1; margin-block: calc(var(--w) * -1); mask: var(--t) top / 100% calc(var(--w) + 1px) no-repeat, var(--b) bottom / 100% calc(var(--w) + 1px) no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--w)) no-repeat; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: #04122a; color: var(--on-dark); }
+  .hero :global(.hero__img) { display: block; width: 100%; height: 17rem; object-fit: cover; object-position: 12% 40%; mask-image: linear-gradient(#000 72%, transparent); }
+  .hero__in { padding-block: 0.5rem 3.25rem; }
+  .hero h1 { margin: 0 0 1rem; color: #fff; font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 900; line-height: 1.08; text-wrap: balance; }
+  .hero h1 span { display: block; color: var(--gold-light); }
+  .hero__lead { max-width: 31rem; margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.55; }
+  .chats { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; max-width: 31rem; margin-block: 1.75rem; }
+  .chats li { display: grid; justify-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--on-dark); }
+  .chats span { display: grid; place-items: center; width: clamp(2.9rem, 12vw, 3.8rem); aspect-ratio: 1; border-radius: 50%; background: #fff; color: #0b1a33; box-shadow: 0 0 0 5px rgb(255 255 255 / 0.1), 0 0 2rem rgb(64 200 230 / 0.45); }
+  .hero__name { margin: 1.4rem 0 0; font-weight: 600; }
+
+  .dream { padding-block: clamp(3.75rem, 8vw, 7rem) clamp(3rem, 7vw, 5.5rem); background: radial-gradient(40rem 30rem at 85% 40%, #d8f1f7, transparent), #fff; }
+  .dream__in { display: grid; gap: 2rem; align-items: center; }
+  .dream__phone { width: min(100%, 23rem); margin-inline: auto; }
+  .dream video { display: block; width: 100%; height: auto; border-radius: 2rem; box-shadow: 0 2.5rem 5rem -2rem rgb(8 103 127 / 0.6); }
+  .dream li { padding-block: 1.1rem; }
+  .dream h2 { margin: 0; font-size: clamp(1.45rem, 2.9vw, 2.1rem); font-weight: 800; line-height: 1.2; color: var(--navy); text-wrap: balance; }
+  .dream li p { margin: 0.4rem 0 0; font-size: 1.15rem; }
+
+  .grow { padding-block: clamp(3.25rem, 7vw, 5.5rem); background: linear-gradient(#fff, #fff6dc); }
+  .grow h2 { margin: 0; text-align: center; font-size: clamp(1.7rem, 3.6vw, 2.7rem); font-weight: 800; line-height: 1.15; color: var(--navy); text-wrap: balance; }
+  .grow h2 span { display: block; font-size: 1.5em; font-weight: 900; color: var(--teal-dark); }
+  .grow__yes { margin: 0.9rem 0 0; text-align: center; font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 700; }
+  .learn { display: grid; gap: 1.1rem; margin-block: 2.5rem; }
+  .learn li { padding: 1.6rem; border-radius: 1.6rem; background: radial-gradient(18rem 14rem at 95% 0%, #0f7d99, transparent), var(--navy); color: var(--on-dark); box-shadow: 0 1.5rem 2.5rem -1.75rem rgb(11 26 51 / 0.8); }
+  .learn li > span { display: grid; place-items: center; width: 3.7rem; aspect-ratio: 1; margin-bottom: 1.1rem; border: 1px solid var(--gold-light); border-radius: 50%; background: #0b2440; color: var(--gold-light); box-shadow: 0 0 1.6rem rgb(252 220 109 / 0.35); }
+  .learn h3 { color: #fff; font-size: 1.4rem; font-weight: 800; }
+  .learn p { margin: 0.45rem 0 0; font-size: 1.1rem; line-height: 1.55; }
+
+  .voices { padding-block: clamp(2.75rem, 5vw, 4rem) clamp(3.75rem, 6vw, 6rem); background: linear-gradient(#fff6dc, #e4f4f8 45%); }
+  .msgs { columns: 2; column-gap: 0.65rem; margin: 1.25rem -0.35rem 0; }
+  .msgs li { display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; padding-bottom: 0.65rem; break-inside: avoid; }
+  .msgs blockquote { margin: 0; padding: 0.7rem 0.8rem; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; background: #fff; color: var(--navy); box-shadow: 0 1rem 1.75rem -1rem rgb(8 103 127 / 0.55); }
+  .msgs p { margin: 0; font-size: 0.88rem; line-height: 1.4; text-wrap: pretty; }
+  .msgs blockquote :global(b) { color: var(--teal-dark); }
+  .msgs__ask { width: 90%; margin: 0 auto 0 0 !important; padding: 0.7rem 0.95rem; border-radius: 1.2rem 1.2rem 1.2rem 0.25rem; background: #d9fdd3; color: var(--navy); }
+
+  .shift { padding-block: clamp(3.75rem, 7vw, 6.5rem); background: linear-gradient(#0a2f52, #0d5a78 50%, #0a2f52); color: var(--on-dark); }
+  .shift .h { color: #fff; text-align: center; }
+  .path { position: relative; margin-top: 2.25rem; }
+  .path__line { display: none; }
+  .path li { position: relative; display: flex; align-items: center; gap: 1.1rem; padding-block: 0.75rem; }
+  .path li:not(:last-child)::after { content: ''; position: absolute; top: 50%; right: 2.1rem; width: 2px; height: 100%; background: linear-gradient(#5fd3ea, #fcdc6d); opacity: 0.7; }
+  .path li > span { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: 4.3rem; aspect-ratio: 1; border: 1px solid #5fd3ea; border-radius: 50%; background: #0b2440; color: #8be6f7; box-shadow: 0 0 2rem rgb(95 211 234 / 0.45), inset 0 0 1.1rem rgb(95 211 234 / 0.3); }
+  .path li:last-child > span { border: 0; background: var(--gold-gradient); color: var(--navy); box-shadow: 0 0 3rem rgb(252 220 109 / 0.75); }
+  .path h3 { color: #fff; font-size: 1.25rem; font-weight: 800; }
+  .path p { margin: 0.1rem 0 0; font-size: 1.02rem; line-height: 1.4; text-wrap: balance; }
+  .path li:last-child h3 { color: var(--gold-light); font-size: 1.6rem; }
+  .shift.wait .path li, .shift.wait .path__line { opacity: 0; }
+  .shift.on .path li { animation: rise 0.7s calc(0.2s + var(--i) * 0.38s) backwards; }
+  .shift.on .path__line { animation: draw 2.4s 0.3s linear backwards; }
+  @keyframes rise { from { opacity: 0; translate: 0 1rem; } }
+  @keyframes draw { from { clip-path: inset(-10% 0 -10% 100%); } to { clip-path: inset(-10% 0); } }
+
+  /* המגנט נכנס מהצד, בלי מסגרת, והכדורים נמשכים אליו */
+  .result { position: relative; isolation: isolate; overflow: hidden; padding-block: 3rem; background: linear-gradient(transparent 72%, #fff), radial-gradient(50rem 34rem at 12% 72%, #ffeeb5, transparent 70%), linear-gradient(#cfeaf2, #fff 85%); }
+  .stage { position: relative; width: min(86vw, 26rem); aspect-ratio: 764 / 556; margin: 0 auto 8.5rem 0; container-type: inline-size; }
+  .stage :global(.stage__magnet) { position: relative; z-index: 2; display: block; width: 100%; height: auto; transform-origin: 25% 0; }
+  .ball { position: absolute; z-index: 1; width: calc(5.6cqw * var(--s)); height: auto; filter: drop-shadow(0 0.45rem 0.3rem rgb(11 26 51 / 0.3)); }
+  .result.on .ball:not(.ball--stay) { animation: pull 2.1s calc(0.5s + var(--d)) cubic-bezier(0.7, 0, 0.9, 0.5) 2; }
+  .result.on :global(.stage__magnet) { animation: sway 3.2s ease-in-out 2; }
+  @keyframes pull { 0% { translate: 0 0; } 70% { translate: var(--dx) var(--dy); scale: 0.75; opacity: 1; } 71% { translate: var(--dx) var(--dy); opacity: 0; } 72% { translate: 0 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+  @keyframes sway { 50% { rotate: -2.5deg; } }
+  .result li { display: flex; align-items: center; gap: 1rem; padding-block: 0.85rem; font-size: clamp(1.18rem, 2.1vw, 1.45rem); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  .result li span { display: grid; flex: none; place-items: center; width: 2.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--gold-gradient); color: var(--navy); }
+
+  .together { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem); }
+  .together { overflow: hidden; padding-bottom: 3rem; background: linear-gradient(#fff, #e2f3f8 55%, #cfeaf2); }
+  .trip { display: grid; gap: 2.25rem; max-width: 92rem; margin: 2.5rem auto 0; padding-inline: 1.25rem; }
+  .trip li { display: grid; justify-items: center; align-content: start; text-align: center; }
+  .pic { position: relative; display: grid; place-items: center; width: 17rem; height: 12.5rem; color: var(--navy); font-weight: 700; line-height: 1.35; }
+  .trip .pic p { margin: 0; font-size: 1.05rem; }
+  .pic i { font-style: normal; }
+  .trip__n { margin-top: 0.9rem; font-size: 3rem; font-weight: 900; line-height: 1; color: #b97a22; }
+  .trip h3 { margin-top: 0.3rem; font-size: 1.45rem; font-weight: 900; line-height: 1.2; text-wrap: balance; }
+  .trip p { max-width: 19rem; margin: 0.35rem 0 0; font-size: 1.15rem; line-height: 1.45; text-wrap: balance; }
+
+  .v-chat { display: grid; gap: 0.8rem; width: 15rem; }
+  .v-chat p { justify-self: start; padding: 0.8rem 1.1rem; border-radius: 1.3rem 1.3rem 0.25rem 1.3rem; background: #fff; box-shadow: 0 1rem 1.75rem -0.9rem rgb(8 103 127 / 0.6); }
+  .trip .v-chat p + p { justify-self: end; border-radius: 1.3rem 1.3rem 1.3rem 0.25rem; background: linear-gradient(140deg, #0f8aa6, #0a5874); color: #fff; font-size: 1.2rem; }
+  .v-chat span { display: block; color: var(--gold-light); letter-spacing: 0.12em; }
+  .v-match span { position: absolute; top: 1.25rem; display: grid; place-items: center; width: 10rem; aspect-ratio: 1; padding: 1rem 1rem 1rem 3rem; border-radius: 50%; background: rgb(15 138 166 / 0.88); color: #fff; }
+  .v-match span:nth-child(1) { right: 0; padding: 1rem 0.9rem 1rem 3.1rem; }
+  .v-match span:nth-child(2) { left: 0; padding: 1rem 3.1rem 1rem 0.9rem; background: rgb(252 220 109 / 0.9); color: var(--navy); }
+  .v-match i { position: absolute; top: 4.65rem; left: calc(50% - 1.6rem); display: grid; place-items: center; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--navy); color: var(--gold-light); box-shadow: 0 0 1.75rem rgb(252 220 109 / 0.9); }
+  .v-text { display: grid; gap: 0.7rem; align-content: center; width: 13.5rem; height: 12.5rem; padding: 1.2rem; border-radius: 0.6rem; background: #fff; box-shadow: 0 1.5rem 2.5rem -1.25rem rgb(8 103 127 / 0.65); text-align: right; }
+  .v-text s { color: #5d6b7e; font-weight: 400; text-decoration-color: #d19a4a; text-decoration-thickness: 2px; }
+  .v-text b { font-size: 1.3rem; line-height: 1.3; background: linear-gradient(transparent 58%, #fcdc6d 58%); }
+  .v-text i { height: 0.5rem; border-radius: 1rem; background: #d8e9ee; }
+  .v-text i:last-child { width: 60%; }
+  .v-radar { position: relative; width: 12.5rem; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 1.55rem, rgb(95 211 234 / 0.5) 1.55rem 1.62rem), radial-gradient(#0c5674, var(--navy)); box-shadow: 0 1.5rem 2.5rem -1.25rem rgb(8 103 127 / 0.8); color: #fff; }
+  .v-radar i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgb(95 211 234 / 0.75), transparent 28%); scale: -1 1; animation: sweep 5s linear infinite; }
+  .v-radar span { position: absolute; padding: 0.1rem 0.7rem; border-radius: 1rem; background: #fff; color: var(--navy); font-size: 1rem; }
+  .v-radar span:nth-of-type(1) { top: 1.5rem; right: 1.4rem; }
+  .v-radar span:nth-of-type(2) { top: 4rem; left: -0.4rem; }
+  .v-radar span:nth-of-type(3) { bottom: 1.7rem; right: 1.8rem; }
+  .v-radar b { position: absolute; inset: 0; display: grid; place-items: center; width: 3.7rem; height: 3.7rem; margin: auto; border-radius: 50%; background: var(--gold-gradient); color: var(--navy); }
+  @keyframes sweep { to { rotate: 360deg; } }
+  .v-flyer { display: grid; justify-items: center; overflow: hidden; width: 10.5rem; height: 12.5rem; border-radius: 0.6rem; background: linear-gradient(#0a5874, var(--navy)); color: #fff; box-shadow: 0 1.5rem 2.5rem -1.1rem rgb(11 26 51 / 0.85); }
+  .v-flyer :global(img) { width: 100%; height: 5.6rem; object-fit: cover; object-position: 15% 40%; }
+  .v-flyer b { padding: 0.5rem 0.6rem; font-size: 1.15rem; line-height: 1.2; }
+  .v-flyer span { align-self: end; margin-bottom: 0.8rem; padding: 0.2rem 1rem; border-radius: 1rem; background: var(--gold-gradient); color: var(--navy); font-size: 1rem; }
+
+  .gifts { padding-block: 2rem clamp(3.75rem, 6.5vw, 6rem); background: linear-gradient(#cfeaf2, #fff 40%); }
+  .orbs { display: grid; max-width: 21rem; margin: 1.5rem auto 0; font-size: 1.2rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  .orbs li { display: flex; align-items: center; gap: 1rem; padding-block: 0.85rem; }
+  .orbs li + li { border-top: 1px solid rgb(185 122 34 / 0.4); }
+  .orbs span { display: grid; flex: none; color: #b97a22; }
+  /* תמונת פנים, נמסה אל הרקע */
+  .meet { padding-block: clamp(3.5rem, 5.5vw, 5rem); background: linear-gradient(#041233 45%, #0a3a5c); color: var(--on-dark); }
+  .meet :global(img) { display: block; width: 15.5rem; height: 17rem; object-fit: cover; object-position: 100% 50%; mask-image: linear-gradient(to right, transparent, #000 22%, #000 82%, transparent), linear-gradient(#000 72%, transparent); mask-composite: intersect; }
+  .meet__pic { position: relative; width: fit-content; margin-inline: auto; padding-inline-start: 5rem; }
+  .meet__pic .seal { position: absolute; bottom: 1.5rem; right: 0; width: 6.5rem; }
+  .meet h2 { margin: 0; color: var(--gold-light); font-size: clamp(2.6rem, 5.5vw, 4rem); font-weight: 900; line-height: 1.1; }
+  .meet h2 span { display: block; color: #fff; font-size: 1.4rem; font-weight: 600; }
+  .meet p { margin: 0.9rem 0 0; font-size: 1.15rem; line-height: 1.65; text-wrap: pretty; }
+  .meet .meet__sub { margin-top: 0.5rem; color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+
+  .join { padding-block: clamp(4.25rem, 8vw, 7rem) clamp(3rem, 6vw, 4.5rem); background: linear-gradient(#fff, #fff6dc); text-align: center; }
+  .join .h { max-width: 46rem; margin-inline: auto; text-wrap: balance; }
+  .join p { margin: 0; }
+  .join .join__date { margin-top: 0.4rem; font-size: 1.5rem; font-weight: 700; }
+  .join__date b { display: inline-block; margin-inline-start: 0.35rem; padding: 0.15rem 1.1rem; border-radius: 2rem; background: var(--navy); color: var(--gold-light); font-size: 2rem; font-weight: 900; }
+  .worth { max-width: 44rem; margin: 1.75rem auto 2.5rem; }
+  .worth > p:first-child { font-size: 1.35rem; font-weight: 800; color: var(--teal-dark); }
+  .worth li { padding-block: 0.7rem; font-size: clamp(1.2rem, 2.3vw, 1.45rem); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  .worth li + li { border-top: 1px solid rgb(151 98 20 / 0.3); }
+  .join .btn { margin-top: 1.5rem; }
+  .count { display: flex; direction: ltr; justify-content: center; gap: 1.4rem; margin-top: 1rem !important; }
+  .count[hidden] { display: none; }
+  .count span { display: grid; font-size: 1rem; }
+  .count b { font-size: 2.2rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--teal-dark); }
+  /* שווי, מחיר השקה, ומחיר למהירי ההחלטה: יורדים במספר ועולים בגודל */
+  .join .step { font-size: 1.3rem; font-weight: 600; }
+  .step b { font-size: 1.6rem; font-weight: 900; }
+  .step::after { content: ''; display: block; width: 2px; height: 2rem; margin: 0.6rem auto; background: linear-gradient(transparent, #b97a22); }
+  .join:has([data-until][hidden]) .step--2::after { display: none; }
+  .step--2 span { display: block; }
+  .step--2 b { font-size: 2.3rem; }
+  .join .fast { font-size: 1.5rem; font-weight: 900; }
+  .join .best__pays { margin-bottom: 1.5rem; font-size: 1.2rem; }
+  .join .best { margin: 0.4rem 0 0.35rem; font-size: 1.3rem; font-weight: 700; }
+  .best b { display: block; width: fit-content; margin-inline: auto; padding-bottom: 1.1rem; font-size: clamp(4.2rem, 9vw, 6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; color: var(--teal-dark); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9C35 1 65 1 100 7S165 13 198 5' fill='none' stroke='%23e3b04b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 0.9rem no-repeat; }
+  .join .join__few { margin-top: 1rem; font-size: 1.15rem; font-weight: 700; }
+  .join .join__small { max-width: 38rem; margin: 0.75rem auto 0; line-height: 1.55; text-wrap: balance; }
+
+  .signup { scroll-margin-top: 2rem; }
+  .signup h2 { margin: 0 0 1.25rem; color: #fff; font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 900; line-height: 1.12; }
+  .signup h2 span { display: block; color: var(--gold-light); }
+  .signup form { display: grid; gap: 0.9rem; max-width: 27rem; }
+  .signup label { display: grid; gap: 0.3rem; font-weight: 600; }
+  .signup input { width: 100%; padding: 0.8rem 1rem; border: 1px solid rgb(95 211 234 / 0.6); border-radius: 0.9rem; background: rgb(255 255 255 / 0.96); color: var(--navy); font: inherit; font-weight: 400; }
+  .signup input:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+  .signup .btn { justify-self: start; margin-top: 0.4rem; border: 0; font-family: inherit; cursor: pointer; }
+  .signup form p { margin: 0; font-size: 1rem; }
+  .signup form[hidden], .pay[hidden] { display: none; }
+  .pay p { margin: 0 0 0.9rem; font-size: 1.15rem; }
+  .pay .pay__hi { font-size: 1.6rem; font-weight: 700; line-height: 1.35; outline: 0; }
+  .pay__hi b { display: block; color: var(--gold-light); }
+  .pay .btn { margin-block: 0.5rem 1.5rem; }
+  .pay__wa { color: #fff; }
+  .signup .hero__in { min-height: 24rem; }
+  .cta { margin-block: 1.75rem 0; }
+  .more { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.75rem, 7vw, 6rem); background: linear-gradient(#fff6dc, #fff 40%, #e4f4f8); }
+
+  .fit { display: grid; column-gap: 3.5rem; max-width: 62rem; margin: 1.25rem auto 3.5rem; }
+  .fit li { display: flex; gap: 0.85rem; padding-block: 1rem; border-bottom: 1px solid #c8dce3; font-size: 1.15rem; line-height: 1.5; }
+  .fit :global(svg) { flex: none; margin-top: 0.2rem; }
+
+  @media (min-width: 40rem) {
+    .fit { grid-template-columns: 1fr 1fr; }
+    .learn { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 60rem) {
+    .hero :global(.hero__img) { position: absolute; inset: 0; z-index: -1; height: 100%; object-position: left 35%; mask-image: none; }
+    .hero__in { display: flex; align-items: center; min-height: min(90vh, 46rem); padding-block: 2.5rem 4rem; }
+    .signup .hero__in { padding-block: 5rem 3.5rem; }
+    .hero__text { width: 50%; }
+    .dream__in { grid-template-columns: 0.75fr 1.25fr; gap: 4.5rem; }
+    .learn { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .msgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem 1.25rem; margin: 1.5rem 0 0; }
+    .msgs li { gap: 0.5rem; padding: 0; }
+    .msgs blockquote { padding: 0.95rem 1.1rem; }
+    .msgs p { font-size: 1rem; line-height: 1.5; }
+    .path__line { position: absolute; display: block; top: 0; width: 100%; height: 10rem; }
+    .path ol { display: grid; grid-template-columns: repeat(6, 1fr); }
+    .path li { flex-direction: column; gap: 0.7rem; padding: 0 0.5rem; text-align: center; }
+    .path li:not(:last-child)::after { content: none; }
+    .path li > span { width: 5rem; }
+    .path li:nth-child(odd) { margin-top: 4rem; }
+    .path li:nth-child(even) { margin-top: 0.25rem; }
+    .path li:last-child > span { width: 6.5rem; margin-top: -0.75rem; }
+    .result__in { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: max(41rem, 50vw); }
+    .result { padding-block: 0; }
+    .result__in > div { padding-top: 4rem; }
+    .stage { position: absolute; top: 0; left: 0; width: min(46vw, 48rem); margin: 0; }
+    .trip { grid-template: auto auto auto auto / repeat(5, minmax(0, 1fr)); column-gap: 1rem; row-gap: 0; padding-inline: 1.5rem; }
+    .trip h3 { font-size: clamp(1.1rem, 1.6vw, 1.45rem); }
+    .trip li { grid-row: span 4; grid-template-rows: subgrid; }
+    .pic { zoom: 0.66; }
+    .orbs { grid-template-columns: repeat(5, auto); justify-content: space-between; max-width: none; margin-top: 2rem; font-size: clamp(0.95rem, 1.35vw, 1.2rem); white-space: nowrap; }
+    .orbs li { gap: 0.6rem; padding: 0 0 0 1rem; }
+    .orbs li + li { padding-inline-start: 1rem; border-top: 0; border-inline-start: 1px solid rgb(185 122 34 / 0.4); }
+    .orbs li:last-child { padding-left: 0; }
+    .meet { background: linear-gradient(to left, #041233 50%, #0a3a5c); }
+    .meet .container { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; }
+    .meet :global(img) { width: 21rem; height: 23rem; }
+  }
+  @media (min-width: 80rem) { .pic { zoom: 0.9; } }
+  @media (min-width: 96rem) { .pic { zoom: 1; } }
+</style>

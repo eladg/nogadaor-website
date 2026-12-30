@@ -12,7 +12,9 @@ const overlay = currentPath === '/';
 // תת-תפריט השירותים: שמות קצרים (נוגה, 2026-11-07: 2-3 מילים, "כמו כולם")
 // פגישת הייעוץ ראשונה ובולטת (בזהב) בתת-התפריט בלבד (נוגה, 2026-11-13). הסדר בשאר האתר לא משתנה.
 const featuredService = '/services/consulting-session/';
+// M2M BOOST ראשון מתחת לשירותים (נוגה, 2026-12-30)
 const serviceLinks = [
+  { href: '/m2m/', menu: 'M2M BOOST' },
   ...services.filter((s) => s.href === featuredService),
   ...services.filter((s) => s.href !== featuredService),
 ].map((s) => ({ href: s.href, label: s.menu, featured: s.href === featuredService }));
