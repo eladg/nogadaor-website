@@ -12,6 +12,7 @@ import Star from '../Star.astro';
 import Icon from '../Icon.astro';
 import { issues, type Issue } from '../../data/news';
 import { contact } from '../../data/contact';
+import { trainings } from '../../data/trainings';
 
 import cover from '../../assets/hero/noga-cover-2026-11-13.webp';
 import mentors from '../../assets/news/mentors-photo-2026-12-24.webp';
@@ -44,11 +45,11 @@ const stories = [
   { href: '#y2026', title: perf.data.title, img: guidePhoto(perf.id).img, pos: '50%' },
   { href: '#y2027', title: trends.data.title, img: guidePhoto(trends.id).img, pos: '50%' },
   { href: '#mentors', title: 'ברשימת 100 המנטורים המומלצים', img: mentors, pos: '40% 20%' },
-  { href: '#boost', title: "הלקוחות הבאים שלכם כבר מתייעצים עם הצ'ט", img: chat, pos: '70% 32%' },
-  { href: '#business-2026', title: 'מי שעוד כאן ב-2027 הוא סיפור הצלחה', img: stillHere, pos: '97%' },
+  { href: '#boost', title: "לקבל הפניות מהצ'ט", img: chat, pos: '70% 32%' },
+  { href: '#business-2026', title: '2026, שנת שיא בסגירת עסקים. ואתם כאן', img: stillHere, pos: '97%' },
+  { href: '#reservists', title: 'מכירים מילואימניקים שיש להם עסק?', img: soldiers, pos: '60%' },
   { href: '#tax', title: 'ה-AI של רשות המסים מתחיל לקרוא את הדוחות של כולנו', img: taxAi, pos: '50%' },
-  { href: '#useful', title: 'הזדמנויות שעדיין מחכות לכם', img: soldiers, pos: '60%' },
-  { href: '#partners', title: 'מקדמים עסקים? ב-2027 הם יצטרכו מכם משהו חדש', img: stage, pos: '40%' },
+  { href: '#partners', title: 'דואגים לחוסן העסקי של בעלי העסקים', img: stage, pos: '40%' },
 ];
 ---
 
@@ -73,7 +74,7 @@ const stories = [
   <MotionToggle label="הזיקוקים" tone="dark" class="ye-hero__toggle" />
 </header>
 
-<!-- הסיפורים המתחלפים -->
+<!-- הסיפורים המתחלפים. במחשב ובטאבלט בלבד (נוגה, 2026-12-30: בטלפון לא נראה טוב) -->
 <nav class="ye-stories" aria-label="הסיפורים בגיליון" data-motion data-stories>
   <div class="container">
     <ul>
@@ -91,15 +92,15 @@ const stories = [
   </div>
 </nav>
 
-<!-- דבר העורכת. הנוסח הסופי של נוגה, מילה במילה -->
+<!-- דבר העורכת. הנוסח של נוגה, מקוצר לבקשתה (2026-12-30) במחיקות בלבד -->
 <section id="editor" class="ye-editor" aria-labelledby="editor-t">
   <div class="container ye-editor__in">
-    <h2 id="editor-t" class="ye-editor__title">מומנטום</h2>
-    <p class="ye-editor__lead">המוח שלנו אוהב סיפורים, והוא מאמין לנו.</p>
-    <p>יום הולדת עגול, שנה עברית חדשה, או שנה לועזית ומה שהיא מביאה איתה... אנחנו מספרים לו שיש פה הזדמנות חדשה, והוא זורם איתנו. הספרה מתחלפת, ופתאום הכול אפשרי. <strong>לרגע הזה קוראים מומנטום. ואני מתה עליו.</strong></p>
-    <p>כי תראו באיזה קצב אנחנו חיים. מלחמה בתוך מלחמה, שלטון מתחלף, AI שלא עוצר לרגע, וכל משימה שסיימנו פותחת עוד 7 חזיתות. כולנו על 200 קמ"ש. אז רגע לפני 2027, עוצרים ובוחרים. מה שהיה עד אתמול לא חייב להמשיך איתנו. <strong>רק מה שמשרת אותנו, מקדם אותנו ועושה לנו טוב.</strong></p>
-    <p>ואני מאחלת לנו נחת. הרבה נחת. לחגוג גם הצלחה קטנטנה, כאילו זכינו באוסקר. להתרגש מחיבוק, מצחוק, מקפה שהספקנו לשתות חם. לא לשים את עצמנו אחרונים בתור, אחרי כל המשימות. לטוס לחו"ל, לנשום, להתאהב בעולם מחדש. לחיות. לא רק להספיק.</p>
-    <p class="ye-editor__end">קמים, חוגגים<br />ונהיים גדולים מהחיים <span aria-hidden="true">❤️</span></p>
+    <h2 id="editor-t" class="ye-editor__title">דבר העורכת</h2>
+    <p class="ye-editor__lead">מומנטום</p>
+    <p>המוח שלנו אוהב סיפורים, והוא מאמין לנו. יום הולדת עגול, שנה עברית חדשה, או שנה לועזית... אנחנו מספרים לו שיש פה הזדמנות חדשה, והוא זורם איתנו. הספרה מתחלפת, ופתאום הכול אפשרי. <strong>לרגע הזה קוראים מומנטום. ואני מתה עליו.</strong></p>
+    <p>כולנו על 200 קמ"ש, וכל משימה שסיימנו פותחת עוד 7 חזיתות. אז רגע לפני 2027, עוצרים ובוחרים. מה שהיה עד אתמול לא חייב להמשיך איתנו. <strong>רק מה שמשרת אותנו, מקדם אותנו ועושה לנו טוב.</strong></p>
+    <p>ואני מאחלת לנו נחת. הרבה נחת. לחגוג גם הצלחה קטנטנה, כאילו זכינו באוסקר. להתרגש מחיבוק, מצחוק, מקפה שהספקנו לשתות חם. לחיות. לא רק להספיק.</p>
+    <p class="ye-editor__end">קמים, חוגגים ונהיים גדולים מהחיים <span aria-hidden="true">❤️</span></p>
     <p class="ye-editor__sign">שלכם, נוגה</p>
   </div>
   {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <i class={`ye-c ye-c--${n}`} aria-hidden="true"></i>)}
@@ -135,8 +136,8 @@ const stories = [
       <Image class="ye-mentors__badge" src={badge} alt="תג 100 המנטורים המומלצים בישראל 2026, מגזין המומלצים" widths={[220, 440]} sizes="13rem" />
     </div>
     <div class="ye-mentors__text">
-      <h2 id="mentors-t" class="ye-h">קצת מובכת, קצת מתרגשת, ובעיקר מלאה בהודיה</h2>
-      <p><strong>נבחרתי לרשימת 100 המנטורים המומלצים בישראל לשנת 2026 של מגזין "המומלצים", ועשו עליי כתבה.</strong></p>
+      <h2 id="mentors-t" class="ye-h">נבחרתי לרשימת 100 המנטורים המומלצים בישראל לשנת 2026</h2>
+      <p><strong>במגזין "המומלצים" עשו עליי כתבה.</strong></p>
       <p>יא ראבי, איזו דרך.. לפני 13 שנים, כשגיליתי את השליחות שלי, הבנתי שזה הולך להיות מסע. לפרנס לבד, להמר על עצמי, להעז לקפוץ למים שוב ושוב ולגלות בכל פעם מחדש כמה רחוק עוד אפשר להגיע.</p>
       <p>בשוטף זה מרגיש איטי מדי, עוקב אחרי עוקב, פוסט אחרי פוסט. רק כשמסתכלים לאחור יודעים להודות על אותם צעדים קטנים. ככה בונים הצלחה.</p>
       <p><strong>לכל לקוח אצלי פינה חמה בלב.</strong> תודה לכל מי שחלק מהמסע שלי, ותודה לדינה אברמסון, העורכת הראשית, על הבחירה והפרגון <span aria-hidden="true">❤️</span></p>
@@ -149,11 +150,10 @@ const stories = [
 <section id="boost" class="ye-boost" aria-labelledby="boost-t">
   <div class="container ye-boost__grid">
     <div class="ye-boost__text">
-      <h2 id="boost-t" class="ye-h no-grad">הלקוחות הבאים שלכם <span class="ye-gold">כבר מתייעצים עם הצ'ט</span></h2>
-      <p class="ye-boost__name"><bdi>M2M BOOST</bdi>, סמכות שיווקית בעידן <span style="white-space:nowrap">ה-AI</span></p>
-      <p>שיווק מפה לאוזן קיבל ערוץ חדש. אנשים מבקשים מהצ'ט המלצות על אנשי מקצוע, משווים בין עסקים ומחליטים ממי לקנות.</p>
-      <p>ואפשר להיות עם אלפי עוקבים ומאות לקוחות מרוצים, ועדיין להיות כמעט בלתי נראים לו.</p>
-      <p class="ye-boost__q">במשך שנים למדנו לשווק לבני אדם. הגיע הזמן ללמוד לשווק גם למכונות.</p>
+      <h2 id="boost-t" class="ye-h no-grad">בואו לשדרג את הסמכות הדיגיטלית שלכם ברשת <span class="ye-gold">כדי לקבל הפניות מהצ'ט</span></h2>
+      <p class="ye-boost__name">תוכנית קבוצתית חדשה יוצאת לדרך<br /><bdi>M2M BOOST</bdi>, סמכות שיווקית בעידן <span style="white-space:nowrap">ה-AI</span></p>
+      <p>הלקוחות שלכם כבר מחפשים בצ'ט. הם מבקשים המלצות על אנשי מקצוע, משווים בין עסקים ומחליטים ממי לקנות.</p>
+      <p class="ye-boost__q">חייבים לקחת על זה אחריות, ולעשות את הפעולות שיביאו את העסק שלכם אל תוך ההמלצות.</p>
       <p>ב-13 בינואר יוצאים לדרך 8 עסקים, לחמישה מפגשים חיים בזום. פותחים מחשבים ועובדים על העסק עצמו, ויוצאים עם מסרים חדים, טייטל וביו שזוכרים, נוכחות דיגיטלית שעושה כבוד ופלייר מוכן להפצה.</p>
       <a class="ye-btn" href={wa('היי נוגה, אשמח לפרטים על M2M BOOST')} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> לכל הפרטים על <bdi>M2M BOOST</bdi><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
     </div>
@@ -164,8 +164,8 @@ const stories = [
 <!-- חדשות. נבדק ב-30.12.2026. הידיעה הראשית: דוח CofaceBDi דרך גלובס (נוגה, 2026-12-30: "כתבה כזו זה מעניין!"), בניסוח שלנו -->
 <section id="business-2026" class="ye-news ye-biz" aria-labelledby="biz-t">
   <div class="container">
-    <h2 id="biz-t" class="ye-h ye-topic">מי שעוד כאן ב-2027 הוא סיפור הצלחה</h2>
-    <p class="ye-biz__lead">פעם נפתחו בישראל יותר עסקים משנסגרו. מאז 2023 זה הפוך. ב-2022, על כל 100 עסקים שנפתחו נסגרו 91. ב-2026 נסגרו 157.</p>
+    <h2 id="biz-t" class="ye-h ye-topic">2026, שנת שיא בסגירת עסקים</h2>
+    <p class="ye-biz__lead">בעבר נפתחו בישראל יותר עסקים משנסגרו. המלחמה שינתה את המצב, ומאז 2023 נסגרים הרבה יותר עסקים משנפתחים. ב-2026, על כל 100 עסקים שנפתחו נסגרו 157.</p>
     <p class="ye-key"><span><i></i> נפתחו</span><span><i></i> נסגרו</span> <small>באלפי עסקים</small></p>
     <div class="ye-years reveal" dir="ltr">
       {[
@@ -176,24 +176,76 @@ const stories = [
         { y: '2025', o: 37.5, c: 60.9 },
         { y: '2026', o: 39.7, c: 62.5 },
       ].map(({ y, o, c }) => (
-        <dl>
+        <dl class:list={[y === '2023' && 'is-war']}>
           <dt>{y}</dt>
           <dd class="is-open" style={`--h:${o / 62.5}`}><span class="sr-only">נפתחו</span><b>{o.toFixed(1)}</b></dd>
           <dd style={`--h:${c / 62.5}`}><span class="sr-only">נסגרו</span><b>{c.toFixed(1)}</b></dd>
         </dl>
       ))}
     </div>
-    <!-- הגרף וכוחות העל הם חלק אחד: אותו רקע, אותם צבעים ומסר אחד (נוגה, 2026-12-30) -->
-    <h3 class="ye-biz__turn">ואתם כאן, אחרי שלוש שנים של מלחמה. יש לכם כוחות על</h3>
-    <ul class="ye-powers">
-      <li class="reveal"><strong>מהירות</strong> התוכנית התהפכה בבוקר, ובצהריים כבר עבדתם אחרת</li>
-      <li class="reveal"><strong>קור רוח</strong> קיבלתם החלטות גדולות בלי לדעת מה יהיה מחר</li>
-      <li class="reveal"><strong>נאמנות</strong> הלקוחות נשארו, כי הייתם שם בשבילם גם כשהכול רעד</li>
-      <li class="reveal"><strong>תושייה</strong> מצאתם דרך עם מה שיש, גם כשלא היה הרבה</li>
-    </ul>
-    <p class="ye-biz__lead ye-biz__end">את זה לא לומדים בשום תואר, ושום צ'אט לא יעשה את זה במקומכם. ל-2027 אתם מגיעים עם ניסיון שאין לאף אחד אחר.</p>
-    <p class="ye-cheer reveal">מגיע לכם להרים כוס. לחיים! <span aria-hidden="true">🥂</span></p>
     <p class="ye-src">הדוח השנתי של CofaceBDi, הנתונים של 2026 הם הערכה <a href="https://www.globes.co.il/news/article.aspx?did=1001569206" target="_blank" rel="noopener">גלובס, 28.12<span class="sr-only"> (נפתח בלשונית חדשה)</span></a> <a href="https://www.funder.co.il/article/219122" target="_blank" rel="noopener">פאנדר, הגרפים המלאים<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></p>
+  </div>
+</section>
+
+<!-- חגיגה: מסר אחד בשני משפטים, וקונפטי שנופל פעם אחת ונשאר (נוגה, 2026-12-30) -->
+<section class="ye-win reveal" aria-label="אתם אלופים">
+  {Array.from({ length: 44 }, (_, i) => (
+    <i aria-hidden="true" style={`--x:${((i * 61.8) % 100).toFixed(1)}%;--y:${(i % 2 ? 78 : 2) + ((i * i * 7) % 17)}%;--r:${(i * 47) % 180}deg;--d:${((i * 29) % 20) / 10}s;--c:${['#fcdc6d', '#ffffff', '#f7a8c4', '#3cc3e0', '#d19a4a'][i % 5]}`}></i>
+  ))}
+  <p class="container"><span>שלוש שנים של מלחמה, והעסק שלכם כאן.</span> <strong>אתם אלופים, ו-2027 מחכה לכם!</strong></p>
+</section>
+
+<!-- ההדרכה המוקלטת -->
+<section id="webinar" class="ye-use ye-use--white" aria-labelledby="rec-t">
+  <div class="container">
+    <div class="ye-rec reveal">
+      <div>
+        <h2 id="rec-t" class="ye-h">השיווק השתנה. ההדרכה שתעזור לכם להבין איך, ומה לעשות עכשיו</h2>
+        <p>איך להפסיק לרדוף אחרי עוקבים, לזהות לקוח חם ואת הטריגר שגורם לו לקנות, ולבנות הצעה ומחיר שמורידים חסמים.</p>
+        <p><strong>ההקלטה המלאה של "שיווק אורגני שמייצר פניות חמות", לצפייה בחינם</strong></p>
+      </div>
+      <YouTubeEmbed id="ZwInhdF7PA4" title="שיווק אורגני שמייצר פניות חמות, הקלטת ההדרכה"><Image src={webinar} alt="" widths={[600, 1200]} sizes="(min-width: 60rem) 44rem, 92vw" /><span class="yt-embed__play" aria-hidden="true"></span></YouTubeEmbed>
+    </div>
+  </div>
+</section>
+
+<!-- מילואימניקים -->
+<section id="reservists" class="ye-use" aria-labelledby="res-t">
+  <div class="container">
+    <article class="ye-res reveal">
+      <Image src={reservists} alt="מכירים מילואימניקים? 15 שעות, 0 הוצאות, יועצת עסקית אחת מדליקה שמכורה לקידום עסקים" widths={[600, 1000]} sizes="(min-width: 60rem) 40rem, 92vw" />
+      <div>
+        <h2 id="res-t" class="ye-h">מכירים מילואימניקים שיש להם עסק?</h2>
+        <p>חבילה של 15 שעות ייעוץ עסקי במימון מלא של הסוכנות לעסקים קטנים, לפי תנאי התוכנית. אסטרטגיה, שיווק, תהליכי עבודה וחומרים שיווקיים, כדי להגדיל הכנסות ורווחיות.</p>
+        <p>נרשמים, והמערכת מתאימה יועצים. אפשר גם לבחור יועצת באופן אישי, ולבקש את נוגה דיין אור.</p>
+        <a class="ye-btn ye-btn--navy" href="https://www.sba.org.il/hb/landingsSite/Pages/ld12.aspx" target="_blank" rel="noopener">לפרטים ולהרשמה <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- הסוכנות לעסקים קטנים, מכרזים וסוכן של מטא. נבדק מחדש ב-30.12.2026 -->
+<section id="useful" class="ye-use ye-use--mist" aria-labelledby="use-t">
+  <div class="container">
+    <h2 id="use-t" class="ye-h ye-topic">הזדמנויות שעדיין מחכות לכם</h2>
+    <ul class="ye-use__row">
+      <li class="reveal">
+        <h3>הדרכות AI חינם מהסוכנות לעסקים קטנים</h3>
+        <p>ההקלטות משבוע היזמות 2026, על סוכני AI שעובדים לצד בעלי העסק, מחכות באתר הסוכנות.</p>
+        <a href={link('sba-ai')} target="_blank" rel="noopener">להקלטות ולוובינרים <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+      </li>
+      <li class="reveal">
+        <h3>69 מכרזים פתוחים לעסקים קטנים</h3>
+        <p>נכון ל-28 בדצמבר. רובם של רשויות מקומיות ושל חברות ציבוריות, ויש גם מאגרי ספקים ויועצים שאפשר להצטרף אליהם.</p>
+        <a href="https://www.bido-tenders.com/michrazim/tchum/asakim-ktanim" target="_blank" rel="noopener">לרשימת המכרזים <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+        <a href={link('tenders')} target="_blank" rel="noopener">למכרזי הממשלה <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+      </li>
+      <li class="reveal">
+        <h3>סוכן AI שעונה ללקוחות בוואטסאפ, גם כשהעסק ישן</h3>
+        <p>מטא פותחת אותו לעסקים בהדרגה. הוא עונה על שאלות, ממליץ על מוצרים וקובע פגישות. ההתחלה בחינם, ובהמשך הוא יעבור לתשלום.</p>
+        <a href={link('meta-agent')} target="_blank" rel="noopener">לפרטים אצל מטא <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -219,55 +271,12 @@ const stories = [
 
 <section class="ye-news ye-fore" aria-labelledby="fore-t">
   <div class="container">
-    <div>
       <h2 id="fore-t" class="ye-h ye-topic">סוכני AI, ההתלהבות בשמיים והרגליים עוד באוויר</h2>
       <ul>
-        <li class="reveal"><strong>40%+</strong><span>מהפרויקטים של סוכני AI יבוטלו עד סוף 2027, כך צופה גרטנר. הסיבות הן עלויות, ערך עסקי לא ברור וניהול סיכונים חלש</span><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">גרטנר<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
-        <li class="reveal"><strong>21%</strong><span>בלבד מהחברות שמתכננות להכניס סוכני AI מספרות שיש להן דרך בשלה לנהל אותם ולפקח עליהם</span><a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html" target="_blank" rel="noopener">דלויט<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
-        <li class="reveal"><strong>69%</strong><span>מהקונים העסקיים פונים לאיש מכירות כדי לאמת את מה שהבינה המלאכותית סיפרה להם. בסוף רוצים בן אדם</span><a href="https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights" target="_blank" rel="noopener">גרטנר<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li class="reveal"><strong>40%+</strong><span>מהפרויקטים של סוכני AI יבוטלו עד סוף 2027, כך צופה גרטנר. הסיבות הן עלויות, ערך עסקי לא ברור וניהול סיכונים חלש</span><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">למחקר של גרטנר <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li class="reveal"><strong>21%</strong><span>בלבד מהחברות שמתכננות להכניס סוכני AI מספרות שיש להן דרך בשלה לנהל אותם ולפקח עליהם</span><a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html" target="_blank" rel="noopener">למחקר של דלויט <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li class="reveal"><strong>69%</strong><span>מהקונים העסקיים פונים לאיש מכירות כדי לאמת את מה שהבינה המלאכותית סיפרה להם. בסוף רוצים בן אדם</span><a href="https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights" target="_blank" rel="noopener">למחקר של גרטנר <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ממשיכים איתנו מהגיליון הקודם (נוגה, 2026-12-30: מכרזים, הסוכנות לעסקים קטנים, מילואימניקים). נבדק מחדש ב-30.12.2026 -->
-<section id="useful" class="ye-use" aria-labelledby="use-t">
-  <div class="container">
-    <h2 id="use-t" class="ye-h ye-topic">הזדמנויות שעדיין מחכות לכם</h2>
-    <article class="ye-res reveal">
-      <Image src={reservists} alt="מכירים מילואימניקים? 15 שעות, 0 הוצאות, יועצת עסקית אחת מדליקה שמכורה לקידום עסקים" widths={[600, 1000]} sizes="(min-width: 60rem) 40rem, 92vw" />
-      <div>
-        <h3>מכירים מילואימניקים שיש להם עסק?</h3>
-        <p>חבילה של 15 שעות ייעוץ עסקי במימון מלא של הסוכנות לעסקים קטנים, לפי תנאי התוכנית. אסטרטגיה, שיווק, תהליכי עבודה וחומרים שיווקיים, כדי להגדיל הכנסות ורווחיות.</p>
-        <p>נרשמים, והמערכת מתאימה יועצים. אפשר גם לבחור יועצת באופן אישי, ולבקש את נוגה דיין אור.</p>
-        <a class="ye-btn ye-btn--navy" href="https://www.sba.org.il/hb/landingsSite/Pages/ld12.aspx" target="_blank" rel="noopener">לפרטים ולהרשמה <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      </div>
-    </article>
-    <ul class="ye-use__row">
-      <li class="reveal">
-        <h3>הדרכות AI חינם מהסוכנות לעסקים קטנים</h3>
-        <p>ההקלטות משבוע היזמות 2026, על סוכני AI שעובדים לצד בעלי העסק, מחכות באתר הסוכנות.</p>
-        <a href={link('sba-ai')} target="_blank" rel="noopener">להקלטות ולוובינרים <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      </li>
-      <li class="reveal">
-        <h3>69 מכרזים פתוחים לעסקים קטנים</h3>
-        <p>נכון ל-28 בדצמבר. רובם של רשויות מקומיות ושל חברות ציבוריות, ויש גם מאגרי ספקים ויועצים שאפשר להצטרף אליהם.</p>
-        <a href="https://www.bido-tenders.com/michrazim/tchum/asakim-ktanim" target="_blank" rel="noopener">לרשימת המכרזים <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-        <a href={link('tenders')} target="_blank" rel="noopener">למכרזי הממשלה <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      </li>
-      <li class="reveal">
-        <h3>סוכן AI שעונה ללקוחות בוואטסאפ, גם כשהעסק ישן</h3>
-        <p>מטא פותחת אותו לעסקים בהדרגה. הוא עונה על שאלות, ממליץ על מוצרים וקובע פגישות. ההתחלה בחינם, ובהמשך הוא יעבור לתשלום.</p>
-        <a href={link('meta-agent')} target="_blank" rel="noopener">לפרטים אצל מטא <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
-      </li>
-    </ul>
-    <div class="ye-rec reveal">
-      <div>
-        <h3>שיווק אורגני שמייצר פניות חמות, ההקלטה המלאה</h3>
-        <p>איך להפסיק לרדוף אחרי עוקבים, לזהות לקוח חם ואת הטריגר שגורם לו לקנות, ולבנות הצעה ומחיר שמורידים חסמים.</p>
-      </div>
-      <YouTubeEmbed id="ZwInhdF7PA4" title="שיווק אורגני שמייצר פניות חמות, הקלטת ההדרכה"><Image src={webinar} alt="" widths={[600, 1200]} sizes="(min-width: 60rem) 44rem, 92vw" /><span class="yt-embed__play" aria-hidden="true"></span></YouTubeEmbed>
-    </div>
   </div>
 </section>
 
@@ -277,15 +286,14 @@ const stories = [
     <div class="ye-cities__phone">
       <video controls playsinline preload="none" poster={citiesPoster.src} width="720" height="1280" aria-label="סרטון על הרצאות וסדנאות לעסקים, עם מוזיקה וכתוביות על המסך"><source src="/video/trainings-business-2026-12.mp4" type="video/mp4" /></video>
     </div>
-    <div>
-      <h2 id="partners-t" class="ye-h no-grad">מקדמים עסקים ועצמאים? <span class="ye-gold">ב-2027 הם יצטרכו מכם משהו חדש</span></h2>
-      <p>מהפכת ה-AI מביאה צונאמי של שינויים, וזה בדיוק הזמן להתכונן ולצמוח עם השינוי. זה נכון לבנקים, לעיריות, למרכזי יזמות ולכל ארגון שמלווה עסקים.</p>
-      <p class="ye-boost__q">תארו לכם אולם מלא בעסקים שיוצאים עם כלים, קשרים וביטחון להתקדם.</p>
-      <h3 class="ye-cities__sub">הרצאות וסדנאות לבחירה</h3>
-      <ul class="ye-topics">
-        {['להיות בקשר עם הקהל בקהילה עסקית בוואטסאפ', 'לקבל החלטות בקלות ובמהירות של העידן החדש', 'כתיבה שיווקית אפקטיבית ב-AI שמגייסת לקוחות', 'נטוורקינג שמייצר הזדמנויות עסקיות'].map((x) => <li><Star size={18} /> {x}</li>)}
+    <div class="ye-cities__text">
+      <h2 id="partners-t" class="ye-h no-grad">מצטרפים למגמה <span class="ye-gold">ודואגים לחוסן העסקי של בעלי העסקים</span></h2>
+      <p class="ye-cities__who">עיריות, מרכזי יזמות, בנקים, ארגוני עצמאים וכל גוף שמלווה עסקים, יש לנו הדרכות בשבילכם.</p>
+      <ul class="ye-tr">
+        {trainings.map((t) => (
+          <li><a href={`/trainings/${t.slug}/`}><GuidePhoto id={`training-${t.slug}`} decorative sizes="(min-width: 60rem) 16rem, 45vw" /><strong>{t.title}</strong></a></li>
+        ))}
       </ul>
-      <p>ביחד נבחר מה מתאים לעסקים שאתם מלווים.</p>
       <div class="ye-acts">
         <a class="ye-btn" href={wa('היי נוגה, אשמח לשמוע על הדרכות לעסקים שאנחנו מלווים')} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> להזמנת הדרכה<span class="sr-only"> (נפתח בוואטסאפ)</span></a>
         <a class="ye-link" href="/trainings/">לקטלוג ההדרכות</a>
@@ -410,7 +418,7 @@ const stories = [
 
   // הסרטון של M2M רץ פעם אחת כשמגיעים אליו. מי שהגדיר הפחתת תנועה מקבל כפתורי הפעלה
   document.querySelectorAll<HTMLVideoElement>('[data-play-once]').forEach((v) => {
-    v.addEventListener('ended', () => (v.controls = true));
+    v.addEventListener('ended', () => { v.controls = true; v.currentTime = 8; }, { once: true });
     if (calm) { v.controls = true; return; }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); v.play().catch(() => (v.controls = true)); } }, { threshold: 0.5 });
     io.observe(v);
@@ -479,21 +487,18 @@ const stories = [
   @keyframes ye-fill { to { transform: scaleX(1); } }
   .ye-stories :global(.motion-toggle) { background: var(--navy); }
   @media (max-width: 47.99rem) {
-    .ye-stories { margin-top: -5.5rem; }
-    .ye-stories ul { gap: 0.35rem; height: 16rem; }
-    .ye-stories li.is-on { flex-grow: 9; }
-    .ye-stories a { border-width: 2px; border-radius: 1rem; }
-    .ye-stories strong { font-size: 1.25rem; right: 0.9rem; max-width: calc(100% - 1.8rem); }
-    .ye-stories__bar { inset-inline: 0.4rem; }
+    .ye-stories { display: none; }
+    .ye-hero__in { padding-bottom: 19rem; }
+    .ye-hero :global(.ye-hero__toggle) { bottom: 1rem; }
   }
 
   /* ---- דבר העורכת ---- */
   .ye-editor { position: relative; overflow: clip; padding-block: clamp(3rem, 7vw, 6rem); background: radial-gradient(40rem 30rem at 5% 10%, rgb(252 220 109 / 0.3), transparent 70%), #fffdf7; }
   .ye-editor__in { position: relative; z-index: 1; text-align: center; font-size: 1.2rem; line-height: 1.85; }
-  .ye-editor__in p { max-width: 47rem; margin: 0 auto 1.2rem; text-wrap: pretty; }
+  .ye-editor__in p { max-width: 72rem; margin: 0 auto 1.2rem; text-wrap: balance; }
   .ye-editor__in strong { color: var(--teal-dark); font-weight: 800; }
   .ye-editor__title { margin: 0 0 0.6rem; font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.05; }
-  .ye-editor__in .ye-editor__lead { font-size: 1.4rem; font-weight: 800; }
+  .ye-editor__in .ye-editor__lead { font-size: 1.7rem; font-weight: 800; color: var(--teal-dark); }
   .ye-editor__in .ye-editor__end { margin-block: 1.6rem 0.4rem; font-size: 1.6rem; font-weight: 900; line-height: 1.3; color: var(--teal-dark); }
   .ye-editor__in .ye-editor__sign { margin-bottom: 0; font-weight: 800; }
   .ye-c { position: absolute; width: 1rem; height: 1.7rem; border-radius: 3px; background: var(--gold-light); animation: ye-sway 5s ease-in-out infinite alternate; }
@@ -513,7 +518,7 @@ const stories = [
   /* ---- מאמרים ---- */
   .ye-pair { padding-bottom: clamp(3.5rem, 7vw, 6rem); background: var(--mist); }
   .ye-pair__grid { display: grid; gap: 3rem; }
-  .ye-art, #tax, #useful, #y2026, #y2027, .ye-editor, .ye-mentors, .ye-boost, .ye-news, .ye-cities { scroll-margin-top: var(--header-h); }
+  .ye-art, #tax, #useful, #reservists, #webinar, #y2026, #y2027, .ye-editor, .ye-mentors, .ye-boost, .ye-news, .ye-cities { scroll-margin-top: var(--header-h); }
   .ye-art a { display: block; color: inherit; text-decoration: none; }
   .ye-art p { margin: 0 0 0.8rem; font-size: 1.15rem; }
   .ye-art__cover { display: block; margin-bottom: 1.4rem; overflow: hidden; border-radius: 1.6rem; box-shadow: 0 30px 50px -34px rgb(4 18 43 / 0.8); transition: transform 0.35s; }
@@ -565,17 +570,21 @@ const stories = [
   .ye-years dl:nth-child(5) dd { transition-delay: 0.6s; }
   .ye-years dl:nth-child(6) dd { transition-delay: 0.75s; }
   .ye-years b { font-weight: 700; }
-  .ye-cheer { max-width: none; margin: 2.75rem 0 0; text-align: center; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; line-height: 1.3; color: var(--teal-dark); text-wrap: balance; }
+  /* קו מקווקו בין 2022 ל-2023 */
+  .ye-years { padding-top: 2.25rem; }
+  .ye-years .is-war { position: relative; }
+  .ye-years .is-war::before { content: ''; position: absolute; top: -0.5rem; bottom: 1.9rem; left: calc(clamp(0.5rem, 2vw, 1.75rem) / -2); border-left: 2px dashed var(--teal-dark); }
+  .ye-years .is-war::after { content: 'המלחמה'; position: absolute; top: -2.25rem; left: calc(clamp(0.5rem, 2vw, 1.75rem) / -2); translate: -50% 0; font-weight: 800; color: var(--teal-dark); }
   :global(.js) .ye-years:not(.is-in) dd { clip-path: inset(100% -0.5rem 0); }
-  .ye-biz__turn { margin: 3.25rem 0 2rem; text-align: center; font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 900; line-height: 1.25; color: var(--navy); text-wrap: balance; }
-  .ye-powers { display: grid; gap: 1.75rem 2.5rem; margin: 0 0 2.5rem; padding: 0; list-style: none; text-align: center; font-size: 1.12rem; }
-  .ye-powers li { margin: 0; text-wrap: balance; }
-  .ye-powers strong { display: table; margin: 0 auto 0.6rem; padding-bottom: 0.25rem; border-bottom: 4px solid var(--gold-light); font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 900; line-height: 1.2; color: var(--teal-dark); }
-  @media (min-width: 40rem) { .ye-powers { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 64rem) { .ye-powers { grid-template-columns: repeat(4, 1fr); } }
-  .ye-biz .ye-biz__end { margin-bottom: 0; }
-  .ye-biz .ye-cheer { margin-top: 1.25rem; }
   .ye-biz .ye-src { justify-content: center; margin: 2rem 0 0; }
+  .ye-win { position: relative; overflow: hidden; padding-block: clamp(4rem, 9vw, 7rem); text-align: center; color: #fff; background: radial-gradient(38rem 22rem at 50% 50%, rgb(12 138 168 / 0.9), transparent 75%), var(--navy); }
+  .ye-win p { position: relative; z-index: 1; margin-block: 0; }
+  .ye-win span, .ye-win strong { display: block; text-wrap: balance; }
+  .ye-win span { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; }
+  .ye-win strong { font-size: clamp(2.3rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.15; color: var(--gold-light); }
+  .ye-win i { position: absolute; left: var(--x); top: var(--y); width: 0.7rem; height: 1.2rem; border-radius: 2px; background: var(--c); rotate: var(--r); }
+  .ye-win.is-in i { animation: ye-drop 2.4s var(--d) cubic-bezier(0.3, 0.6, 0.4, 1) backwards; }
+  @keyframes ye-drop { from { transform: translateY(-40rem) rotate(540deg); } }
   .ye-tax { display: grid; gap: 2.5rem; align-items: center; }
   .ye-scan { position: relative; height: 24rem; overflow: hidden; border-radius: 1.8rem; background: linear-gradient(150deg, #0c8aa8, #08405a 60%, #0b1a33); }
   .ye-doc { position: absolute; top: 3rem; left: 50%; width: 12.5rem; height: 17rem; padding: 1.3rem; border-radius: 0.8rem; background: #fff; box-shadow: 0 20px 40px -18px #000; }
@@ -592,35 +601,41 @@ const stories = [
   @keyframes ye-beam { 0% { transform: translateY(-5rem); } 60%, 100% { transform: translateY(24rem); } }
   .ye-src { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.95rem; }
   .ye-src a { color: var(--teal-dark); }
-  .ye-fore { background: var(--mist); text-align: center; }
-  .ye-fore ul { display: grid; gap: 2.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-  .ye-fore li strong { display: block; direction: ltr; font-size: 4.6rem; font-weight: 900; line-height: 1.1; background: linear-gradient(180deg, var(--teal), var(--navy)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .ye-fore li span { display: block; }
-  .ye-fore li a { display: inline-block; padding: 0.4rem; color: var(--teal-dark); }
-  .ye-fore li a .sr-only { display: inline; }
+  /* כמו שורת הסוכנות, אבל כחול עמוק ומספר גדול במקום כותרת */
+  .ye-fore { background: var(--mist); }
+  .ye-fore ul { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .ye-fore li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.6rem; border-bottom: 5px solid var(--teal); border-radius: 1.2rem; background: var(--navy); color: var(--on-dark); }
+  .ye-fore li strong { direction: ltr; font-size: 3rem; font-weight: 900; line-height: 1.1; color: var(--gold-light); }
+  .ye-fore li > span { margin: 0.4rem 0 0.6rem; }
+  .ye-fore li a { margin-top: auto; padding: 0.45rem 0; font-weight: 800; color: #fff; }
+  @media (min-width: 48rem) { .ye-fore ul { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 60rem) {
     .ye-tax { grid-template-columns: 1.15fr 1fr; gap: 4rem; }
-    .ye-fore ul { grid-template-columns: repeat(3, 1fr); }
   }
 
   /* ---- הזדמנויות ---- */
   .ye-use { padding-bottom: clamp(3.5rem, 7vw, 6rem); background: #fffdf7; }
+  .ye-use--white { background: #fff; }
+  .ye-use--mist { background: var(--mist); }
   .ye-use h3 { margin: 0 0 0.6rem; font-size: 1.45rem; font-weight: 900; line-height: 1.25; color: var(--navy); text-wrap: balance; }
   .ye-use p { max-width: none; }
   .ye-res { display: grid; gap: 2rem; align-items: center; }
   .ye-res :global(img) { display: block; width: 100%; height: auto; border-radius: 1.8rem; }
-  .ye-res h3, .ye-rec h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
-  .ye-use__row { display: grid; gap: 1.5rem; margin: 3.5rem 0; padding: 0; list-style: none; }
+  .ye-use__row { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
   .ye-use__row li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.6rem; border: 1px solid var(--line); border-top: 5px solid var(--gold-light); border-radius: 1.2rem; background: #fff; }
   .ye-use__row p { margin: 0 0 0.6rem; }
   .ye-use__row a { display: inline-block; padding: 0.45rem 0; font-weight: 800; color: var(--teal-dark); }
-  .ye-rec { display: grid; gap: 1.75rem; align-items: center; margin-top: 3.5rem; padding-top: 3.5rem; border-top: 2px solid var(--gold-light); }
+  .ye-rec { display: grid; gap: 1.75rem; align-items: center; }
   .ye-rec :global(.yt-embed__btn img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .ye-cities__sub { margin: 1.5rem 0 0.75rem; font-size: 1.35rem; font-weight: 900; color: var(--gold-light); }
-  .ye-topics { display: grid; gap: 0.8rem 2rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: 1.12rem; font-weight: 700; color: #fff; }
-  .ye-topics li { display: flex; gap: 0.6rem; align-items: baseline; }
-  .ye-topics :global(svg) { flex: none; translate: 0 0.15rem; }
-  @media (min-width: 48rem) { .ye-topics { grid-template-columns: 1fr 1fr; } .ye-use__row { grid-template-columns: repeat(3, 1fr); } }
+  .ye-cities h2 .ye-gold { display: block; }
+  .ye-cities__who { font-size: 1.25rem; }
+  .ye-tr { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .ye-tr li { margin: 0; }
+  .ye-tr a { display: block; color: #fff; text-decoration: none; }
+  .ye-tr strong { display: block; margin-top: 0.5rem; font-size: 1rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  @media (min-width: 48rem) { .ye-tr { grid-template-columns: repeat(3, 1fr); max-width: 50rem; } }
+  @media (max-width: 59.99rem) { .ye-cities__text { order: -1; } }
+  @media (min-width: 48rem) { .ye-use__row { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 60rem) { .ye-res { grid-template-columns: 1.2fr 1fr; gap: 4rem; } .ye-rec { grid-template-columns: 1fr 1.3fr; gap: 4rem; } }
 
   /* ---- סיום ---- */
@@ -638,10 +653,11 @@ const stories = [
 
   @media (hover: hover) {
     .ye-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(209 154 74 / 0.9); }
+    .ye-tr a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
     .ye-art a:hover .ye-art__cover { transform: translateY(-6px) rotate(-0.6deg); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ye-hero *, .ye-stories *, .ye-c, .ye-mentors__pic :global(.ye-mentors__badge), .ye-doc i, .ye-scan__beam { animation: none !important; transition: none !important; }
+    .ye-hero *, .ye-stories *, .ye-c, .ye-win i, .ye-mentors__pic :global(.ye-mentors__badge), .ye-doc i, .ye-scan__beam { animation: none !important; transition: none !important; }
     .ye-scan__beam { transform: translateY(8rem); }
     .ye-years dd { clip-path: none !important; transition: none; }
   }
