@@ -7,7 +7,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Star from '../components/Star.astro';
 import Faq from '../components/Faq.astro';
-import { contact } from '../data/contact';
 import { payUrl, chats, dream, learn, messages, path, sessions, kit, results, fit, faq } from '../data/m2m';
 import OpenAI from '../assets/m2m/logos/openai.svg';
 import Claude from '../assets/m2m/logos/claude-color.svg';
@@ -192,19 +191,13 @@ const rich = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n
     <div class="container hero__in">
       <div class="hero__text">
         <h2 id="signup-title" class="no-grad">בא לי שהצ'ט <span>ימליץ גם עליי</span></h2>
-        <form data-signup data-wa={contact.whatsapp}>
+        <form data-signup data-pay={payUrl}>
           <label>שם מלא<input name="name" autocomplete="name" required /></label>
           <label>טלפון<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
           <label>מה העסק שלכם?<input name="biz" autocomplete="organization" required /></label>
           <button class="btn btn--big" type="submit">שמרו לי מקום</button>
           <p>בשלב הבא: תשלום מאובטח</p>
         </form>
-        <div class="pay" data-pay hidden>
-          <p class="pay__hi" tabindex="-1"><b data-hi></b> נשאר רק לשלם, והמקום שלכם</p>
-          <p><span data-price>1,350</span> ₪ + מע״מ, עד 3 תשלומים בכרטיס אשראי</p>
-          <a class="btn btn--big" href={payUrl} target="_blank" rel="noopener">לתשלום מאובטח</a>
-          <p><a class="pay__wa" data-wa-link href={contact.whatsapp} target="_blank" rel="noopener">יש לי שאלה לפני התשלום</a></p>
-        </div>
       </div>
     </div>
   </section>
@@ -243,25 +236,13 @@ const rich = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n
     };
     tick();
   }
-  // טופס הרישום, ואחריו תשלום ב-Grow (payUrl). אותו קישור גם אחרי 5.1.27: נוגה מורידה שם את ההנחה, והמחיר כאן מתחלף ל-1,500
+  // הטופס פותח ישר את הסליקה ב-Grow, בלי שלב ביניים (נוגה, 2026-12-30). הפרטים שממלאים כאן לא נשמרים.
+  // אותו קישור גם אחרי 5.1.27: נוגה מורידה שם את ההנחה
   const form = document.querySelector<HTMLFormElement>('[data-signup]');
-  const pay = document.querySelector<HTMLElement>('[data-pay]');
-  const until = document.querySelector<HTMLElement>('[data-until]')?.dataset.until ?? '';
-  if (form && pay) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const v = (k: string) => String(new FormData(form).get(k) ?? '').trim();
-      const wa = (start: string) =>
-        form.dataset.wa + '?text=' + encodeURIComponent(`${start}\nשם: ${v('name')}\nטלפון: ${v('phone')}\nהעסק: ${v('biz')}`);
-      if (Date.now() >= Date.parse(until)) pay.querySelector('[data-price]')!.textContent = '1,500';
-      pay.querySelector('[data-hi]')!.textContent = v('name').split(/\s+/)[0] + ',';
-      pay.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = wa('היי נוגה, יש לי שאלה לפני שאני נרשמ/ת ל-M2M BOOST');
-      form.hidden = true;
-      pay.hidden = false;
-      pay.querySelector<HTMLElement>('.pay__hi')!.focus({ preventScroll: true });
-      document.querySelector('#signup')!.scrollIntoView();
-    });
-  }
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    location.assign(form.dataset.pay!);
+  });
 </script>
 
 <style>
@@ -431,12 +412,6 @@ const rich = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n
   .signup input:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
   .signup .btn { justify-self: start; margin-top: 0.4rem; border: 0; font-family: inherit; cursor: pointer; }
   .signup form p { margin: 0; font-size: 1rem; }
-  .signup form[hidden], .pay[hidden] { display: none; }
-  .pay p { margin: 0 0 0.9rem; font-size: 1.15rem; }
-  .pay .pay__hi { font-size: 1.6rem; font-weight: 700; line-height: 1.35; outline: 0; }
-  .pay__hi b { display: block; color: var(--gold-light); }
-  .pay .btn { margin-block: 0.5rem 1.5rem; }
-  .pay__wa { color: #fff; }
   .signup .hero__in { min-height: 24rem; }
   .cta { margin-block: 1.75rem 0; }
   .more { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.75rem, 7vw, 6rem); background: linear-gradient(#fff6dc, #fff 40%, #e4f4f8); }
