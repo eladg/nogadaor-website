@@ -29,6 +29,7 @@ import { atmoStyle } from '../utils/atmo';
 // המקור: "חומרים גרפיים לאתר/תמונות לפתיח הבית 2026-11-07/noga-replacement-2026-11-08.webp"
 // stage-noga-2 (2026-11-08): המסך הכחול נבנה מחדש סביב היד, המיקרופון והשרוול (היה קצה שבור), והפינה ליד השיער נוקתה
 // עדכון (נוגה, 2026-11-13): תמונת קאבר חדשה שנוגה הכינה. נוגה בצד ימין, והצד השמאלי כחול כהה, לטקסט.
+import launchPhoto from '../assets/m2m/hero-owners-2026-12-30.webp';
 import heroPhoto from '../assets/hero/noga-cover-2026-11-13.webp';
 // "נעים להכיר": אחת משתי התמונות שנוגה שלחה (2026-11-07). השנייה (על הספסל) כבר בעמוד צור קשר.
 import introPhoto from '../assets/hero/headshot.webp';
@@ -45,16 +46,6 @@ import ConferenceVideo from '../components/ConferenceVideo.astro';
 const momentRows = [['07', '19', '09', '16', '10', '13', '11', '06']];
 const linesStyle = await atmoStyle(darkLines, 0.55);
 const stairsStyle = await atmoStyle(darkStairs, 0.4);
-
-// קונפטי להודעת ההשקה: [x, y, y בטלפון] באחוזים. רק בצדדים, כדי שהטקסט יישאר נקי
-const confettiColors = ['#fcdc6d', '#ffffff', '#5fd3ea', '#d19a4a'];
-const confetti = [
-  [3, 14, 3], [8, 58, 94], [12, 26, 5], [15, 80, 90], [19, 10, 2], [22, 48, 96], [6, 86, 86], [25, 88, 95], [17, 62, 4], [27, 20, 6],
-  [96, 18, 4], [91, 62, 93], [88, 30, 6], [84, 84, 95], [80, 12, 3], [77, 52, 5], [94, 88, 88], [74, 86, 96], [83, 66, 91], [72, 18, 2],
-].map(([x, y, ym], i) => {
-  const [w, h, b] = [[9, 9, '50%'], [7, 15, '2px'], [13, 6, '3px']][i % 3];
-  return `--x:${x}%;--y:${y}%;--ym:${ym}%;--w:${w}px;--h:${h}px;--b:${b};--c:${confettiColors[i % 4]};--r:${(i * 47) % 180}deg;--d:${-(i % 7) * 0.8}s`;
-});
 
 // המספרים שנוגה אישרה (SKILL.md סעיף 6א). עולים בספירה כשמגיעים אליהם.
 const stats = [
@@ -104,23 +95,27 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
     </div>
   </section>
 
-  <!-- 1. הודעה חגיגית על השקת M2M BOOST, במקום ההנעה לשאלון (נוגה, 2026-12-30). השאלון עצמו נשאר בהמשך העמוד.
-       כל שפה בשורה משלה, והשם ב-bdi, כדי שהעברית והאנגלית לא יתחלפו במקומות. -->
+  <!-- 1. השקת M2M BOOST, במקום ההנעה לשאלון (נוגה, 2026-12-30). השאלון עצמו נשאר בהמשך העמוד.
+       סבב 2: נוגה ביקשה תועלת וסקרנות. התמונה מדף התוכנית, והבועות שלה מספרות את הסיפור: לקוח שואל, והצ'ט עוד מקליד.
+       השם באנגלית ב-bdi, כדי שהעברית והאנגלית לא יתחלפו במקומות. -->
   <section class="h-launch" aria-labelledby="launch-title">
-    <div class="container">
-      <div class="h-launch__card">
-        <div class="h-launch__confetti" aria-hidden="true">
-          {confetti.map((css) => <i style={css} />)}
+    <div class="h-launch__card">
+      <div class="h-launch__pic" aria-hidden="true">
+        <div class="h-launch__scene">
+          <Image src={launchPhoto} alt="" widths={[768, 1280, 1920]} sizes="(min-width: 60rem) 76rem, 190vw" loading="eager" />
+          <span class="h-launch__ask">על מי אתה ממליץ?</span>
+          <span class="h-launch__dots"><i></i><i></i><i></i></span>
         </div>
-        <div class="h-launch__text">
-          <h2 id="launch-title" class="h-launch__title no-grad">
-            <span class="h-launch__new">חוגגים השקה של תוכנית ליווי חדשה</span>{' '}
-            <bdi class="h-launch__name" dir="ltr">M2M BOOST</bdi>{' '}
-            <span class="h-launch__what">סמכות שיווקית בעידן <span class="h-launch__keep">ה־<bdi dir="ltr">AI</bdi></span></span>
-          </h2>
-          <p class="h-launch__sub">חמישה מפגשים חיים בזום, מתחילים ב־13 בינואר</p>
-        </div>
-        <a class="h-launch__btn" href="/m2m/">לכל הפרטים על התוכנית <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="h-launch__text">
+        <h2 id="launch-title" class="h-launch__title no-grad">לקוח שואל את הצ'ט על מי הוא ממליץ{' '}<span class="hl">השם שלכם יופיע בתשובה?</span></h2>
+        <p class="h-launch__sub">בחמישה מפגשים חיים בזום בונים יחד את המסרים, ההמלצות והנוכחות שעוזרים ללקוחות ולצ'ט למצוא אתכם, להבין מה מיוחד בכם ולבחור בכם.</p>
+        <a class="h-launch__btn" href="/m2m/">אני רוצה להיות בתשובה <span aria-hidden="true">←</span></a>
+        <p class="h-launch__name">
+          <span>חדש! יוצאת לדרך ב־13 בינואר</span>
+          <bdi dir="ltr">M2M BOOST</bdi>
+          <span>סמכות שיווקית בעידן <span class="h-launch__keep">ה־<bdi dir="ltr">AI</bdi></span></span>
+        </p>
       </div>
     </div>
   </section>
@@ -381,107 +376,138 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
     line-height: 1.7;
     color: var(--on-dark-soft);
   }
-  /* ---------- הודעת ההשקה של M2M BOOST: כרטיס לרוחב שעולה מעט על הפתיח (נוגה, 2026-12-30) ---------- */
-  /* חצי עליון בצבע הפתיח וחצי תחתון לבן, כך שהכרטיס "צף" על הגבול ביניהם */
+  /* ---------- השקת M2M BOOST: תמונה וסיפור בכרטיס רחב אחד (נוגה, 2026-12-30, סבב 2) ---------- */
   .h-launch {
     position: relative;
     z-index: 2;
     margin-top: -1px;
-    padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
+    padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
     background: linear-gradient(180deg, #01112b 0 50%, var(--white) 50% 100%);
   }
   .h-launch__card {
     position: relative;
-    isolation: isolate;
     overflow: hidden;
-    display: grid;
-    justify-items: center;
-    gap: 1.25rem;
-    max-width: 66rem;
+    width: min(100% - 2rem, 76rem);
     margin-inline: auto;
-    padding: clamp(1.9rem, 4vw, 2.6rem) clamp(1.1rem, 4vw, 3.5rem);
     border-radius: 1.75rem;
-    text-align: center;
+    background: #020e24;
     color: var(--white);
-    background:
-      radial-gradient(30rem 16rem at 50% 45%, rgb(252 220 109 / 0.2), transparent 70%),
-      linear-gradient(120deg, var(--teal) 0%, var(--teal-dark) 45%, #043d4e 100%);
     box-shadow:
-      0 0 0 2px rgb(252 220 109 / 0.65),
-      0 26px 56px -26px rgb(4 61 78 / 0.85);
+      0 0 0 1px rgb(252 220 109 / 0.55),
+      0 0 3.5rem rgb(252 220 109 / 0.16),
+      0 30px 60px -28px rgb(1 17 43 / 0.9);
   }
-  .h-launch__confetti {
+  /* הטלפון רואה רק את הצד השמאלי של התמונה (האנשים והבועות) */
+  .h-launch__pic {
+    position: relative;
+    overflow: hidden;
+    direction: ltr;
+    aspect-ratio: 1.12;
+    mask-image: linear-gradient(#000 72%, transparent);
+  }
+  /* הבועות ממוקמות באחוזים מהתמונה השלמה, ולכן התמונה תמיד מוצגת ביחס המקורי */
+  .h-launch__scene {
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
+    top: 0;
+    left: 0;
+    width: 192%;
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
   }
-  .h-launch__confetti i {
+  .h-launch__scene :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .h-launch__ask,
+  .h-launch__dots {
     position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: var(--w);
-    height: var(--h);
-    border-radius: var(--b);
-    background: var(--c);
-    rotate: var(--r);
-    animation: launch-float 5s var(--d) ease-in-out infinite alternate;
+    display: grid;
+    place-items: center;
   }
-  @keyframes launch-float {
-    to {
-      translate: 0 0.7rem;
-      rotate: calc(var(--r) + 50deg);
+  .h-launch__ask {
+    direction: rtl;
+    left: 25.8%;
+    top: 11.5%;
+    width: 12.6%;
+    height: 15%;
+    padding-inline: 1.2cqw;
+    text-align: center;
+    font-size: 1.75cqw;
+    font-weight: 800;
+    line-height: 1.25;
+    text-shadow: 0 1px 6px rgb(1 17 43 / 0.7);
+  }
+  .h-launch__dots {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 0.8cqw;
+    left: 33.8%;
+    top: 24.8%;
+    width: 11.8%;
+    height: 11.6%;
+  }
+  .h-launch__dots i {
+    width: 1.15cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 0.8cqw rgb(255 255 255 / 0.8);
+    animation: launch-type 1.4s ease-in-out infinite;
+  }
+  .h-launch__dots i:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .h-launch__dots i:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  @keyframes launch-type {
+    0%,
+    60%,
+    100% {
+      opacity: 0.4;
+      translate: 0 0;
+    }
+    30% {
+      opacity: 1;
+      translate: 0 -0.5cqw;
     }
   }
-  .h-launch__title {
-    margin: 0;
-    color: var(--white);
-    line-height: 1.25;
+  .h-launch__text {
+    position: relative;
+    padding: 0.5rem 1.35rem 2rem;
+    text-align: center;
   }
-  .h-launch__new,
-  .h-launch__name,
-  .h-launch__what {
-    display: block;
+  .h-launch__title {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--white);
     text-wrap: balance;
   }
-  .h-launch__new {
-    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-    font-weight: 700;
-  }
-  .h-launch__name {
-    margin-block: 0.1em;
-    font-size: clamp(2.6rem, 7vw, 4.4rem);
-    font-weight: 900;
-    line-height: 1.1;
-    white-space: nowrap;
-    color: var(--gold-light);
-    text-shadow: 0 0 1.6rem rgb(252 220 109 / 0.35);
-  }
-  .h-launch__what {
-    font-size: clamp(1.3rem, 2.8vw, 1.85rem);
-    font-weight: 900;
-  }
-  .h-launch__keep {
-    white-space: nowrap;
+  .h-launch__title .hl {
+    display: block;
   }
   .h-launch__sub {
-    margin: 0.5rem 0 0;
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
-    line-height: 1.55;
-    text-wrap: balance;
+    margin: 0 0 1.4rem;
+    font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.9);
+    text-wrap: pretty;
   }
   .h-launch__btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.85em 1.9em;
+    padding: 0.85em 1.8em;
     border-radius: 999px;
     background: var(--gold-gradient);
     color: var(--navy);
     font-size: 1.12rem;
     font-weight: 900;
     text-decoration: none;
-    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.55);
+    box-shadow: 0 0 2rem rgb(252 220 109 / 0.3);
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
@@ -489,21 +515,50 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
   @media (hover: hover) {
     .h-launch__btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 34px -14px rgb(0 0 0 / 0.6);
+      box-shadow: 0 0 2.75rem rgb(252 220 109 / 0.5);
     }
   }
-  /* בטלפון הקונפטי רק למעלה ולמטה, כדי שלא יעבור מאחורי הטקסט */
-  @media (max-width: 52rem) {
-    .h-launch__confetti i:nth-child(3n) {
-      display: none;
+  /* שורה לכל שפה, כדי שהסדר לא ישתנה */
+  .h-launch__name {
+    margin: 1.4rem 0 0;
+    line-height: 1.45;
+  }
+  .h-launch__name > * {
+    display: block;
+  }
+  .h-launch__name > bdi {
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--gold-light);
+  }
+  .h-launch__keep {
+    white-space: nowrap;
+  }
+  @media (min-width: 60rem) {
+    .h-launch__card {
+      display: flex;
+      align-items: center;
+      min-height: 30rem;
     }
-    .h-launch__confetti i {
-      top: var(--ym);
-      scale: 0.75;
+    .h-launch__pic {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      mask-image: none;
+    }
+    .h-launch__scene {
+      width: 100%;
+    }
+    /* ימין: הצד הכהה והריק של התמונה */
+    .h-launch__text {
+      width: 47%;
+      padding: 2rem 3rem 2rem 0;
+      text-align: right;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .h-launch__confetti i {
+    .h-launch__dots i {
       animation: none;
     }
   }
