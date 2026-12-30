@@ -1,7 +1,7 @@
 ---
 // דף הנחיתה של התוכנית M2M BOOST (נוגה, 2026-12-30). הטקסטים: src/data/m2m.ts. בתפריט: ראשון מתחת לשירותים.
 // תמיד "תוכנית" ולא "קורס". בלי עיצוב ריבועים, בלי גלים, ובלי הרבה מילים.
-// לא מופיע בגוגל (noindex) ולא במפת האתר (astro.config.mjs), עד שנוגה תחליט אחרת.
+// מופיע בגוגל ובמפת האתר (נוגה, 2026-12-30).
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
@@ -28,7 +28,7 @@ const description = "M2M BOOST, סמכות שיווקית בעידן ה־AI. ת�
 const rich = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 ---
 
-<BaseLayout title="M2M BOOST, סמכות שיווקית בעידן ה־AI" description={description} noindex image={{ src: '/images/share-m2m-boost-2026-12-30.jpg', alt: 'M2M BOOST, סמכות שיווקית בעידן ה־AI', width: 1200, height: 630 }}>
+<BaseLayout title="M2M BOOST, סמכות שיווקית בעידן ה־AI" description={description} image={{ src: '/images/share-m2m-boost-2026-12-30.jpg', alt: 'M2M BOOST, סמכות שיווקית בעידן ה־AI', width: 1200, height: 630 }}>
   <section class="hero">
     <Image class="hero__img" src={hero} alt="בעלת עסק ובעל עסק מאושרים מול טלפון, ומסביבו בועות של הודעות חדשות" widths={[640, 1024, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="container hero__in">
