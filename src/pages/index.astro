@@ -46,6 +46,16 @@ const momentRows = [['07', '19', '09', '16', '10', '13', '11', '06']];
 const linesStyle = await atmoStyle(darkLines, 0.55);
 const stairsStyle = await atmoStyle(darkStairs, 0.4);
 
+// קונפטי להודעת ההשקה: [x, y, y בטלפון] באחוזים. רק בצדדים, כדי שהטקסט יישאר נקי
+const confettiColors = ['#fcdc6d', '#ffffff', '#5fd3ea', '#d19a4a'];
+const confetti = [
+  [3, 14, 3], [8, 58, 94], [12, 26, 5], [15, 80, 90], [19, 10, 2], [22, 48, 96], [6, 86, 86], [25, 88, 95], [17, 62, 4], [27, 20, 6],
+  [96, 18, 4], [91, 62, 93], [88, 30, 6], [84, 84, 95], [80, 12, 3], [77, 52, 5], [94, 88, 88], [74, 86, 96], [83, 66, 91], [72, 18, 2],
+].map(([x, y, ym], i) => {
+  const [w, h, b] = [[9, 9, '50%'], [7, 15, '2px'], [13, 6, '3px']][i % 3];
+  return `--x:${x}%;--y:${y}%;--ym:${ym}%;--w:${w}px;--h:${h}px;--b:${b};--c:${confettiColors[i % 4]};--r:${(i * 47) % 180}deg;--d:${-(i % 7) * 0.8}s`;
+});
+
 // המספרים שנוגה אישרה (SKILL.md סעיף 6א). עולים בספירה כשמגיעים אליהם.
 const stats = [
   { num: 20, label: 'שנה בהנהלה של בנק גדול' },
@@ -94,17 +104,23 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
     </div>
   </section>
 
-  <!-- 1. ההנעה לשאלון: כרטיס לרוחב מתחת לתמונת הבית, שעולה מעט על הפתיח (נוגה, 2026-11-13: "לא באמצע",
-       "שלא יכער את עמוד הבית אבל יתן דגש לשאלון"). הנוסח של נוגה, מילה במילה. הכפתור גולל למטה אל השאלון. -->
-  <section class="h-qcall" aria-labelledby="qcall-title">
+  <!-- 1. הודעה חגיגית על השקת M2M BOOST, במקום ההנעה לשאלון (נוגה, 2026-12-30). השאלון עצמו נשאר בהמשך העמוד.
+       כל שפה בשורה משלה, והשם ב-bdi, כדי שהעברית והאנגלית לא יתחלפו במקומות. -->
+  <section class="h-launch" aria-labelledby="launch-title">
     <div class="container">
-      <div class="h-qcall__card">
-        <Star size={34} class="h-qcall__star" />
-        <div class="h-qcall__text">
-          <h2 id="qcall-title" class="h-qcall__title no-grad">עשרות דרכים להגדיל הכנסות בעסק{' '}<span class="hl">בלי שקל אחד נוסף לתקציב הפרסום</span></h2>
-          <p class="h-qcall__sub">עונים לשאלון ומקבלים מלא טיפים פרקטיים ליישום בהתאמה אישית לכל עסק</p>
+      <div class="h-launch__card">
+        <div class="h-launch__confetti" aria-hidden="true">
+          {confetti.map((css) => <i style={css} />)}
         </div>
-        <a class="h-qcall__btn" href="#quiz">לבדיקת העסק שלך <span aria-hidden="true">↓</span></a>
+        <div class="h-launch__text">
+          <h2 id="launch-title" class="h-launch__title no-grad">
+            <span class="h-launch__new">חוגגים השקה של תוכנית ליווי חדשה</span>{' '}
+            <bdi class="h-launch__name" dir="ltr">M2M BOOST</bdi>{' '}
+            <span class="h-launch__what">סמכות שיווקית בעידן <span class="h-launch__keep">ה־<bdi dir="ltr">AI</bdi></span></span>
+          </h2>
+          <p class="h-launch__sub">חמישה מפגשים חיים בזום, מתחילים ב־13 בינואר</p>
+        </div>
+        <a class="h-launch__btn" href="/m2m/">לכל הפרטים על התוכנית <span aria-hidden="true">←</span></a>
       </div>
     </div>
   </section>
@@ -365,85 +381,104 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
     line-height: 1.7;
     color: var(--on-dark-soft);
   }
-  /* ---------- ההנעה לשאלון: כרטיס לרוחב שעולה מעט על הפתיח (נוגה, 2026-11-13) ---------- */
+  /* ---------- הודעת ההשקה של M2M BOOST: כרטיס לרוחב שעולה מעט על הפתיח (נוגה, 2026-12-30) ---------- */
   /* חצי עליון בצבע הפתיח וחצי תחתון לבן, כך שהכרטיס "צף" על הגבול ביניהם */
-  .h-qcall {
+  .h-launch {
     position: relative;
     z-index: 2;
     margin-top: -1px;
     padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
     background: linear-gradient(180deg, #01112b 0 50%, var(--white) 50% 100%);
   }
-  .h-qcall__card {
+  .h-launch__card {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 1.25rem 1.75rem;
+    justify-items: center;
+    gap: 1.25rem;
     max-width: 66rem;
     margin-inline: auto;
-    padding: clamp(1.4rem, 3vw, 1.9rem) clamp(1.4rem, 3.5vw, 2.5rem);
+    padding: clamp(1.9rem, 4vw, 2.6rem) clamp(1.1rem, 4vw, 3.5rem);
     border-radius: 1.75rem;
+    text-align: center;
     color: var(--white);
     background:
-      radial-gradient(26rem 12rem at 0% 0%, rgb(252 220 109 / 0.2), transparent 70%),
+      radial-gradient(30rem 16rem at 50% 45%, rgb(252 220 109 / 0.2), transparent 70%),
       linear-gradient(120deg, var(--teal) 0%, var(--teal-dark) 45%, #043d4e 100%);
     box-shadow:
-      0 0 0 1px rgb(252 220 109 / 0.45),
+      0 0 0 2px rgb(252 220 109 / 0.65),
       0 26px 56px -26px rgb(4 61 78 / 0.85);
   }
-  /* ברק עדין שעובר על הכרטיס מדי פעם */
-  .h-qcall__card::after {
-    content: '';
+  .h-launch__confetti {
     position: absolute;
     inset: 0;
+    z-index: -1;
     pointer-events: none;
-    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.14) 50%, transparent 65%);
-    transform: translateX(120%);
-    animation: qcall-shine 7s ease-in-out infinite;
   }
-  @keyframes qcall-shine {
-    0%,
-    70% {
-      transform: translateX(120%);
+  .h-launch__confetti i {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    border-radius: var(--b);
+    background: var(--c);
+    rotate: var(--r);
+    animation: launch-float 5s var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes launch-float {
+    to {
+      translate: 0 0.7rem;
+      rotate: calc(var(--r) + 50deg);
     }
-    100% {
-      transform: translateX(-120%);
-    }
   }
-  .h-qcall :global(.h-qcall__star) {
-    flex: none;
-    filter: drop-shadow(0 4px 12px rgb(252 220 109 / 0.5));
-  }
-  .h-qcall__title {
-    margin: 0 0 0.35rem;
-    font-size: clamp(1.25rem, 2.3vw, 1.65rem);
-    font-weight: 900;
-    line-height: 1.3;
-    color: var(--white);
-  }
-  .h-qcall__title .hl {
-    display: block;
-  }
-  .h-qcall__sub {
+  .h-launch__title {
     margin: 0;
-    font-size: clamp(1rem, 1.6vw, 1.1rem);
-    line-height: 1.55;
-    color: rgb(255 255 255 / 0.88);
+    color: var(--white);
+    line-height: 1.25;
   }
-  .h-qcall__btn {
-    position: relative;
-    z-index: 1;
+  .h-launch__new,
+  .h-launch__name,
+  .h-launch__what {
+    display: block;
+    text-wrap: balance;
+  }
+  .h-launch__new {
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-weight: 700;
+  }
+  .h-launch__name {
+    margin-block: 0.1em;
+    font-size: clamp(2.6rem, 7vw, 4.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--gold-light);
+    text-shadow: 0 0 1.6rem rgb(252 220 109 / 0.35);
+  }
+  .h-launch__what {
+    font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+    font-weight: 900;
+  }
+  .h-launch__keep {
+    white-space: nowrap;
+  }
+  .h-launch__sub {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .h-launch__btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    white-space: nowrap;
     padding: 0.85em 1.9em;
     border-radius: 999px;
     background: var(--gold-gradient);
     color: var(--navy);
-    font-size: 1.08rem;
+    font-size: 1.12rem;
     font-weight: 900;
     text-decoration: none;
     box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.55);
@@ -452,38 +487,24 @@ const schema = [personSchema(Astro.site), businessSchema(Astro.site), websiteSch
       box-shadow 0.25s ease;
   }
   @media (hover: hover) {
-    .h-qcall__btn:hover {
+    .h-launch__btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 18px 34px -14px rgb(0 0 0 / 0.6);
     }
   }
-  /* טלפון וטאבלט צר: הכול ממורכז, זה מתחת לזה */
+  /* בטלפון הקונפטי רק למעלה ולמטה, כדי שלא יעבור מאחורי הטקסט */
   @media (max-width: 52rem) {
-    .h-qcall__card {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      text-align: center;
-      gap: 0.75rem;
+    .h-launch__confetti i:nth-child(3n) {
+      display: none;
     }
-    .h-qcall :global(.h-qcall__star) {
-      width: 26px;
-      height: 26px;
-    }
-  }
-  @media (max-width: 30rem) {
-    .h-qcall__title {
-      font-size: 1.12rem;
-      text-wrap: balance;
-    }
-    .h-qcall__sub {
-      font-size: 0.95rem;
-      text-wrap: balance;
+    .h-launch__confetti i {
+      top: var(--ym);
+      scale: 0.75;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .h-qcall__card::after {
+    .h-launch__confetti i {
       animation: none;
-      display: none;
     }
   }
   @media (min-width: 52rem) {
